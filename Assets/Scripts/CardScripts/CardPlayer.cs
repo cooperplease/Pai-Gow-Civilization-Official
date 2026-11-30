@@ -120,7 +120,7 @@ public class CardPlayer
             List<Card> EligibleAttackers = new List<Card>();
             foreach (Card attacker in attackers)
             {
-                if(!(attacker.cardData.keywords.Contains(Keywords.TUNNEL)&&!blocker.cardData.keywords.Contains(Keywords.TUNNEL))) EligibleAttackers.Add(attacker);
+                if(!(attacker.data.keywords.Contains(Keywords.TUNNEL)&&!blocker.data.keywords.Contains(Keywords.TUNNEL))) EligibleAttackers.Add(attacker);
             }
             
             List<Card> blockee = (await ChooseUpToXCardsFromList(1, EligibleAttackers));
@@ -173,7 +173,7 @@ public class CardPlayerData
         {
             for (int j = 0; j < _decks.GetLength(1); j++)
             {
-                _decks[i,j] = cardDataLoader.cardDatabase["Hammond Banks"];
+                _decks[i, j] = collection[i * 4 + j];
             }
         }
     }
