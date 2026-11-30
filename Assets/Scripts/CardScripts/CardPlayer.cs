@@ -155,7 +155,7 @@ public class CardPlayerData
     public CardData[,] decks = new CardData[3, 4];
     public TextAsset csv;
     public String cardArtFolderPath;
-    private CardDataLoader cardDataLoader;
+    
     
 
     public CardPlayerData(List<CardData> collection, String name = "Chuddy Default Player")
@@ -163,7 +163,7 @@ public class CardPlayerData
         this.collection = collection;
         this.name = name;
         
-        cardDataLoader = new CardDataLoader(csv, cardArtFolderPath);
+        
         ConstructStarterDecks(decks);
     }
 

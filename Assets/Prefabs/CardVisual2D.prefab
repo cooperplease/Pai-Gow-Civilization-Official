@@ -208,7 +208,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: -1
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!114 &4623571076581218561
 MonoBehaviour:
@@ -409,8 +409,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2576492308324554994}
-  - component: {fileID: 7005029117493554523}
   - component: {fileID: 491782418822505850}
+  - component: {fileID: 5322131921565044997}
   m_Layer: 0
   m_Name: CardVisual2D
   m_TagString: Untagged
@@ -434,34 +434,6 @@ Transform:
   - {fileID: 8143883220361845674}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7005029117493554523
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3074245073599991756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc476f08e27f04dd2a4b47d1babaecb8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardVisual
-  selection: {fileID: 195260817732156731}
-  canvas: {fileID: 2883588962145659102}
-  art: {fileID: 6083683765692322013}
-  cardName: {fileID: 5227831650920334645}
-  cardDescription: {fileID: 916670509529566731}
-  stats: {fileID: 0}
-  flavorText: {fileID: 0}
-  col: {fileID: 491782418822505850}
-  hoverRotationAmount: 5
-  rotationSnapiness: 0.1
-  movementSnapiness: 0.01
-  selectableColor: {r: 0.023584902, g: 0.8614178, b: 1, a: 1}
-  hoveredSelectableColor: {r: 0.023529412, g: 0.6901961, b: 0.79607844, a: 1}
-  selectedColor: {r: 0, g: 1, b: 0.32666826, a: 1}
-  basePos: {x: 0, y: 0, z: 0}
-  baseRot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &491782418822505850
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -483,6 +455,34 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.6111493, y: 3.6387327, z: 0.20076874}
   m_Center: {x: 0.0063431263, y: -0.012686372, z: 0.006343141}
+--- !u!114 &5322131921565044997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3074245073599991756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 636b2dcf5406a084585744903958a75e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardVisual2D
+  selection: {fileID: 195260817732156731}
+  canvas: {fileID: 2883588962145659102}
+  art: {fileID: 6083683765692322013}
+  cardName: {fileID: 5227831650920334645}
+  cardDescription: {fileID: 916670509529566731}
+  stats: {fileID: 916670509529566731}
+  flavorText: {fileID: 916670509529566731}
+  col: {fileID: 491782418822505850}
+  hoverRotationAmount: 2
+  rotationSnapiness: 0.01
+  movementSnapiness: 1
+  selectableColor: {r: 0, g: 0, b: 0, a: 0}
+  hoveredSelectableColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  basePos: {x: 0, y: 0, z: 0}
+  baseRot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &3886060379433643212
 GameObject:
   m_ObjectHideFlags: 0

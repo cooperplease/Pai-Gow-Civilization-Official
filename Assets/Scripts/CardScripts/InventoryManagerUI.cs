@@ -13,18 +13,17 @@ public class InventoryManagerUI : MonoBehaviour
     [SerializeField] private GameObject panel2;
     [SerializeField] private GameObject panel3;
     
-    CardDataLoader cardDataLoader;
-    public TextAsset csv;
-    public String cardArtFolderPath;
+    
+    
     
 
     void Start()
     {
-        cardDataLoader = new CardDataLoader(csv, cardArtFolderPath);
+        
         List<CardData> collection = new List<CardData>();
         for (int i = 0; i < 12; i++)
         {
-            collection.Add(cardDataLoader.cardDatabase["Hammond Banks"]);
+            collection.Add(CardDataLoader.cardDatabase["Hammond Banks"]);
         }
         CardPlayerData playerData = new CardPlayerData(collection);
         InstantiateCards(playerData.decks);
@@ -51,9 +50,9 @@ public class InventoryManagerUI : MonoBehaviour
         float yPos = 0;
         GameObject panel;
         Vector2 panelPadding = new Vector2(((panel1.GetComponent<RectTransform>().rect.width -
-                                           (2 * CardPrefab.GetComponent<RectTransform>().rect.width)) / 3), 
+                                           (2 * CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.width)) / 3), 
             ((panel1.GetComponent<RectTransform>().rect.height -
-              (2 * CardPrefab.GetComponent<RectTransform>().rect.height)) / 3));
+              (2 * CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.height)) / 3));
             
         switch (i)
         {
@@ -77,16 +76,16 @@ public class InventoryManagerUI : MonoBehaviour
                 yPos += panelPadding.y;
                 break;
             case 1:
-                xPos += panelPadding.x*2 + CardPrefab.GetComponent<RectTransform>().rect.width;
+                xPos += panelPadding.x*2 + CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.width;
                 yPos += panelPadding.y;
                 break;
             case 2:
                 xPos += panelPadding.x;
-                yPos += panelPadding.y*2 + CardPrefab.GetComponent<RectTransform>().rect.height;
+                yPos += panelPadding.y*2 + CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.height;
                 break;
             case 3:
-                xPos += panelPadding.x*2 + CardPrefab.GetComponent<RectTransform>().rect.width;
-                yPos += panelPadding.y*2 + CardPrefab.GetComponent<RectTransform>().rect.height;
+                xPos += panelPadding.x*2 + CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.width;
+                yPos += panelPadding.y*2 + CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.height;
                 break;
         }
         return new Vector2(xPos, yPos);

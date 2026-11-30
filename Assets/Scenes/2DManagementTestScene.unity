@@ -316,6 +316,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2404410025177706006, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: csv
+      value: 
+      objectReference: {fileID: 4900000, guid: 081f4d5edcef44d85b24386636d4994f, type: 3}
+    - target: {fileID: 2404410025177706006, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: cardArtFolderPath
+      value: CardArt
+      objectReference: {fileID: 0}
     - target: {fileID: 3238651593006567587, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1477.2317

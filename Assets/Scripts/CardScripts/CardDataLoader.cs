@@ -4,13 +4,16 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class CardDataLoader
+public static class CardDataLoader
 {
-    public Dictionary<String, CardData> cardDatabase { get; private set; }
+    public static Dictionary<String, CardData> cardDatabase { get; private set; }
+    
+    static string csv = Resources.Load<TextAsset>("CardData").text;
+    private static string cardArtPath = "CardArt";
 
-    public CardDataLoader(TextAsset csv, String cardArtPath)
+    static CardDataLoader(/*TextAsset csv, String cardArtPath*/)
     {
-        string[] data = csv.text.Split("\r\n",'\n');
+        string[] data = csv.Split("\r\n",'\n');
         
         cardDatabase = new Dictionary<string, CardData>();
         foreach (string line in data)
