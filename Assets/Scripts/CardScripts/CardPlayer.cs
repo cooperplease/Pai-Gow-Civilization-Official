@@ -152,10 +152,29 @@ public class CardPlayerData
 {
     public List<CardData> collection = new List<CardData>();
     public String name;
+    public CardData[,] decks = new CardData[3, 4];
+    public TextAsset csv;
+    public String cardArtFolderPath;
+    private CardDataLoader cardDataLoader;
+    
 
     public CardPlayerData(List<CardData> collection, String name = "Chuddy Default Player")
     {
         this.collection = collection;
         this.name = name;
+        
+        cardDataLoader = new CardDataLoader(csv, cardArtFolderPath);
+        ConstructStarterDecks(decks);
+    }
+
+    private void ConstructStarterDecks(CardData[,] _decks)
+    {
+        for (int i = 0; i < _decks.GetLength(0); i++)
+        {
+            for (int j = 0; j < _decks.GetLength(1); j++)
+            {
+                _decks[i,j] = cardDataLoader.cardDatabase["Hammond Banks"];
+            }
+        }
     }
 }
