@@ -17,13 +17,13 @@ public class CardPlayer
     public CardZone inPlay;
     public CardZone graveyard;
     public CardPlayer opponent;
-    
+
     public static readonly List<string> CpuTypes = new List<string>
     {
         "Basic",
         "Competitive",
         "Airhead"
-    }
+    };
     
 
     public CardPlayer(CardPlayerData data)
@@ -38,6 +38,7 @@ public class CardPlayer
     public static string GetRandomCpuTypes()
     {
         int index = UnityEngine.Random.Range(0, CpuTypes.Count);
+        return null;
     }
 
     public void SetLife(int value)

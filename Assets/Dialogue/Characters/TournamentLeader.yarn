@@ -1,0 +1,11 @@
+﻿title: TournamentLeaderStart
+position: 0,0
+---
+Tournament Leader: Welcome to the Pai Gow Tournament! I am your tournament leader, Sir Paigowlious!
+-> Oh!
+    Tournament Leader: Yeah... that's not really my name.
+-> How can I play?
+    Tournament Leader: Go through those doors to face your opponent! There's a manual over there. 
+    <<deactivate TournamentLeader>>
+    Tournament Leader: Good luck!
+===
