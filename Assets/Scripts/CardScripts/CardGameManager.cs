@@ -342,7 +342,7 @@ public class RoundManager
     private async Task PreCombat()
     {
         triggerEventSystem.TriggerEvent(new  GameEvent("PreCombatStep"));
-        TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer()), new ActivePlayer()));
+        TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(),"Choose a card to play"), new ActivePlayer()));
         await new Trigger(triggerData, this).Activate();
     }
 
@@ -468,7 +468,7 @@ public class RoundManager
     private async Task PostCombat()
     {
         triggerEventSystem.TriggerEvent(new  GameEvent("PostCombatStep"));
-        TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer()),new ActivePlayer()));
+        TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(),"Choose a card to play."),new ActivePlayer()));
         await new Trigger(triggerData, this).Activate();
     }
 

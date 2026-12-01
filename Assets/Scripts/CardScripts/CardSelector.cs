@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -11,9 +12,11 @@ public abstract class CardSelector
 public class AnyCardInMyHand : CardSelector
 {
     private PlayerSelector playerSelector;
-    public AnyCardInMyHand(PlayerSelector player)
+    private String instruction;
+    public AnyCardInMyHand(PlayerSelector player,  String instruction = null)
     {
         playerSelector = player;
+        this.instruction = instruction;
     }
     public override async Task<List<Card>> Resolve(EffectContext source)
     {
@@ -25,7 +28,7 @@ public class AnyCardInMyHand : CardSelector
             return new List<Card>();
         }
 
-        return await player.ChooseCardInHand();
+        return await player.ChooseCardInHand(instruction);
     }
 }
 
@@ -83,7 +86,7 @@ public class ChooseAttackers : CardSelector
                 options.Add(card);
             }
         }
-        List<Card> result = await player.ChooseCardsFromList(options);
+        List<Card> result = await player.ChooseCardsFromList(options, "Choose Attackers");
         return result;
     }
 }

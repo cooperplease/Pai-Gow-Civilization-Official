@@ -91,31 +91,31 @@ public class CardPlayer
         return results[0];
     }
 
-    public async Task<List<Card>> ChooseCardInPlay()
+    public async Task<List<Card>> ChooseCardInPlay(String instruction = null)
     {
         //todo: real choice
         List<Card> options = inPlay.cards.Concat(opponent.inPlay.cards).ToList();
         if (options.Count<1) return new List<Card>();
-        return await ChooseUpToXCardsFromList(1, options);
+        return await ChooseUpToXCardsFromList(1, options, instruction);
     }
     
-    public async Task<List<Card>> ChooseCardInHand()
+    public async Task<List<Card>> ChooseCardInHand(String instruction = null)
     {
         //todo: real choice
         List<Card> options = hand.cards;
         if (options.Count<1) return new List<Card>();
-        return await ChooseUpToXCardsFromList(1, options);
+        return await ChooseUpToXCardsFromList(1, options, instruction);
     }
 
-    public async Task<List<Card>> ChooseCardsFromList(List<Card> cards)
+    public async Task<List<Card>> ChooseCardsFromList(List<Card> cards, String instruction = null)
     {
         if(cards.Count<1) return new List<Card>();
         //todo: real choice
-        return await ChooseUpToXCardsFromList(cards.Count, cards);
+        return await ChooseUpToXCardsFromList(cards.Count, cards,instruction);
         return cards;
     }
     
-    public virtual async Task<List<Card>> ChooseUpToXCardsFromList(int x, List<Card> cards)
+    public virtual async Task<List<Card>> ChooseUpToXCardsFromList(int x, List<Card> cards,String instruction = null)
     {
         if(cards.Count<1) return new List<Card>();
         //todo: real choice
