@@ -1838,7 +1838,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &591861597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1989,11 +1989,11 @@ Transform:
   m_GameObject: {fileID: 591861596}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7093193, z: -0, w: 0.7048874}
-  m_LocalPosition: {x: -1.42, y: 1.02, z: 0.08}
+  m_LocalPosition: {x: -22.43, y: -1.10912, z: 0.29628}
   m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1866069921}
   m_LocalEulerAnglesHint: {x: 0, y: -90.359, z: 0}
 --- !u!135 &591861603
 SphereCollider:
@@ -4897,6 +4897,7 @@ Transform:
   - {fileID: 1485933323}
   - {fileID: 46340257}
   - {fileID: 1338963999}
+  - {fileID: 591861602}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1892002455
@@ -5924,6 +5925,5 @@ SceneRoots:
   m_Roots:
   - {fileID: 1226597550}
   - {fileID: 117286265}
-  - {fileID: 591861602}
   - {fileID: 15730330}
   - {fileID: 1866069921}
