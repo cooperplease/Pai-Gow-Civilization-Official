@@ -26,9 +26,10 @@ public class CardSystemTest : MonoBehaviour
                 Keywords.QUICK, Keywords.POWERTHROUGH
             });
         List<CardData> collection = new List<CardData>();
-        for (int i = 0; i < 12; i++)
+        for (int i = 0; i < 6; i++)
         {
-            collection.Add(CardDataLoader.cardDatabase["Jonesey the Dog"]);
+            collection.Add(CardDataLoader.GetCardData("Jonesey the Dog"));
+            collection.Add(CardDataLoader.GetCardData("Flasher"));
         }
         CardPlayerData playerData = new CardPlayerData(collection, "Human");
         CardPlayerData playerData2 = new CardPlayerData(collection, "Chuddy");

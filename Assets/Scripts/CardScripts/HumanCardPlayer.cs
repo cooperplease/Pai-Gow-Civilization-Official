@@ -11,9 +11,10 @@ public class HumanCardPlayer : CardPlayer
         this.visual = visual;
     }
 
-    public override async Task<List<Card>> ChooseUpToXCardsFromList(int x, List<Card> cards)
+    public override async Task<List<Card>> ChooseUpToXCardsFromList(int x, List<Card> cards, String instruction = null)
     {
         if(cards.Count<1 || x<1) return new List<Card>();
+        visual.SetInstructionText(instruction);
         return await visual.ChooseRangeOfCardsFromList(0,x, cards);
     }
 
@@ -30,6 +31,7 @@ public class HumanCardPlayer : CardPlayer
         while (true)
         {
             visual.DisplayBlocks(Blocks);
+            visual.SetInstructionText("Choose blockers");
             Card defender = await HighlightFromList(defenders);
             if (defender == null) break;
             
@@ -51,6 +53,7 @@ public class HumanCardPlayer : CardPlayer
                 Blocks.Add(defender, blockee);
             }
         }
+        visual.SetInstructionText("");
         visual.ClearBlocks();
         return Blocks;
     }
