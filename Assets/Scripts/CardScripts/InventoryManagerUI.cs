@@ -36,10 +36,17 @@ public class InventoryManagerUI : MonoBehaviour
         {
             for (int j = 0; j < _decks.GetLength(1); j++)
             {
-                GameObject newCard = GameObject.Instantiate(CardPrefab);
+                GameObject newCard;
+                if (i == 0)
+                {
+                    newCard = GameObject.Instantiate(CardPrefab, panel1.transform, false);
+                }else if (i == 1)
+                {
+                    newCard = GameObject.Instantiate(CardPrefab, panel2.transform, false);
+                }else newCard = GameObject.Instantiate(CardPrefab, panel3.transform, false);
                 newCard.GetComponent<CardVisual2D>().SetStats(_decks[i, j]);
                 Vector2 cardPosition = GetPosition(i, j);
-                newCard.transform.position = cardPosition;
+                newCard.GetComponent<RectTransform>().anchoredPosition = cardPosition;
             }
         }
     }
@@ -50,24 +57,11 @@ public class InventoryManagerUI : MonoBehaviour
         float yPos = 0;
         GameObject panel;
         Vector2 panelPadding = new Vector2(((panel1.GetComponent<RectTransform>().rect.width -
-                                           (2 * CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.width)) / 3), 
+                                           (2 * CardPrefab.GetComponent<RectTransform>().rect.width)) / 3), 
             ((panel1.GetComponent<RectTransform>().rect.height -
-              (2 * CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.height)) / 3));
+              (2 * CardPrefab.GetComponent<RectTransform>().rect.height)) / 3));
             
-        switch (i)
-        {
-            case 0:
-                xPos += panel1.transform.position.x;
-                break;
-            case 1:
-                xPos += panel2.transform.position.x;
-                break;
-            case 2:
-                xPos += panel3.transform.position.x;
-                break;
-        }
-
-        yPos += panel1.transform.position.y;
+        
 
         switch (j)
         {
@@ -76,16 +70,16 @@ public class InventoryManagerUI : MonoBehaviour
                 yPos += panelPadding.y;
                 break;
             case 1:
-                xPos += panelPadding.x*2 + CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.width;
+                xPos += panelPadding.x*2 + CardPrefab.GetComponent<RectTransform>().rect.width;
                 yPos += panelPadding.y;
                 break;
             case 2:
                 xPos += panelPadding.x;
-                yPos += panelPadding.y*2 + CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.height;
+                yPos += panelPadding.y*2 + CardPrefab.GetComponent<RectTransform>().rect.height;
                 break;
             case 3:
-                xPos += panelPadding.x*2 + CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.width;
-                yPos += panelPadding.y*2 + CardPrefab.GetComponent<CardVisual2D>().canvas.GetComponent<RectTransform>().rect.height;
+                xPos += panelPadding.x*2 + CardPrefab.GetComponent<RectTransform>().rect.width;
+                yPos += panelPadding.y*2 + CardPrefab.GetComponent<RectTransform>().rect.height;
                 break;
         }
         return new Vector2(xPos, yPos);

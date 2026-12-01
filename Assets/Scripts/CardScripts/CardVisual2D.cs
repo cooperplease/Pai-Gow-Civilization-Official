@@ -39,6 +39,11 @@ public class CardVisual2D : MonoBehaviour
   
     private Vector3 moveVelocity = Vector3.zero;
 
+    void Start()
+    {
+        canvas = this.GetComponentInParent<Canvas>();
+    }
+
     public void SetStats(CardData data)
     {
         cardName.text = data.name;
