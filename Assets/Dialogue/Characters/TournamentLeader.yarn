@@ -1,0 +1,22 @@
+﻿title: TournamentLeaderStart
+position: 0,0
+---
+<<once>>
+Tournament Leader: Welcome to the Pai Gow Tournament! I am your tournament leader, Sir Paigowlious! Not really sure how I got this job, but hey, it's better than playing, right!
+Tournament Leader: --I mean, playing is fun too! *Just not the whole losing part...*
+Tournament Leader: Anyways. Ill be here when you have questions, and to coordinate matches. When you are ready for your first round, just let me know.
+<<else>>
+Tournament Leader: How can I help?
+-> Tell me more about the tournament.
+    Tournament Leader: Well, its my first time running it, so I am not exactly sure what its like.
+    Tournament Leader: All I know is that to do the best you can do is the best thing TO do, if you are you and you play your cards true!
+    Tournament Leader: Does that help?
+-> Is Sir Paigowlious your real name?
+    Tournament Leader: Yes.
+-> How can I win?
+    Tournament Leader: I actually have never played the game before, but I know you have what it takes.
+-> I'm ready to play!
+    Tournament Leader: Go through those doors to face your opponent! There's a manual over there. 
+    Tournament Leader: Good luck!
+<<endonce>>
+===
