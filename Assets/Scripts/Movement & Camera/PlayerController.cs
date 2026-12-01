@@ -62,6 +62,11 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
         _moveInput = context.ReadValue<Vector2>();
     }
 
+    public void StopMovement()
+    {
+        _moveInput = Vector2.zero;
+    }
+
     public void OnLook(InputAction.CallbackContext context) { }
     public void OnInteract(InputAction.CallbackContext context) { }
     public void OnSprint(InputAction.CallbackContext context) { }
