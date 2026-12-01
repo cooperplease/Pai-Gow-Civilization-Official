@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
-public class CPUCardPlayer : CardPlayer
+public class NPCCardPlayer : CardPlayer
 {
     Personality personality;
     public Queue<List<CardData>> decks;
     
-    public CPUCardPlayer(CPUCardPlayerData cpuData) : base(cpuData.data)
+    public NPCCardPlayer(CPUCardPlayerData cpuData) : base(cpuData.data)
     {
         this.personality = cpuData.personality;
         this.decks = cpuData.decks;
