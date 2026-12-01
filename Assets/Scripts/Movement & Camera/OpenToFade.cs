@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using Yarn.Unity;
 
 public class OpenToFade : MonoBehaviour
 {
@@ -7,6 +8,9 @@ public class OpenToFade : MonoBehaviour
     [SerializeField] public MonoBehaviour[] movementLock;
     
     public PlayerController playerController;
+
+    public DialogueRunner dialogueRunner;
+    public string startNode = "WakeUp";
 
     IEnumerator Start()
     {
@@ -23,7 +27,14 @@ public class OpenToFade : MonoBehaviour
             yield return null;
         }
         fade.alpha = 0;
-        
+
+        dialogueRunner.onDialogueComplete.AddListener(Unlock);
+        dialogueRunner.StartDialogue(startNode);
+    }
+
+    void Unlock()
+    {
+        dialogueRunner.onDialogueComplete.RemoveListener(Unlock);
         foreach(var s in movementLock) s.enabled = true;
     }
 }
