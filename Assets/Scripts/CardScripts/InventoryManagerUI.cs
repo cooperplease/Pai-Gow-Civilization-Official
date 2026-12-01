@@ -19,14 +19,7 @@ public class InventoryManagerUI : MonoBehaviour
 
     void Start()
     {
-        
-        List<CardData> collection = new List<CardData>();
-        for (int i = 0; i < 12; i++)
-        {
-            collection.Add(CardDataLoader.cardDatabase["Hammond Banks"]);
-        }
-        CardPlayerData playerData = new CardPlayerData(collection);
-        InstantiateCards(playerData.decks);
+        InstantiateCards(GlobalVariables.PlayerData.decks);
     }
 
     private void InstantiateCards(CardData[,] _decks)

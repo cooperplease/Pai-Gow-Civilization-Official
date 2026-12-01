@@ -180,7 +180,11 @@ public class CardPlayerData
     {
         this.collection = collection;
         this.name = name;
-        
+
+        for (int i = 0; i < 12; i++)
+        {
+            collection.Add(CardDataLoader.cardDatabase["Jonesey the Dog"]);
+        }
         
         ConstructStarterDecks(decks);
     }

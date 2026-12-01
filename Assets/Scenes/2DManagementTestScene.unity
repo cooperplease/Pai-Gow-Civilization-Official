@@ -321,8 +321,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4900000, guid: 081f4d5edcef44d85b24386636d4994f, type: 3}
     - target: {fileID: 2404410025177706006, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: CardPrefab
+      value: 
+      objectReference: {fileID: 3074245073599991756, guid: de89b2ed22f5dd4408bd3d9fedcb9344, type: 3}
+    - target: {fileID: 2404410025177706006, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
       propertyPath: cardArtFolderPath
       value: CardArt
+      objectReference: {fileID: 0}
+    - target: {fileID: 2605451566844667802, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2605451566844667802, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3238651593006567587, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -362,6 +374,26 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3238651593006567587, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5754568329493983710, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5754568329493983710, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7838949994953753827, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206612406798997176, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206612406798997176, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9045676919918346061, guid: 96e58d249cd2a84478ce4298dc0948d3, type: 3}
