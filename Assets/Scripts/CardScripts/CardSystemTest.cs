@@ -13,11 +13,9 @@ public class CardSystemTest : MonoBehaviour
 
     public String cardArtFolderPath;
     
-    CardDataLoader cardDataLoader;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        cardDataLoader = new CardDataLoader(csv,cardArtFolderPath);
         
         TriggerData UpkeepGain3life = new TriggerData("UpkeepStep",
             new Conditional(new InZone(new ThisCard(), CardZone.ZoneType.INPLAY),new Conditional(new OwnerIsActivePlayer(new ThisCard()),new ChangeLife(new Owner(), 3))));
@@ -28,7 +26,7 @@ public class CardSystemTest : MonoBehaviour
         List<CardData> collection = new List<CardData>();
         for (int i = 0; i < 12; i++)
         {
-            collection.Add(cardDataLoader.cardDatabase["Jonesey the Dog"]);
+            collection.Add(CardDataLoader.GetCardData("Jonesey the Dog"));
         }
         CardPlayerData playerData = new CardPlayerData(collection, "Human");
         CardPlayerData playerData2 = new CardPlayerData(collection, "Chuddy");

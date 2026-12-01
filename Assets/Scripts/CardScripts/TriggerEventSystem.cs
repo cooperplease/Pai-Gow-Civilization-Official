@@ -31,7 +31,6 @@ public class TriggerEventSystem
         }
     }
     
-    public async Task TriggerEvent(GameEvent gameEvent)
     {
         String eventName = gameEvent.Name;
         if (triggers.TryGetValue(eventName, out var list))
@@ -39,7 +38,6 @@ public class TriggerEventSystem
             Debug.Log(eventName+ " triggered");
             foreach (Trigger trigger in new List<Trigger>(list))
             {
-                if(trigger!=null) await trigger.Activate(gameEvent);
             }
         }
         else
@@ -47,7 +45,6 @@ public class TriggerEventSystem
             Debug.Log(eventName+ " triggered with 0 listeners");
         }
 
-        await StateBasedActions();
     }
 }
 

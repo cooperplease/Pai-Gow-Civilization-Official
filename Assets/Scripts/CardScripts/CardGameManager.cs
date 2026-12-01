@@ -124,10 +124,8 @@ public class RoundManager
         foreach(Card card in deck1) card.RegisterTriggers(this);
         foreach(Card card in deck2) card.RegisterTriggers(this);
        
-        await triggerEventSystem.TriggerEvent(new GameEvent("RoundStart"));
         while (true)
         {
-            await triggerEventSystem.TriggerEvent(new GameEvent("TurnStart"));
             await PlayStep(Untap);
             await PlayStep(Upkeep);
             
@@ -215,34 +213,28 @@ public class RoundManager
         }
         foreach (Card card in cards)
         {
-            await triggerEventSystem.TriggerEvent(new GameEvent("CardDied", card));
         }
     }
 
     public async Task TapCard(Card card)
     {
         card.Tap();
-        await triggerEventSystem.TriggerEvent(new GameEvent("CardTap", card));
     }
     
     public async Task UntapCard(Card card)
     {
         card.Untap();
-        await triggerEventSystem.TriggerEvent(new GameEvent("CardUntap", card));
     }
     
     public async Task DeclareAttacker(Card card)
     {
         card.state.DeclareAttacker();
-        await triggerEventSystem.TriggerEvent(new  GameEvent("CardDeclaredAttacker", card));
         await TapCard(card);
     }
     
     public async Task AssignBlock(Card blocker, Card attacker)
     {
         blocker.state.DeclareBlocker(attacker);
-        await triggerEventSystem.TriggerEvent(new  GameEvent("CardDeclaredBlocker", blocker));
-        await triggerEventSystem.TriggerEvent(new  GameEvent("CardDeclaredBlocked", attacker));
     }
     
     public async Task ChangeLife(CardPlayer player, int delta)
@@ -256,11 +248,9 @@ public class RoundManager
     {
         if (delta < 0)
         {
-            await triggerEventSystem.TriggerEvent(new GameEvent("PlayerLostLife", player, Math.Abs(delta)));
         }
         else if (delta > 0)
         {
-            await triggerEventSystem.TriggerEvent(new GameEvent("PlayerGainedLife", player, Math.Abs(delta)));
         }
         Debug.Log(player.name + " life changed by "  + delta + " life new life total: "+  player.life);
     }
@@ -270,8 +260,6 @@ public class RoundManager
         CardZone oldZone = card.state.zone;
         CardZone.MoveCard(card, to);
         Debug.Log("move card: " + card +" to zone: " + to);
-        await triggerEventSystem.TriggerEvent(new GameEvent("CardLeftZone", card, from: oldZone));
-        await triggerEventSystem.TriggerEvent(new GameEvent("CardEnteredZone", card, to: to));
     }
 
     public async Task PlayCard(CardPlayer player, Card card)
@@ -283,7 +271,6 @@ public class RoundManager
     {
         foreach (Card card in cards)
         {
-            await triggerEventSystem.TriggerEvent(new GameEvent("PlayerPlayedCard", card, player));
             if (player == null)
             {
                 Debug.Log("null player");
@@ -298,33 +285,28 @@ public class RoundManager
 
     private async Task Untap()
     {
-        await triggerEventSystem.TriggerEvent(new GameEvent("UntapStep"));
         TriggerData triggerData = new TriggerData("", new Untap(new AllMyCardsInPlay(new ActivePlayer())));
         await new Trigger(triggerData,this).Activate();
     }
 
     private async Task Upkeep()
     {
-        await triggerEventSystem.TriggerEvent(new GameEvent("UpkeepStep"));
     }
 
     private async Task PreCombat()
     {
-        await triggerEventSystem.TriggerEvent(new  GameEvent("PreCombatStep"));
         TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer()), new ActivePlayer()));
         await new Trigger(triggerData, this).Activate();
     }
 
     private async Task DeclareAttackers()
     {
-        await triggerEventSystem.TriggerEvent(new  GameEvent("DeclareAttackersStep"));
         TriggerData triggerData = new TriggerData("", new DeclareAttacker(new ChooseAttackers()));
         await new Trigger(triggerData,this).Activate();
     }
 
     private async Task DeclareBlockers()
     {
-        await triggerEventSystem.TriggerEvent(new  GameEvent("DeclareBlockersStep"));
         TriggerData triggerData = new TriggerData("", new AssignBlockers());
         await new Trigger(triggerData,this).Activate();
     }
@@ -347,7 +329,6 @@ public class RoundManager
 
     private async Task Damage()
     {
-        await triggerEventSystem.TriggerEvent(new GameEvent("DamageStep"));
         List<Card> attackers = new List<Card>();
         foreach (Card card in activePlayer.inPlay.cards)
         {
@@ -414,12 +395,10 @@ public class RoundManager
         {
             if (damage.amount <= 0) continue;
             
-            await triggerEventSystem.TriggerEvent(new GameEvent("CardDealDamage", damage.source, damage.source.state.owner, amount: damage.amount));
             Debug.Log("card: "+damage.source.cardData.name +" deals damage: "+ damage.amount);
  
             if (damage.targetCard != null)
             {
-                await triggerEventSystem.TriggerEvent(new GameEvent("CardTakeDamage", damage.targetCard, damage.targetCard.state.owner, amount: damage.amount));
                 Debug.Log("card: "+damage.targetCard.cardData.name +" takes damage: "+ damage.amount+ " new toughness: "+damage.targetCard.Toughness);
             }
             else
@@ -436,14 +415,12 @@ public class RoundManager
     
     private async Task PostCombat()
     {
-        await triggerEventSystem.TriggerEvent(new  GameEvent("PostCombatStep"));
         TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer()),new ActivePlayer()));
         await new Trigger(triggerData, this).Activate();
     }
 
     private async Task Endstep()
     {
-        await triggerEventSystem.TriggerEvent(new  GameEvent("EndStep"));
         TriggerData triggerData = new TriggerData("", new EndstepReset(new AllCardsInPlay()));
         await new Trigger(triggerData,this).Activate();
     }

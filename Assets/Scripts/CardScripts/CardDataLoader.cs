@@ -4,11 +4,8 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class CardDataLoader
 {
-    public Dictionary<String, CardData> cardDatabase { get; private set; }
 
-    public CardDataLoader(TextAsset csv, String cardArtPath)
     {
         string[] data = csv.text.Split("\r\n",'\n');
         
