@@ -4,13 +4,15 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class CardDataLoader
+public static class CardDataLoader
 {
-    public Dictionary<String, CardData> cardDatabase { get; private set; }
+    private static Dictionary<String, CardData> cardDatabase;
+    static string csv = Resources.Load<TextAsset>("CardData").text;
+    static string cardArtPath = "CardArt";
 
-    public CardDataLoader(TextAsset csv, String cardArtPath)
+    static void Initialize()
     {
-        string[] data = csv.text.Split("\r\n",'\n');
+        string[] data = csv.Split("\r\n",'\n');
         
         cardDatabase = new Dictionary<string, CardData>();
         foreach (string line in data)
@@ -33,6 +35,9 @@ public class CardDataLoader
                     case "POWERTHROUGH":
                         keywordsList.Add(Keywords.POWERTHROUGH);
                         break;
+                    case "FLASH":
+                        keywordsList.Add(Keywords.FLASH);
+                        break;
                     default:
                         Debug.Log(keyword + " failed to find keyword from csv");
                         break;
@@ -49,6 +54,21 @@ public class CardDataLoader
             CardData newCardData = new CardData(name,description,flavorText, power, toughness,sprite,null,keywordsList);
             cardDatabase.Add(name,newCardData);
         }
+    }
+
+    public static CardData GetCardData(String name)
+    {
+        if (cardDatabase == null)
+        {
+            Initialize();
+        }
+
+        if (!cardDatabase.ContainsKey(name))
+        {
+            Debug.Log(name + " not found");
+            return null;
+        }
+        return cardDatabase[name];
     }
     
 
