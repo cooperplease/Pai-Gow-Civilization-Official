@@ -126,12 +126,12 @@ public class RoundManager
         foreach(Card card in deck2) card.RegisterTriggers(this);
        
         triggerEventSystem.TriggerEvent(new GameEvent("RoundStart"));
-        await ResolveStack();
         
         while (true)
         {
             triggerEventSystem.TriggerEvent(new GameEvent("TurnStart"));
-            await ResolveStack();
+            player1.SetCardsToPlayThisTurn(1);
+            player2.SetCardsToPlayThisTurn(1);
             
             await PlayStep(Untap);
             await PlayStep(Upkeep);
@@ -165,20 +165,23 @@ public class RoundManager
         
         while (!roundOver)
         {
+            Debug.Log("Resolve Stack");
             await CheckStateBasedActions();
             if (roundOver) break;
 
             if (triggerEventSystem.PendingObjects)
             {
+                Debug.Log("adding events to stack");
+                triggerEventSystem.AddTriggersToStack(stack);
+                await InstantSpeed();
                 triggerEventSystem.AddTriggersToStack(stack);
                 continue;
             }
-
+            
             if (stack.IsEmpty) break;
 
             await stack.ResolveNextTrigger();
         }
-      
        resolvingStack = false;
     }
 
@@ -314,6 +317,7 @@ public class RoundManager
     {
         foreach (Card card in cards)
         {
+            if(!player.CanPlayACard) return;
             triggerEventSystem.TriggerEvent(new GameEvent("PlayerPlayedCard", card, player));
             if (player == null)
             {
@@ -324,6 +328,11 @@ public class RoundManager
                 Debug.Log("null zone");
             }
             await MoveCard(card, player.inPlay);
+            player.ChangeCardsToPlayThisTurn(-1);
+            if (card.cardData.keywords.Contains(Keywords.GOAGAIN))
+            {
+                player.ChangeCardsToPlayThisTurn(1);
+            }
         }
     }
 
@@ -331,7 +340,7 @@ public class RoundManager
     {
         triggerEventSystem.TriggerEvent(new GameEvent("UntapStep"));
         TriggerData triggerData = new TriggerData("", new Untap(new AllMyCardsInPlay(new ActivePlayer())));
-        await new Trigger(triggerData,this).Activate();
+        triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
     }
 
     private async Task Upkeep()
@@ -342,22 +351,25 @@ public class RoundManager
     private async Task PreCombat()
     {
         triggerEventSystem.TriggerEvent(new  GameEvent("PreCombatStep"));
-        TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(),"Choose a card to play"), new ActivePlayer()));
-        await new Trigger(triggerData, this).Activate();
+        if(activePlayer.CanPlayACard)
+        {
+            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        }
     }
 
     private async Task DeclareAttackers()
     {
         triggerEventSystem.TriggerEvent(new  GameEvent("DeclareAttackersStep"));
         TriggerData triggerData = new TriggerData("", new DeclareAttacker(new ChooseAttackers()));
-        await new Trigger(triggerData,this).Activate();
+        triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
     }
 
     private async Task DeclareBlockers()
     {
         triggerEventSystem.TriggerEvent(new  GameEvent("DeclareBlockersStep"));
         TriggerData triggerData = new TriggerData("", new AssignBlockers());
-        await new Trigger(triggerData,this).Activate();
+        triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
     }
 
     private class DamageData
@@ -468,15 +480,39 @@ public class RoundManager
     private async Task PostCombat()
     {
         triggerEventSystem.TriggerEvent(new  GameEvent("PostCombatStep"));
-        TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(),"Choose a card to play."),new ActivePlayer()));
-        await new Trigger(triggerData, this).Activate();
+        if (activePlayer.CanPlayACard)
+        {
+            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(),"Choose a card to play."),new ActivePlayer()));
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        }
+    }
+
+    private async Task InstantSpeed()
+    {
+        Debug.Log("Checking instant speed");
+        if(activePlayer.opponent.CanPlayACard)
+        {
+            Debug.Log("checking instant speed for inactive player");
+            TriggerData triggerData = new TriggerData("",
+                new PlayCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose a card to play in response to: " + stack.abilityToResolve),
+                    new InctivePlayer()));
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        }
+        if(activePlayer.CanPlayACard)
+        {
+            Debug.Log("checking instant speed for active player");
+            TriggerData triggerData = new TriggerData("",
+                new PlayCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to :" + stack.abilityToResolve),
+                    new ActivePlayer()));
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        }
     }
 
     private async Task Endstep()
     {
         triggerEventSystem.TriggerEvent(new  GameEvent("EndStep"));
         TriggerData triggerData = new TriggerData("", new EndstepReset(new AllCardsInPlay()));
-        await new Trigger(triggerData,this).Activate();
+        triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
     }
 
     private List<Card> CreateDeck(List<CardData> cards, CardPlayer player, CardZone hand)

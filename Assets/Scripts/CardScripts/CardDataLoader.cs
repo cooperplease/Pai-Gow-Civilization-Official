@@ -35,6 +35,9 @@ public static class CardDataLoader
                     case "POWERTHROUGH":
                         keywordsList.Add(Keywords.POWERTHROUGH);
                         break;
+                    case "FLASH":
+                        keywordsList.Add(Keywords.FLASH);
+                        break;
                     default:
                         Debug.Log(keyword + " failed to find keyword from csv");
                         break;

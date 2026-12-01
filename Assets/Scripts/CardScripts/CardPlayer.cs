@@ -11,6 +11,9 @@ public class CardPlayer
     public readonly String name;
     public readonly String cpuType;
     public int life { get; private set; }
+    private int cardsToPlayThisTurn;
+    public bool CanPlayACard =>cardsToPlayThisTurn > 0;
+    
     List<CardData> collection = new List<CardData>();
     
     public CardZone hand;
@@ -49,6 +52,16 @@ public class CardPlayer
     public void ChangeLife(int delta)
     {
         life += delta;
+    }
+    
+    public void SetCardsToPlayThisTurn(int value)
+    {
+        cardsToPlayThisTurn = value;
+    }
+    
+    public void ChangeCardsToPlayThisTurn(int delta)
+    {
+        cardsToPlayThisTurn += delta;
     }
 
     public async Task<Queue<List<CardData>>> CreateRandomDecks(int numDecks, int cardsPerDeck)

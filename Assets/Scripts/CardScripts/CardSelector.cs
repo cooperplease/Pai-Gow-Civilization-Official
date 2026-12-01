@@ -32,6 +32,36 @@ public class AnyCardInMyHand : CardSelector
     }
 }
 
+public class AnyCardInMyHandWithFlash : CardSelector
+{
+    private PlayerSelector playerSelector;
+    private String instruction;
+    public AnyCardInMyHandWithFlash(PlayerSelector player,  String instruction = null)
+    {
+        playerSelector = player;
+        this.instruction = instruction;
+    }
+    public override async Task<List<Card>> Resolve(EffectContext source)
+    {
+        CardPlayer player = playerSelector.Resolve(source)[0];
+
+        if (player == null)
+        {
+            Debug.Log("no valid player");
+            return new List<Card>();
+        }
+        List<Card> options = new List<Card>();
+        foreach (Card card in player.hand.cards)
+        {
+            if (card.cardData.keywords.Contains(Keywords.FLASH))
+            {
+                options.Add(card);
+            }
+        }
+        return await player.ChooseUpToXCardsFromList(1,options,instruction);
+    }
+}
+
 public class AllMyCardsInPlay : CardSelector
 {
     private PlayerSelector _selector;

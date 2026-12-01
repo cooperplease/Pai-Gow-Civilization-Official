@@ -12,6 +12,11 @@ public class StackObject
         this.trigger = trigger;
         this.gameEvent = gameEvent;
     }
+
+    public override String ToString()
+    {
+        return trigger.ToString();
+    }
     public async Task Resolve()
     {
         await trigger.Activate(gameEvent);
@@ -21,6 +26,7 @@ public class Stack
 {
     private Stack<StackObject> stack = new Stack<StackObject>();
     public bool IsEmpty => stack.Count == 0;
+    public String abilityToResolve => stack.Peek().ToString();
 
     public void AddTrigger(StackObject stackObject)
     {
@@ -83,12 +89,18 @@ public class TriggerEventSystem
         //await StateBasedActions();
     }
 
+    public void AddPendingStackObject(StackObject stackObject)
+    {
+        pendingStackObjects.Add(stackObject);
+    }
+
     public void AddTriggersToStack(Stack stack)
     {
         foreach (StackObject stackObject in pendingStackObjects)
         {
             stack.AddTrigger(stackObject);
         }
+        pendingStackObjects.Clear();
     }
 }
 
@@ -165,6 +177,11 @@ public class Trigger
         this.data = triggerData;
         this.card = card;
         this.roundManager = roundManager;
+    }
+
+    public override string ToString()
+    {
+        return data.eventName + " " + data?.ability;
     }
 
     public void AddTrigger(TriggerEventSystem triggerEventSystem)
