@@ -3,10 +3,43 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
+public class StackObject
+{
+    private Trigger trigger;
+    private GameEvent gameEvent;
+    public StackObject(Trigger trigger,  GameEvent gameEvent)
+    {
+        this.trigger = trigger;
+        this.gameEvent = gameEvent;
+    }
+    public async Task Resolve()
+    {
+        await trigger.Activate(gameEvent);
+    }
+}
+public class Stack
+{
+    private Stack<StackObject> stack = new Stack<StackObject>();
+    public bool IsEmpty => stack.Count == 0;
+
+    public void AddTrigger(StackObject stackObject)
+    {
+        stack.Push(stackObject);
+    }
+
+    public async Task ResolveNextTrigger()
+    {
+        StackObject trigger =  stack.Pop();
+        await trigger.Resolve();
+    }
+    
+}
 public class TriggerEventSystem
 {
     Dictionary<String, List<Trigger>> triggers;
     private Func<Task> StateBasedActions;
+    private List<StackObject> pendingStackObjects = new List<StackObject>();
+    public bool PendingObjects => pendingStackObjects.Count > 0;
     
     public TriggerEventSystem(Func<Task> stateBasedActions)
     {
@@ -31,6 +64,7 @@ public class TriggerEventSystem
         }
     }
     
+    public void TriggerEvent(GameEvent gameEvent)
     {
         String eventName = gameEvent.Name;
         if (triggers.TryGetValue(eventName, out var list))
@@ -38,6 +72,7 @@ public class TriggerEventSystem
             Debug.Log(eventName+ " triggered");
             foreach (Trigger trigger in new List<Trigger>(list))
             {
+                if(trigger!=null) pendingStackObjects.Add(new  StackObject(trigger, gameEvent));
             }
         }
         else
@@ -45,6 +80,15 @@ public class TriggerEventSystem
             Debug.Log(eventName+ " triggered with 0 listeners");
         }
 
+        //await StateBasedActions();
+    }
+
+    public void AddTriggersToStack(Stack stack)
+    {
+        foreach (StackObject stackObject in pendingStackObjects)
+        {
+            stack.AddTrigger(stackObject);
+        }
     }
 }
 

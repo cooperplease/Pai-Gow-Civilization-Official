@@ -4,10 +4,15 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
+public static class CardDataLoader
 {
+    private static Dictionary<String, CardData> cardDatabase;
+    static string csv = Resources.Load<TextAsset>("CardData").text;
+    static string cardArtPath = "CardArt";
 
+    static void Initialize()
     {
-        string[] data = csv.text.Split("\r\n",'\n');
+        string[] data = csv.Split("\r\n",'\n');
         
         cardDatabase = new Dictionary<string, CardData>();
         foreach (string line in data)
@@ -46,6 +51,21 @@ using UnityEngine;
             CardData newCardData = new CardData(name,description,flavorText, power, toughness,sprite,null,keywordsList);
             cardDatabase.Add(name,newCardData);
         }
+    }
+
+    public static CardData GetCardData(String name)
+    {
+        if (cardDatabase == null)
+        {
+            Initialize();
+        }
+
+        if (!cardDatabase.ContainsKey(name))
+        {
+            Debug.Log(name + " not found");
+            return null;
+        }
+        return cardDatabase[name];
     }
     
 
