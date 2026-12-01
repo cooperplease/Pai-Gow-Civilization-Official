@@ -130,7 +130,7 @@ public class CardPlayer
 
     public virtual async Task<Dictionary<Card,Card>> AssignBlockers(List<Card> attackers, List<Card> defenders)
     {
-        if (attackers.Count<1 || defenders.Count < 1) return new Dictionary<Card, Card>();
+        if (attackers.Count <1 || defenders.Count < 1) return new Dictionary<Card, Card>();
         Dictionary<Card, Card> blocks = new Dictionary<Card, Card>();
         
         foreach (Card blocker in defenders)
@@ -140,9 +140,27 @@ public class CardPlayer
             {
                 if(!(attacker.cardData.keywords.Contains(Keywords.TUNNEL)&&!blocker.cardData.keywords.Contains(Keywords.TUNNEL))) EligibleAttackers.Add(attacker);
             }
-
-            Card blockee = (await ChooseUpToXCardsFromList(1, EligibleAttackers))[0];
-            blocks.Add(blocker, blockee);
+            
+            List<Card> blockee = (await ChooseUpToXCardsFromList(1, EligibleAttackers));
+            if (blockee!=null && blockee.Count>0)
+            {
+                if (blocks.ContainsKey(blocker))
+                {
+                    if (blocks[blocker] == blockee[0])
+                    {
+                        blocks.Remove(blocker);
+                    }
+                    else
+                    {
+                        blocks[blocker] = blockee[0];
+                    }
+                }
+                else
+                {
+                    blocks.Add(blocker, blockee[0]);
+                }
+               
+            }
         }
         return blocks;
     }
@@ -152,10 +170,29 @@ public class CardPlayerData
 {
     public List<CardData> collection = new List<CardData>();
     public String name;
+    public CardData[,] decks = new CardData[3, 4];
+    public TextAsset csv;
+    public String cardArtFolderPath;
+    private CardDataLoader cardDataLoader;
+    
 
     public CardPlayerData(List<CardData> collection, String name = "Chuddy Default Player")
     {
         this.collection = collection;
         this.name = name;
+        
+        cardDataLoader = new CardDataLoader(csv, cardArtFolderPath);
+        ConstructStarterDecks(decks);
+    }
+
+    private void ConstructStarterDecks(CardData[,] _decks)
+    {
+        for (int i = 0; i < _decks.GetLength(0); i++)
+        {
+            for (int j = 0; j < _decks.GetLength(1); j++)
+            {
+                _decks[i,j] = cardDataLoader.cardDatabase["Hammond Banks"];
+            }
+        }
     }
 }

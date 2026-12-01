@@ -1352,10 +1352,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -676.4999389648438,
-            "y": 181.0,
-            "width": 135.0,
-            "height": 33.99998474121094
+            "x": -776.5001220703125,
+            "y": -36.000022888183597,
+            "width": 117.0,
+            "height": 34.00003433227539
         }
     },
     "m_Slots": [
@@ -2335,7 +2335,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 7.0,
+    "m_Value": 4.0,
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
@@ -2897,7 +2897,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 10.0,
+    "m_Value": 6.0,
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
