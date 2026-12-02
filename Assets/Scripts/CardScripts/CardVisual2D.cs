@@ -36,6 +36,7 @@ public class CardVisual2D : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     bool hovered = false;
     bool selectable = false;
     bool selected = false;
+    private bool hasCustomBaseScale = false;
 
     private Vector3 baseScale;
     private Vector3 targetScale;
@@ -53,10 +54,22 @@ public class CardVisual2D : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     void Start()
     {
         canvas = this.GetComponentInParent<Canvas>();
-        baseScale = Vector3.one;
+        if (!hasCustomBaseScale)
+        {
+            baseScale = Vector3.one;
+            transform.localScale = baseScale;
+            targetScale = baseScale;
+        }
+
+        SetSelected(false);
+    }
+
+    public void SetBaseScale(float scale)
+    {
+        hasCustomBaseScale = true;
+        baseScale = new Vector3(scale, scale, 1f);
         transform.localScale = baseScale;
         targetScale = baseScale;
-        SetSelected(false);
     }
 
     void Update()
@@ -69,10 +82,12 @@ public class CardVisual2D : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     {
         if (hovered) return; 
         hovered = true;
-        targetScale = new Vector3(hoverScale, hoverScale, 1f);
+        targetScale = baseScale * hoverScale;
 
-        
-        transform.SetAsLastSibling();
+        if (deckIndex != -1)
+        {
+            transform.SetAsLastSibling();
+        }
 
         if (!selected && selection != null)
         {
@@ -90,7 +105,7 @@ public class CardVisual2D : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         }
 
         hovered = false;
-        targetScale = Vector3.one;
+        targetScale = baseScale;
         SetSelected(selected);
     }
 
