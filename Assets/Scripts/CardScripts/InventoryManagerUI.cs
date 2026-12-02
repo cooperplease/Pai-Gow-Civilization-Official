@@ -28,7 +28,7 @@ public class InventoryManagerUI : MonoBehaviour
         InstantiateCards(GlobalVariables.PlayerData.decks);
         if(submitButton != null) submitButton.interactable =  false;
         submitButton.onClick.AddListener(OnSubmitSwap);
-        if(doneButton != null) doneButton.interactable =  false;
+        if(doneButton != null) doneButton.onClick.AddListener(OnDoneClicked);
     }
 
     public void OpenWithBoosterPack(CardData[] boosterCards)
