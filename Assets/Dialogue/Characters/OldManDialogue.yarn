@@ -15,5 +15,6 @@ Old Man: Play me, won't ya? Good to get some practice in before tomorrow.
 -> You: I got a few cards on me. 
 Old Man: Game on!
     <<deactivate OldMan>>
+    <<StartGame OldMan>>
     Old Man: Beat me and I'll give you my cards!
 ===
