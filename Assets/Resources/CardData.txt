@@ -1,10 +1,10 @@
 Hammond Banks		1	2		“Coins, coins, coins, oh how they fill the belly and the heart!”	capybara
-Cecilia Harper		2	1		In a way, if you think about it (but not too hard), some say it might be true.”	capybara
-Jonesey the Dog	TUNNEL	1	1		“Most prefer to use animals as card fodder these days, but Old Man tries his best to take good care of me”	capybara
-Flasher	FLASH	1	1		“Most prefer to use animals as card fodder these days, but Old Man tries his best to take good care of me”	capybara
-The Golden Camembert		1	1	Everytime you play this card, it permanently gains +1/+1.	No one knows where this card came from, but they say its stench travels across worlds.	capybara
-Garbage Lid		0	2	When this dies, gain one life.	Clank.	capybara
-Mr. Seahorse		2	1		Blub, blub, blub…	capybara
+Cecilia Harper		2	1		In a way, if you think about it (but not too hard), some say it might be true.”	scientist
+Jonesey the Dog	TUNNEL	1	1		“Most prefer to use animals as card fodder these days, but Old Man tries his best to take good care of me”	bride
+Flasher	FLASH	1	1		“Most prefer to use animals as card fodder these days, but Old Man tries his best to take good care of me”	baseball_player
+The Golden Camembert		1	1	Everytime you play this card, it permanently gains +1/+1.	No one knows where this card came from, but they say its stench travels across worlds.	lions
+Garbage Lid		0	2	When this dies, gain one life.	Clank.	fellows
+Mr. Seahorse		2	1		Blub, blub, blub…	bread_balloon
 Wizard of Loneliness	FLASH	3	1	When this creature enters, tap target creature.	Card City in here!	capybara
 Prewatch Piker	VIGILANCE	1	4		Thanks for unpausing the video, Hasan	capybara
 Charles Criticus		1	2	Gain a life everytime you attack with a foil. When this card dies, create a coin.	I finally did it! I found seriali-	capybara
