@@ -197,7 +197,7 @@ public class PlayingAreaVisual : MonoBehaviour
         {
             GameObject arrow = GameObject.Instantiate(TargetingArrowPrefab);
             TargetingVisual arrowComponent = arrow.GetComponent<TargetingVisual>();
-            arrowComponent.Setup(GetCardVisual(card), GetCardVisual(blocks[card]));
+            arrowComponent.Setup(GetCardVisual(card), GetCardVisual(blocks[card]), 1);
             targetingVisuals.Add(arrowComponent);
         }
     }
@@ -226,8 +226,8 @@ public class PlayingAreaVisual : MonoBehaviour
         {
             Destroy(card.gameObject);
         }
-        player1Battlefield.cards.Clear();
-        player2Battlefield.cards.Clear();
+        player1Hand.cards.Clear();
+        player2Hand.cards.Clear();
         player1Battlefield.cards.Clear();
         player2Battlefield.cards.Clear();
         player1Graveyard.cards.Clear();

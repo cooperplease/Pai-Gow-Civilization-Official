@@ -228,7 +228,7 @@ public class RoundManager
     
     public void CheckIfRoundOver()
     {
-        if (player1.life == 0 || player2.life == 0)
+        if (player1.life <= 0 || player2.life <= 0)
         {
             roundOver = true;
             if(player1.life > 0) winner = player1;

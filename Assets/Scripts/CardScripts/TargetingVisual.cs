@@ -20,9 +20,10 @@ public class TargetingVisual : MonoBehaviour
         }
     }
 
-    public void Setup(CardVisual target, CardVisual targeter)
+    public void Setup(CardVisual target, CardVisual targeter, float scale)
     {
         this.target = target;
         this.targeter = targeter;
+        //arrow.sprite.pixelsPerUnit *= scale;
     }
 }

@@ -10813,18 +10813,6 @@ PrefabInstance:
       value: CardGamePrefab
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.77
       objectReference: {fileID: 0}
@@ -19511,25 +19499,28 @@ MonoBehaviour:
   personality: 0
   decklist1: 'Hammond Banks
 
-    Hammond Banks
+    Cecilia Harper
 
-    Hammond Banks
+    Jonesey the Dog
 
-    Hammond Banks'
-  decklist2: 'Hammond Banks
+    Garbage
+    Lid'
+  decklist2: 'Mr. Seahorse
 
-    Hammond Banks
+    Charles Criticus
 
-    Hammond Banks
+    C.J. Prattle
 
-    Hammond Banks'
-  decklist3: 'Hammond Banks
+    Lake Oswego
+    Cringer'
+  decklist3: 'Le Gros Phoque
 
-    Hammond Banks
+    Innocent Bystander
 
-    Hammond Banks
+    Transport Specialist
 
-    Hammond Banks'
+    Hammond
+    Banks'
 --- !u!1 &1956477212
 GameObject:
   m_ObjectHideFlags: 0
