@@ -816,7 +816,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 5
-  cameraController: {fileID: 0}
   _rb: {fileID: 117286260}
 --- !u!114 &117286263
 MonoBehaviour:
@@ -917,7 +916,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e60b6de16529e6646afecfcab7628f3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueInteractionManager
-  interactAction: {fileID: 0}
+  interactAction: {fileID: 1781555164194001046, guid: 28d1ca38df7e5874798a6778fc78088f, type: 3}
 --- !u!1 &127338670
 GameObject:
   m_ObjectHideFlags: 0

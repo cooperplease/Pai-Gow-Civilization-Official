@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -10,11 +11,10 @@ public class CardPlayer
     //player stats
     public readonly String name;
     public readonly String cpuType;
+    public CardData[][] decks;
     public int life { get; private set; }
     private int cardsToPlayThisTurn;
     public bool CanPlayACard =>cardsToPlayThisTurn > 0;
-    
-    List<CardData> collection = new List<CardData>();
     
     public CardZone hand;
     public CardZone inPlay;
@@ -31,7 +31,7 @@ public class CardPlayer
 
     public CardPlayer(CardPlayerData data)
     {
-        collection = data.collection;
+        decks = data.decks;
         name = data.name;
         
         //randomize 
@@ -64,31 +64,19 @@ public class CardPlayer
         cardsToPlayThisTurn += delta;
     }
 
-    public async Task<Queue<List<CardData>>> CreateRandomDecks(int numDecks, int cardsPerDeck)
+    public Queue<List<CardData>> CreateDecks(int numDecks, int cardsPerDeck)
     {
-        if (numDecks * cardsPerDeck > collection.Count) Debug.Log("not enough cards to make decks!");
-        
-        List<CardData> shuffled = new List<CardData>(collection);
-        shuffled = shuffled.OrderBy(i => Guid.NewGuid()).ToList();
-        
-        Queue<List<CardData>> decks = new Queue<List<CardData>>();
-        for (int i = 0; i < numDecks; i++)
+        Queue < List < CardData >> newdecks = new Queue<List<CardData>>();
+        for(int i = 0; i < numDecks; i++ )
         {
-            List<CardData> deck = new List<CardData>();
+            List<CardData> cards = new List<CardData>();
             for (int j = 0; j < cardsPerDeck; j++)
             {
-                deck.Add(shuffled[i * cardsPerDeck + j]);
+                cards.Add(decks[i][j]);
             }
-            decks.Enqueue(deck);
+            newdecks.Enqueue(cards);
         }
-        await Awaitable.WaitForSecondsAsync(1f);
-        return decks;
-    }
-
-    public virtual async Task<Queue<List<CardData>>> CreateDecks(int numDecks, int cardsPerDeck)
-    {
-        //TODO: make real choices
-        return await CreateRandomDecks(numDecks, cardsPerDeck);
+        return newdecks;
     }
     
     public static void SetOpponents(CardPlayer a, CardPlayer b)
@@ -181,34 +169,13 @@ public class CardPlayer
 
 public class CardPlayerData
 {
-    public List<CardData> collection = new List<CardData>();
     public String name;
-    public CardData[,] decks = new CardData[3, 4];
-    
-    
+    public CardData[][] decks;
 
-    public CardPlayerData(List<CardData> collection, String name = "Chuddy Default Player")
+
+    public CardPlayerData(CardData[][] decks, String name = "Chuddy Default Player")
     {
-        this.collection = collection;
+        this.decks = decks;
         this.name = name;
-
-        for (int i = 0; i < 6; i++)
-        {
-            collection.Add(CardDataLoader.GetCardData("Jonesey the Dog"));
-            collection.Add(CardDataLoader.GetCardData("Hammond Banks"));
-        }
-        
-        ConstructStarterDecks(decks);
-    }
-
-    private void ConstructStarterDecks(CardData[,] _decks)
-    {
-        for (int i = 0; i < _decks.GetLength(0); i++)
-        {
-            for (int j = 0; j < _decks.GetLength(1); j++)
-            {
-                _decks[i, j] = collection[i * 4 + j];
-            }
-        }
     }
 }

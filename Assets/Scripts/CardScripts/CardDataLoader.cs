@@ -12,7 +12,7 @@ public static class CardDataLoader
 
     static void Initialize()
     {
-        string[] data = csv.Split("\r\n",'\n');
+        string[] data = csv.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
         
         cardDatabase = new Dictionary<string, CardData>();
         foreach (string line in data)

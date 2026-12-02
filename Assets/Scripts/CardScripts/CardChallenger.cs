@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Yarn.Unity;
 
 public class CardChallenger : MonoBehaviour
 {
@@ -15,10 +16,10 @@ public class CardChallenger : MonoBehaviour
     [TextArea(3, 10)]
     public string decklist3;
     
-    
+    [YarnCommand("StartGame")]
     public void StartGame()
     {
-        Queue<List<CardData>> decks = new Queue<List<CardData>>();
+        List<CardData[]> decks = new List<CardData[]>();
         List<CardData> deck1 = new List<CardData>();
         foreach (String card in decklist1.Split('\n'))
         {
@@ -34,11 +35,10 @@ public class CardChallenger : MonoBehaviour
         {
             deck3.Add(CardDataLoader.GetCardData(card));
         }
-        decks.Enqueue(deck1);
-        decks.Enqueue(deck2);
-        decks.Enqueue(deck3);
-        CPUCardPlayerData npcData = new CPUCardPlayerData(name, personality, decks);
-
+        decks.Add(deck1.ToArray());
+        decks.Add(deck2.ToArray());
+        decks.Add(deck3.ToArray());
+        CPUCardPlayerData npcData = new CPUCardPlayerData(name, personality, decks.ToArray());
         cardGamePrefabManager.StartGame(new HumanCardPlayer(GlobalVariables.PlayerData,cardGamePrefabManager.playingAreaVisual), new NPCCardPlayer(npcData));
     }
 

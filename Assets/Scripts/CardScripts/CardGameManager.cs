@@ -40,8 +40,8 @@ public class CardGameManager
         Debug.Log("First player chosen:  " + firstPlayer.name);
         
         Debug.Log("Making Decks");
-        Queue<List<CardData>> player1Decks = await player1.CreateDecks(numDecks, cardsPerDeck);
-        Queue<List<CardData>> player2Decks = await player2.CreateDecks(numDecks, cardsPerDeck);
+        Queue<List<CardData>> player1Decks = player1.CreateDecks(numDecks, cardsPerDeck);
+        Queue<List<CardData>> player2Decks = player2.CreateDecks(numDecks, cardsPerDeck);
         
         Debug.Log("Made decks");
         
@@ -228,7 +228,7 @@ public class RoundManager
     
     public void CheckIfRoundOver()
     {
-        if (player1.life == 0 || player2.life == 0)
+        if (player1.life <= 0 || player2.life <= 0)
         {
             roundOver = true;
             if(player1.life > 0) winner = player1;

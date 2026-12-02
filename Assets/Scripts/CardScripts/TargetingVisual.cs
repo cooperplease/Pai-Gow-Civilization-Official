@@ -15,14 +15,15 @@ public class TargetingVisual : MonoBehaviour
             if (target!=null)
             {
                 transform.rotation = Quaternion.LookRotation(Vector3.up,target.transform.position - targeter.transform.position);
-                arrow.size = new Vector2(2, Vector3.Distance(transform.position, target.transform.position))/transform.lossyScale.y;
+                arrow.size = new Vector2(.2f, Vector3.Distance(transform.position, target.transform.position))/transform.lossyScale.y;
             }
         }
     }
 
-    public void Setup(CardVisual target, CardVisual targeter)
+    public void Setup(CardVisual target, CardVisual targeter, float scale)
     {
         this.target = target;
         this.targeter = targeter;
+        //arrow.sprite.pixelsPerUnit *= scale;
     }
 }

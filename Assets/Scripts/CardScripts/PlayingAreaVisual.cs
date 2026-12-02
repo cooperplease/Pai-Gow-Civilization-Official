@@ -40,14 +40,23 @@ public class PlayingAreaVisual : MonoBehaviour
     void Start()
     {
         submitButton.onClick.AddListener(() => TrySubmitSelections());
+        
+        player1Battlefield.GetComponent<MeshRenderer>().enabled = false;
+        player2Battlefield.GetComponent<MeshRenderer>().enabled = false;
+        player1Graveyard.GetComponent<MeshRenderer>().enabled = false;
+        player2Graveyard.GetComponent<MeshRenderer>().enabled = false;
+        player1Hand.GetComponent<MeshRenderer>().enabled = false;
+        player2Hand.GetComponent<MeshRenderer>().enabled = false;
     }
 
     public void SpawnCard(Card card)
     {
         GameObject cardVisual = Instantiate(CardVisualPrefab);
+        cardVisual.transform.localScale = this.gameObject.transform.localScale;
         CardVisual cardVisualScript = cardVisual.GetComponent<CardVisual>();
         cardVisualScript.SetCard(card);
         cards.Add(cardVisualScript);
+        
     }
 
     public void SetInstructionText(string text)
@@ -188,7 +197,7 @@ public class PlayingAreaVisual : MonoBehaviour
         {
             GameObject arrow = GameObject.Instantiate(TargetingArrowPrefab);
             TargetingVisual arrowComponent = arrow.GetComponent<TargetingVisual>();
-            arrowComponent.Setup(GetCardVisual(card), GetCardVisual(blocks[card]));
+            arrowComponent.Setup(GetCardVisual(card), GetCardVisual(blocks[card]), 1);
             targetingVisuals.Add(arrowComponent);
         }
     }
@@ -217,8 +226,8 @@ public class PlayingAreaVisual : MonoBehaviour
         {
             Destroy(card.gameObject);
         }
-        player1Battlefield.cards.Clear();
-        player2Battlefield.cards.Clear();
+        player1Hand.cards.Clear();
+        player2Hand.cards.Clear();
         player1Battlefield.cards.Clear();
         player2Battlefield.cards.Clear();
         player1Graveyard.cards.Clear();

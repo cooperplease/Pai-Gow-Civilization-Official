@@ -31,10 +31,8 @@ public class CardSystemTest : MonoBehaviour
             collection.Add(CardDataLoader.GetCardData("Jonesey the Dog"));
             collection.Add(CardDataLoader.GetCardData("Flasher"));
         }
-        CardPlayerData playerData = new CardPlayerData(collection, "Human");
-        CardPlayerData playerData2 = new CardPlayerData(collection, "Chuddy");
-        CardPlayer player1 = new HumanCardPlayer(playerData,playingArea);
-        CardPlayer player2 = new CardPlayer(playerData2);
+        CardPlayer player1 = new HumanCardPlayer(GlobalVariables.PlayerData,playingArea);
+        CardPlayer player2 = new CardPlayer(GlobalVariables.PlayerData);
         cardGameManager = new CardGameManager(player1, player2,playingArea);
         StartTest();
 
