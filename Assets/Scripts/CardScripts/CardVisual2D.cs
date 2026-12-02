@@ -5,6 +5,7 @@ using TMPro;
 using Unity.Mathematics;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using UnityEngine.EventSystems;
 
 public class CardVisual2D : MonoBehaviour
 {
@@ -35,13 +36,19 @@ public class CardVisual2D : MonoBehaviour
     bool selectable = false;
     bool selected = false;
     
-    public Action<CardVisual> selectCallback;
+    public Action<CardVisual2D> selectCallback;
   
     private Vector3 moveVelocity = Vector3.zero;
 
     void Start()
     {
         canvas = this.GetComponentInParent<Canvas>();
+    }
+
+    public void SetSelectCallback(Action<CardVisual2D> callback)
+    {
+        selectCallback = callback;
+        Debug.Log("selectCallback");
     }
 
     public void SetStats(CardData data)
@@ -63,5 +70,17 @@ public class CardVisual2D : MonoBehaviour
         cardDescription.text = descriptionText;
         if(data.art!=null) art.sprite = data.art;
         
+    }
+
+    public void Select()
+    {
+        selectCallback?.Invoke(this);
+    }
+
+    public void SetSelected(bool isSelected)
+    {
+        selected = isSelected;
+        selection.enabled = selected;
+        selection.color = selected ? selectedColor : selectableColor;
     }
 }

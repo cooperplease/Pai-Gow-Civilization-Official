@@ -194,7 +194,7 @@ public class CardPlayerData
 
         for (int i = 0; i < 12; i++)
         {
-            collection.Add(CardDataLoader.cardDatabase["Jonesey the Dog"]);
+            collection.Add(CardDataLoader.GetCardData("Jonesey the Dog"));
         }
         
         ConstructStarterDecks(decks);

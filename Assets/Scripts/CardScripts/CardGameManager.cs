@@ -329,7 +329,7 @@ public class RoundManager
             }
             await MoveCard(card, player.inPlay);
             player.ChangeCardsToPlayThisTurn(-1);
-            if (card.cardData.keywords.Contains(Keywords.GOAGAIN))
+            if (card.data.keywords.Contains(Keywords.GOAGAIN))
             {
                 player.ChangeCardsToPlayThisTurn(1);
             }
@@ -458,12 +458,12 @@ public class RoundManager
             if (damage.amount <= 0) continue;
             
             triggerEventSystem.TriggerEvent(new GameEvent("CardDealDamage", damage.source, damage.source.state.owner, amount: damage.amount));
-            Debug.Log("card: "+damage.source.cardData.name +" deals damage: "+ damage.amount);
+            Debug.Log("card: "+damage.source.data.name +" deals damage: "+ damage.amount);
  
             if (damage.targetCard != null)
             {
                 triggerEventSystem.TriggerEvent(new GameEvent("CardTakeDamage", damage.targetCard, damage.targetCard.state.owner, amount: damage.amount));
-                Debug.Log("card: "+damage.targetCard.cardData.name +" takes damage: "+ damage.amount+ " new toughness: "+damage.targetCard.Toughness);
+                Debug.Log("card: "+damage.targetCard.data.name +" takes damage: "+ damage.amount+ " new toughness: "+damage.targetCard.Toughness);
             }
             else
             {

@@ -53,7 +53,7 @@ public class AnyCardInMyHandWithFlash : CardSelector
         List<Card> options = new List<Card>();
         foreach (Card card in player.hand.cards)
         {
-            if (card.cardData.keywords.Contains(Keywords.FLASH))
+            if (card.data.keywords.Contains(Keywords.FLASH))
             {
                 options.Add(card);
             }

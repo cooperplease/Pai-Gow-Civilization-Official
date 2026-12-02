@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 using System.Collections.Generic;
 
 public class InventoryManagerUI : MonoBehaviour
@@ -12,6 +12,9 @@ public class InventoryManagerUI : MonoBehaviour
     [SerializeField] private GameObject panel1;
     [SerializeField] private GameObject panel2;
     [SerializeField] private GameObject panel3;
+    private CardVisual2D  currentlySelectedCard;
+    private List<CardVisual2D> selectedCards = new List<CardVisual2D>();
+    [SerializeField] private Button submitButton;
     
     
     
@@ -20,6 +23,7 @@ public class InventoryManagerUI : MonoBehaviour
     void Start()
     {
         InstantiateCards(GlobalVariables.PlayerData.decks);
+        if(submitButton != null) submitButton.interactable =  false;
     }
 
     private void InstantiateCards(CardData[,] _decks)
@@ -37,7 +41,9 @@ public class InventoryManagerUI : MonoBehaviour
                 {
                     newCard = GameObject.Instantiate(CardPrefab, panel2.transform, false);
                 }else newCard = GameObject.Instantiate(CardPrefab, panel3.transform, false);
-                newCard.GetComponent<CardVisual2D>().SetStats(_decks[i, j]);
+                CardVisual2D script = newCard.GetComponent<CardVisual2D>();
+                script.SetStats(_decks[i, j]);
+                script.SetSelectCallback(SelectCard);
                 Vector2 cardPosition = GetPosition(i, j);
                 newCard.GetComponent<RectTransform>().anchoredPosition = cardPosition;
             }
@@ -76,6 +82,29 @@ public class InventoryManagerUI : MonoBehaviour
                 break;
         }
         return new Vector2(xPos, yPos);
+    }
+
+    public void SelectCard(CardVisual2D card)
+    {
+        if (selectedCards.Contains(card))
+        {
+            card.SetSelected(false);
+            selectedCards.Remove(card);
+        }else if (selectedCards.Count < 2)
+        {
+            card.SetSelected(true);
+            selectedCards.Add(card);
+        }
+        else
+        {
+            selectedCards[0].SetSelected(false);
+            selectedCards.RemoveAt(0);
+            
+            card.SetSelected(true);
+            selectedCards.Add(card);
+        }
+
+        if (submitButton != null) submitButton.interactable = (selectedCards.Count == 2);
     }
     
 }
