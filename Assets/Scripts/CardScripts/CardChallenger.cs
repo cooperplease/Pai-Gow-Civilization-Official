@@ -1,0 +1,50 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class CardChallenger : MonoBehaviour
+{
+    public CardGamePrefabManager cardGamePrefabManager;
+    public String name;
+    public Personality personality;
+    [TextArea(3, 10)]
+    public string decklist1;
+    [TextArea(3, 10)]
+    public string decklist2;
+    [TextArea(3, 10)]
+    public string decklist3;
+    
+    []
+    public void StartGame()
+    {
+        Queue<List<CardData>> decks = new Queue<List<CardData>>();
+        List<CardData> deck1 = new List<CardData>();
+        foreach (String card in decklist1.Split('\n'))
+        {
+            deck1.Add(CardDataLoader.GetCardData(card));
+        }
+        List<CardData> deck2 = new List<CardData>();
+        foreach (String card in decklist2.Split('\n'))
+        {
+            deck2.Add(CardDataLoader.GetCardData(card));
+        }
+        List<CardData> deck3 = new List<CardData>();
+        foreach (String card in decklist3.Split('\n'))
+        {
+            deck3.Add(CardDataLoader.GetCardData(card));
+        }
+        decks.Enqueue(deck1);
+        decks.Enqueue(deck2);
+        decks.Enqueue(deck3);
+        CPUCardPlayerData npcData = new CPUCardPlayerData(name, personality, decks);
+
+        cardGamePrefabManager.StartGame(new HumanCardPlayer(GlobalVariables.PlayerData,cardGamePrefabManager.playingAreaVisual), new NPCCardPlayer(npcData));
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
