@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class StackObject
 {
-    private Trigger trigger;
-    private GameEvent gameEvent;
+    public Trigger trigger;
+    public GameEvent gameEvent;
     public StackObject(Trigger trigger,  GameEvent gameEvent)
     {
         this.trigger = trigger;
@@ -26,7 +26,8 @@ public class Stack
 {
     private Stack<StackObject> stack = new Stack<StackObject>();
     public bool IsEmpty => stack.Count == 0;
-    public String abilityToResolve => stack.Peek().ToString();
+    public int Count => stack.Count;
+    public StackObject abilityToResolve => stack.Peek();
 
     public void AddTrigger(StackObject stackObject)
     {
@@ -181,7 +182,7 @@ public class Trigger
 
     public override string ToString()
     {
-        return data.eventName + " " + data?.ability;
+        return data.eventName + " " + data.ability;
     }
 
     public void AddTrigger(TriggerEventSystem triggerEventSystem)

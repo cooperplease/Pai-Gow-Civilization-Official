@@ -24,6 +24,9 @@ public class PlayingAreaVisual : MonoBehaviour
     public Button submitButton;
     public TextMeshProUGUI InstructionText;
     public Canvas submitButtonCanvas;
+    public Canvas GUIcanvas;
+    public TextMeshProUGUI playerLifeTotal;
+    public TextMeshProUGUI cpuLifeTotal;
     bool readyToSubmit = false;
     List<CardVisual> selectedCardVisuals = new List<CardVisual>();
     private int max_cards;
@@ -233,5 +236,27 @@ public class PlayingAreaVisual : MonoBehaviour
         player1Graveyard.cards.Clear();
         player2Graveyard.cards.Clear();
         cards.Clear();
+        SetHumanLifeTotal(5);
+        SetCPULifeTotal(5);
+    }
+
+    public void ShowGUI()
+    {
+        GUIcanvas.enabled = true;
+    }
+    
+    public void HideGUI()
+    {
+        GUIcanvas.enabled = false;
+    }
+
+    public void SetHumanLifeTotal(int newL)
+    {
+        playerLifeTotal.text = newL.ToString();
+    }
+    
+    public void SetCPULifeTotal(int newL)
+    {
+        cpuLifeTotal.text = newL.ToString();
     }
 }
