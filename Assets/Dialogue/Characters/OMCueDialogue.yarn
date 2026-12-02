@@ -1,0 +1,8 @@
+﻿title: OldManCue
+position: 0,0
+---
+You: I might as well talk to the Old Man since it's my last day here.
+
+You: He's always by the well. I wonder why I've never spoken to him before...
+	<<deactivate DialogueTriggerBlock>>
+===

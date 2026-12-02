@@ -31,7 +31,7 @@ public class CardGameManager
         this.playingArea = playingArea;
     }
 
-    public async Task StartGame()
+    public async Task<CardPlayer> StartGame()
     {
         Debug.Log("Starting game");
         
@@ -84,6 +84,9 @@ public class CardGameManager
         Debug.Log("Game over");
         Debug.Log(player1.name+" Score: " + player1Score);
         Debug.Log(player2.name+" Score: " + player2Score);
+        
+        CardPlayer matchWinner = (player1Score > player2Score) ? player1 : player2;
+        return matchWinner;
     }
 }
 
