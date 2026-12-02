@@ -7,10 +7,11 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.EventSystems;
 
-public class CardVisual2D : MonoBehaviour
+public class CardVisual2D : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public Card card;
-
+    public int deckIndex;
+    public int slotIndex;
     public Image selection;
     public Canvas canvas;
     public Image art;
@@ -35,6 +36,15 @@ public class CardVisual2D : MonoBehaviour
     bool hovered = false;
     bool selectable = false;
     bool selected = false;
+
+    private Vector3 baseScale;
+    private Vector3 targetScale;
+    
+    private Canvas cardCanvas;
+    
+    [SerializeField] private float zoomSpeed = 12f;
+    [SerializeField] private float hoverScale = 1.25f;
+    [SerializeField] private int  hoverSortingOrder = 100;
     
     public Action<CardVisual2D> selectCallback;
   
@@ -43,7 +53,49 @@ public class CardVisual2D : MonoBehaviour
     void Start()
     {
         canvas = this.GetComponentInParent<Canvas>();
+        baseScale = Vector3.one;
+        transform.localScale = baseScale;
+        targetScale = baseScale;
+        SetSelected(false);
     }
+
+    void Update()
+    {
+        float step = zoomSpeed * Time.unscaledDeltaTime;
+        transform.localScale = Vector3.MoveTowards(transform.localScale, targetScale, step);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (hovered) return; 
+        hovered = true;
+        targetScale = new Vector3(hoverScale, hoverScale, 1f);
+
+        
+        transform.SetAsLastSibling();
+
+        if (!selected && selection != null)
+        {
+            selection.enabled = true;
+            selection.color = hoveredSelectableColor;
+        }
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (eventData.pointerCurrentRaycast.gameObject != null &&
+            eventData.pointerCurrentRaycast.gameObject.transform.IsChildOf(transform))
+        {
+            return;
+        }
+
+        hovered = false;
+        targetScale = Vector3.one;
+        SetSelected(selected);
+    }
+
+    
+    
 
     public void SetSelectCallback(Action<CardVisual2D> callback)
     {
@@ -80,7 +132,7 @@ public class CardVisual2D : MonoBehaviour
     public void SetSelected(bool isSelected)
     {
         selected = isSelected;
-        selection.enabled = selected;
-        selection.color = selected ? selectedColor : selectableColor;
+        selection.enabled = selected || hovered;
+        selection.color = selected ? selectedColor : hoveredSelectableColor;
     }
 }

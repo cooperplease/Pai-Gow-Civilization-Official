@@ -431,6 +431,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 636b2dcf5406a084585744903958a75e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardVisual2D
+  deckIndex: 0
+  slotIndex: 0
   selection: {fileID: 195260817732156731}
   canvas: {fileID: 0}
   art: {fileID: 6083683765692322013}
@@ -443,10 +445,13 @@ MonoBehaviour:
   rotationSnapiness: 0.01
   movementSnapiness: 1
   selectableColor: {r: 1, g: 0, b: 0, a: 1}
-  hoveredSelectableColor: {r: 1, g: 0, b: 0, a: 1}
-  selectedColor: {r: 1, g: 0, b: 0, a: 1}
+  hoveredSelectableColor: {r: 0.88975537, g: 0.8915094, b: 0.58032215, a: 1}
+  selectedColor: {r: 0, g: 1, b: 0.9468186, a: 1}
   basePos: {x: 0, y: 0, z: 0}
   baseRot: {x: 0, y: 0, z: 0, w: 0}
+  zoomSpeed: 3.5
+  hoverScale: 1.5
+  hoverSortingOrder: 100
 --- !u!1 &3780989314535751727
 GameObject:
   m_ObjectHideFlags: 0
@@ -543,7 +548,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 0, b: 0, a: 1}
@@ -743,15 +748,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6043337973832683244}
   m_LocalRotation: {x: -0, y: 0.05407199, z: -0, w: 0.99853706}
-  m_LocalPosition: {x: 0, y: 0, z: 1}
-  m_LocalScale: {x: 1.0699999, y: 1.05, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2576492308324554994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -16, y: -16}
+  m_AnchoredPosition: {x: -47, y: -47}
   m_SizeDelta: {x: 539, y: 700}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &4398538729769884808
@@ -769,7 +774,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6043337973832683244}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 

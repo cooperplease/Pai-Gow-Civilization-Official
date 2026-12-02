@@ -192,9 +192,10 @@ public class CardPlayerData
         this.collection = collection;
         this.name = name;
 
-        for (int i = 0; i < 12; i++)
+        for (int i = 0; i < 6; i++)
         {
             collection.Add(CardDataLoader.GetCardData("Jonesey the Dog"));
+            collection.Add(CardDataLoader.GetCardData("Hammond Banks"));
         }
         
         ConstructStarterDecks(decks);
