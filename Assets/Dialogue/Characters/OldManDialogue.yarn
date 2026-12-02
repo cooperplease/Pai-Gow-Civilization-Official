@@ -1,0 +1,19 @@
+﻿title: OldManStart
+position: 0,0
+---
+Old Man: Why, hello there. Can I help ya, young lad? 
+-> Today's my last day here. 
+Old Man: Is that so? Don't tell me you entered into the Annual Pai Gow Tournament. 
+-> You: I wanna get out of here.
+-> You: Maybe I did, maybe I didn't. 
+Old Man: I get it, young lad. You know, I used to play back in my day. 
+-> You: Really? You? 
+-> You: Did you ever play in an Annual PGT?  
+Old Man: All I'm saying is, I used to play. 
+Old Man: Play me, won't ya? Good to get some practice in before tomorrow.
+-> You: Sure thing!
+-> You: I got a few cards on me. 
+Old Man: Game on!
+    <<deactivate OldMan>>
+    Old Man: Beat me and I'll give you my cards!
+===
