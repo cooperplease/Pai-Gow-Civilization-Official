@@ -721,7 +721,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 5
-  cameraController: {fileID: 0}
   _rb: {fileID: 117286260}
 --- !u!114 &117286263
 MonoBehaviour:
@@ -1317,6 +1316,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147348518}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &159676438
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 159676439}
+  m_Layer: 0
+  m_Name: player_pos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &159676439
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 159676438}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.511637, y: -0.511637, z: 0.48808572, w: -0.48808572}
+  m_LocalPosition: {x: -1.3, y: -16.4, z: -0.23845121}
+  m_LocalScale: {x: 10, y: 10, z: 10}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1139793734}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &161226959
 GameObject:
   m_ObjectHideFlags: 0
@@ -10852,9 +10882,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: 6911359037568101748, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
+      propertyPath: playerPosition
+      value: 
+      objectReference: {fileID: 159676439}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 159676439}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
 --- !u!114 &1139793732 stripped
@@ -10868,6 +10905,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6cc90e4b48674e6b9fd24b1e7c4f560, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!4 &1139793734 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
+  m_PrefabInstance: {fileID: 1139793731}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1161925606
 GameObject:
   m_ObjectHideFlags: 0
@@ -19333,7 +19375,7 @@ GameObject:
   - component: {fileID: 1935814536}
   - component: {fileID: 1935814537}
   - component: {fileID: 1935814538}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: OldMan
   m_TagString: Untagged
   m_Icon: {fileID: 0}

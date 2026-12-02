@@ -12,9 +12,7 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
 
     private Vector2 mouseLook;
     private Vector2 smoothV;
-    
-    private bool playingCards = false;
-    private GameObject cards;
+    private bool wasLocked;
 
     private void Awake()
     {
@@ -28,17 +26,6 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
         {
             _controls.Player.Enable();
         }
-    }
-
-    public void PlayCards(GameObject cards)
-    {
-        playingCards = true;
-        this.cards = cards;
-    }
-
-    public void StopCards()
-    {
-        playingCards = false;
     }
 
     private void OnDisable()
@@ -63,13 +50,35 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
 
     private void Update()
     {
-        if (character == null) return;
-        if (playingCards)
+        if (GameplayLock.IsLocked)
         {
-            Quaternion target = Quaternion.LookRotation((cards.transform.position - new Vector3(0,5,0)) - transform.position);
-            transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * 5f);
+            wasLocked = true;
+            _lookInput = Vector2.zero;
+            smoothV = Vector2.zero;
+            Transform focus = GameplayLock.Focus;
+            if (focus != null)
+            {
+                Vector3 toFocus = focus.position - transform.position;
+                if (toFocus.sqrMagnitude > 0.0001f)
+                {
+                    Quaternion target = Quaternion.LookRotation(toFocus);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * 5f);
+                }
+            }
             return;
         }
+
+        if (wasLocked)
+        {
+            wasLocked = false;
+            Vector3 forward = transform.forward;
+            mouseLook.x = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
+            mouseLook.y = Mathf.Asin(Mathf.Clamp(forward.y, -1f, 1f)) * Mathf.Rad2Deg;
+            smoothV = Vector2.zero;
+            _lookInput = Vector2.zero;
+        }
+
+        if (character == null) return;
 
         Vector2 md = _lookInput * (sensitivity / 10);
 
@@ -87,6 +96,12 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
 
     public void OnLook(InputAction.CallbackContext context)
     {
+        if (GameplayLock.IsLocked)
+        {
+            _lookInput = Vector2.zero;
+            return;
+        }
+
         _lookInput = context.ReadValue<Vector2>();
     }
 

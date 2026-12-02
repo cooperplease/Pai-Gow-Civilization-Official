@@ -45,6 +45,13 @@ public class HeadBobSystem : MonoBehaviour, Controls.IPlayerActions
 
     void Update()
     {
+        if (GameplayLock.IsLocked)
+        {
+            _moveInput = Vector2.zero;
+            StopHeadBob();
+            return;
+        }
+
         CheckForHeadBobTrigger();
     }
 
@@ -80,6 +87,12 @@ public class HeadBobSystem : MonoBehaviour, Controls.IPlayerActions
 
     public void OnMove(InputAction.CallbackContext context)
     {
+        if (GameplayLock.IsLocked)
+        {
+            _moveInput = Vector2.zero;
+            return;
+        }
+
         _moveInput = context.ReadValue<Vector2>();
     }
 

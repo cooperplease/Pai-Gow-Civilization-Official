@@ -111,7 +111,7 @@ public class CardVisual : MonoBehaviour
         
         if (hovered)
         {
-            canvasGoalRot = Quaternion.LookRotation(mainCam.transform.up,-mainCam.transform.forward);
+            canvasGoalRot = Quaternion.Inverse(canvas.transform.parent.rotation) * mainCam.transform.rotation;
             if (Physics.Raycast(mainCam.ScreenPointToRay(Input.mousePosition), out RaycastHit hit))
             {
                 Vector3 localPoint = hit.transform.InverseTransformPoint(hit.point);

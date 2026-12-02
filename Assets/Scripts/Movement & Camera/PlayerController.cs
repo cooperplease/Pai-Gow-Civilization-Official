@@ -8,8 +8,7 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
 
     private Controls _controls;
     private Vector2 _moveInput;
-    private bool playingCards = false;
-    public CameraController cameraController;
+    private bool wasLocked;
 
     [SerializeField] private Rigidbody _rb;
 
@@ -17,21 +16,6 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
     {
         _controls = new Controls();
         _controls.Player.SetCallbacks(this);
-    }
-
-    public void PlayCards(GameObject cards)
-    {
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
-        playingCards = true;
-        cameraController.PlayCards(cards);
-    }
-
-    public void StopCards()
-    {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
-        playingCards = false;
     }
 
     private void OnEnable()
@@ -46,7 +30,21 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
 
     void Update()
     {
-        if (playingCards) return;
+        if (GameplayLock.IsLocked)
+        {
+            _moveInput = Vector2.zero;
+
+            if (!wasLocked)
+            {
+                wasLocked = true;
+                MoveToPlayerPosition();
+            }
+
+            return;
+        }
+
+        wasLocked = false;
+
         Vector3 movement = new Vector3(_moveInput.x, 0f, _moveInput.y);
         if(movement.sqrMagnitude > 1f)
         {
@@ -59,12 +57,35 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
 
     public void OnMove(InputAction.CallbackContext context)
     {
+        if (GameplayLock.IsLocked)
+        {
+            _moveInput = Vector2.zero;
+            return;
+        }
+
         _moveInput = context.ReadValue<Vector2>();
     }
 
     public void StopMovement()
     {
         _moveInput = Vector2.zero;
+    }
+
+    private void MoveToPlayerPosition()
+    {
+        Transform target = GameplayLock.PlayerPosition;
+        if (target == null) return;
+
+        Quaternion rotation = Quaternion.Euler(0f, target.eulerAngles.y, 0f);
+        transform.SetPositionAndRotation(target.position, rotation);
+
+        if (_rb != null)
+        {
+            _rb.position = target.position;
+            _rb.rotation = rotation;
+            _rb.linearVelocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+        }
     }
 
     public void OnLook(InputAction.CallbackContext context) { }

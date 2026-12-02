@@ -23,7 +23,7 @@ Curious Cat, Death-Defying		1	1	When this creature dies, return it to your hand.
 El Machismo	POWERTHROUGH	4	3		Watch out for my signature move!	capybara
 Celebrity Chef		2	3	When this creature enters, gain 3 life.		capybara
 Lonely Lion		2	2	Whenever another creature enters, gain 1 life.		capybara
-Assiduous Epeeist		2	2	Other creatures you control have first strike.		capybara
+Assiduous Épéeist		2	2	Other creatures you control have first strike.		capybara
 Sharp-Tongued Jester	FLASH,TUNNEL	2	1	When this card enters, tap or untap another card.		capybara
 Gifted Orator		2	2	When this creature enters, give all other creatures you control +1/+1.		capybara
 Simply-Worded Order	FLASH	1	1	When this enters, choose one: Counter target spell; Return a card to its owners hand; Tap all creatures your opponent controls.		capybara
