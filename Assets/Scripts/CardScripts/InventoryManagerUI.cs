@@ -12,23 +12,37 @@ public class InventoryManagerUI : MonoBehaviour
     [SerializeField] private GameObject panel1;
     [SerializeField] private GameObject panel2;
     [SerializeField] private GameObject panel3;
+    [SerializeField] private GameObject boosterPanel;
+
+    private CardData[] boosterPack;
+    private const int BOOSTER_DECK_INDEX = -1;
+    [SerializeField] private float  boosterCardScale = 1.5f;
+    
     private CardVisual2D  currentlySelectedCard;
     private List<CardVisual2D> selectedCards = new List<CardVisual2D>();
     [SerializeField] private Button submitButton;
+    [SerializeField] private Button doneButton;
     
     void Start()
     {
         InstantiateCards(GlobalVariables.PlayerData.decks);
         if(submitButton != null) submitButton.interactable =  false;
         submitButton.onClick.AddListener(OnSubmitSwap);
+        if(doneButton != null) doneButton.interactable =  false;
+    }
+
+    public void OpenWithBoosterPack(CardData[] boosterCards)
+    {
+        boosterPack = boosterCards;
+        InstantiateBoosterCards(boosterPack);
     }
 
     private void InstantiateCards(CardData[][] _decks)
     //(numPanel, column, row)
     {
-        for (int i = 0; i < _decks.GetLength(0); i++)
+        for (int i = 0; i < _decks.Length; i++)
         {
-            for (int j = 0; j < _decks.GetLength(1); j++)
+            for (int j = 0; j < _decks[i].Length; j++)
             {
                 GameObject newCard;
                 if (i == 0)
@@ -49,8 +63,56 @@ public class InventoryManagerUI : MonoBehaviour
         }
     }
 
+    private void InstantiateBoosterCards(CardData[] _booster)
+    {
+        if (_booster == null || boosterPanel == null) return;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(boosterPanel.GetComponent<RectTransform>());
+
+        foreach (Transform child in boosterPanel.transform)
+        {
+            Destroy(child.gameObject);
+        }
+
+        for (int j = 0; j < _booster.Length; j++)
+        {
+            SpawnCardVisual(_booster[j], BOOSTER_DECK_INDEX, j);
+        }
+    }
+
+    private void SpawnCardVisual(CardData data, int deckIndex, int slotIndex)
+    {
+        Transform parentPanel = GetPanelTransform(deckIndex);
+        GameObject newCard = Instantiate(CardPrefab, parentPanel, false);
+        
+        CardVisual2D script = newCard.GetComponent<CardVisual2D>();
+        script.SetStats(data);
+        script.deckIndex = deckIndex;
+        script.slotIndex = slotIndex;
+        script.SetSelectCallback(SelectCard);
+        
+        ApplyCardTransform(script, deckIndex, slotIndex);
+    }
+    
+    private float GetBoosterCardScale()
+    {
+        
+        Rect boosterRect = boosterPanel.GetComponent<RectTransform>().rect;
+        
+        if (boosterRect.height <= 0 || boosterRect.width <= 0)
+            return boosterCardScale;
+        
+        Rect cardRect = CardPrefab.GetComponent<RectTransform>().rect;
+
+        
+        float heightScale = (boosterRect.height * 0.85f) / cardRect.height;
+        float widthScale = (boosterRect.width * 0.85f) / (cardRect.width * 3f);
+
+        return Mathf.Min(1f, Mathf.Min(heightScale, widthScale));
+    }
+
     private Transform GetPanelTransform(int deckIndex)
     {
+        if(deckIndex == BOOSTER_DECK_INDEX) return boosterPanel.transform;
         if (deckIndex == 0) return panel1.transform;
         if (deckIndex == 1) return panel2.transform;
         return panel3.transform;
@@ -58,6 +120,19 @@ public class InventoryManagerUI : MonoBehaviour
         
     private Vector2 GetPosition(int i, int j)
     {
+        Rect cardRect = CardPrefab.GetComponent<RectTransform>().rect;
+        if (i == BOOSTER_DECK_INDEX)
+        {
+            Rect boosterRect = boosterPanel.GetComponent<RectTransform>().rect;
+            int totalCards = 3;
+            
+            float xPadding = (boosterRect.width -(totalCards*cardRect.width))/(totalCards+1);
+            float yPadding = (boosterRect.height -cardRect.height) / 2f;
+            
+            float boosterX = xPadding * (j + 1) + (cardRect.width * j);
+            return new  Vector2(boosterX, yPadding);
+        }
+        
         float xPos = 0;
         float yPos = 0;
         GameObject panel;
@@ -127,11 +202,10 @@ public class InventoryManagerUI : MonoBehaviour
     private void swapCards(CardVisual2D cardA, CardVisual2D cardB)
     {
         
-        CardData[][] decks = GlobalVariables.PlayerData.decks;
-        CardData tempData = decks[cardA.deckIndex][cardA.slotIndex];
-        decks[cardA.deckIndex][cardA.slotIndex] = decks[cardB.deckIndex][cardB.slotIndex];
-        decks[cardB.deckIndex][cardB.slotIndex] = tempData;
-        
+        CardData tempData = GetCardData(cardA.deckIndex, cardA.slotIndex);
+        SetCardData(cardA.deckIndex, cardA.slotIndex, GetCardData(cardB.deckIndex, cardB.slotIndex));
+        SetCardData(cardB.deckIndex, cardB.slotIndex, tempData);
+    
         int tempDeck = cardA.deckIndex;
         int tempSlot = cardA.slotIndex;
         cardA.deckIndex = cardB.deckIndex;
@@ -141,9 +215,22 @@ public class InventoryManagerUI : MonoBehaviour
 
         cardA.transform.SetParent(GetPanelTransform(cardA.deckIndex), false);
         cardB.transform.SetParent(GetPanelTransform(cardB.deckIndex), false);
-        
-        cardA.GetComponent<RectTransform>().anchoredPosition = GetPosition(cardA.deckIndex, cardA.slotIndex);
-        cardB.GetComponent<RectTransform>().anchoredPosition = GetPosition(cardB.deckIndex, cardB.slotIndex);
+    
+        ApplyCardTransform(cardA, cardA.deckIndex, cardA.slotIndex);
+        ApplyCardTransform(cardB, cardB.deckIndex, cardB.slotIndex);
+    }
+    
+    private CardData GetCardData(int deckIdx, int slotIdx)
+    {
+        return deckIdx == BOOSTER_DECK_INDEX 
+            ? boosterPack[slotIdx] 
+            : GlobalVariables.PlayerData.decks[deckIdx][slotIdx];
+    }
+    
+    private void SetCardData(int deckIdx, int slotIdx, CardData data)
+    {
+        if (deckIdx == BOOSTER_DECK_INDEX) boosterPack[slotIdx] = data;
+        else GlobalVariables.PlayerData.decks[deckIdx][slotIdx] = data;
     }
 
     public void ClearSelection()
@@ -155,6 +242,53 @@ public class InventoryManagerUI : MonoBehaviour
         selectedCards.Clear();
         
         if(submitButton != null) submitButton.interactable = false;
+    }
+    
+    private void ApplyCardTransform(CardVisual2D script, int deckIndex, int slotIndex)
+    {
+        RectTransform cardRect = script.GetComponent<RectTransform>();
+
+        if (deckIndex == BOOSTER_DECK_INDEX)
+        {
+            script.SetBaseScale(boosterCardScale);
+            cardRect.SetSiblingIndex(slotIndex);
+        }
+        else
+        {
+            RectTransform prefabRect = CardPrefab.GetComponent<RectTransform>();
+            cardRect.anchorMin = prefabRect.anchorMin;
+            cardRect.anchorMax = prefabRect.anchorMax;
+            cardRect.pivot = prefabRect.pivot;
+
+            script.SetBaseScale(1f);
+            cardRect.anchoredPosition = GetPosition(deckIndex, slotIndex);
+        }
+    }
+    
+    public void OnDoneClicked()
+    {
+        ClearSelection();
+
+        
+        if (boosterPanel != null)
+        {
+            foreach (Transform child in boosterPanel.transform)
+            {
+                Destroy(child.gameObject);
+            }
+            boosterPanel.SetActive(false);
+        }
+        boosterPack = null;
+
+        
+        Time.timeScale = 1f;
+        GameplayLock.Unlock();
+        
+        GameObject rootObj = ManagerUI != null ? ManagerUI : gameObject;
+        if (rootObj.scene.IsValid())
+        {
+            rootObj.SetActive(false);
+        }
     }
     
 }

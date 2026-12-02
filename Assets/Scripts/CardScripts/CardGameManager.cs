@@ -17,7 +17,7 @@ public class CardGameManager
     CardPlayer firstPlayer;
     
     
-    private int totalRounds = 3;
+    private int totalRounds = 1;
     private int numDecks = 3;
     private int cardsPerDeck = 4;
     

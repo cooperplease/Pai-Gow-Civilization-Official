@@ -27,6 +27,25 @@ public static class GlobalVariables
         }
     }
 
+    public static CardData[] GetBoosterContents(string opponent)
+    {
+
+        CardData[] deck =
+        {
+            CardDataLoader.GetCardData("Hammond Banks"),
+            CardDataLoader.GetCardData("Hammond Banks"),
+            CardDataLoader.GetCardData("Hammond Banks")
+        };
+        return deck;
+
+        
+
+        return new CardData[]
+        {
+            
+        };
+    }
+
     public static CardData[][] MakeDecks()
     {
         CardData[][] decks = new CardData[3][];
