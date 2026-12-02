@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Yarn.Unity;
+using System.Threading.Tasks;
 
 public class CardChallenger : MonoBehaviour
 {
     public CardGamePrefabManager cardGamePrefabManager;
+    public DialogueRunner  dialogueRunner;
     public String name;
     public Personality personality;
     [TextArea(3, 10)]
@@ -17,7 +19,7 @@ public class CardChallenger : MonoBehaviour
     public string decklist3;
     
     [YarnCommand("StartGame")]
-    public void StartGame()
+    public async Task StartGame()
     {
         List<CardData[]> decks = new List<CardData[]>();
         List<CardData> deck1 = new List<CardData>();
@@ -39,7 +41,10 @@ public class CardChallenger : MonoBehaviour
         decks.Add(deck2.ToArray());
         decks.Add(deck3.ToArray());
         CPUCardPlayerData npcData = new CPUCardPlayerData(name, personality, decks.ToArray());
-        cardGamePrefabManager.StartGame(new HumanCardPlayer(GlobalVariables.PlayerData,cardGamePrefabManager.playingAreaVisual), new NPCCardPlayer(npcData));
+        
+        HumanCardPlayer human = new HumanCardPlayer(GlobalVariables.PlayerData, cardGamePrefabManager.playingAreaVisual);
+        CardPlayer winner = await cardGamePrefabManager.StartGame(human, new NPCCardPlayer(npcData));
+        dialogueRunner.VariableStorage.SetValue("$wonCardGame", winner == human);
     }
 
     // Update is called once per frame
