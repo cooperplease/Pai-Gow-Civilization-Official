@@ -15,7 +15,7 @@ public class CardChallenger : MonoBehaviour
     [TextArea(3, 10)]
     public string decklist3;
     
-    []
+    
     public void StartGame()
     {
         Queue<List<CardData>> decks = new Queue<List<CardData>>();
