@@ -11,6 +11,9 @@ public class CardPlayer
     public readonly String name;
     public readonly String cpuType;
     public int life { get; private set; }
+    private int cardsToPlayThisTurn;
+    public bool CanPlayACard =>cardsToPlayThisTurn > 0;
+    
     List<CardData> collection = new List<CardData>();
     
     public CardZone hand;
@@ -49,6 +52,16 @@ public class CardPlayer
     public void ChangeLife(int delta)
     {
         life += delta;
+    }
+    
+    public void SetCardsToPlayThisTurn(int value)
+    {
+        cardsToPlayThisTurn = value;
+    }
+    
+    public void ChangeCardsToPlayThisTurn(int delta)
+    {
+        cardsToPlayThisTurn += delta;
     }
 
     public async Task<Queue<List<CardData>>> CreateRandomDecks(int numDecks, int cardsPerDeck)
@@ -91,31 +104,31 @@ public class CardPlayer
         return results[0];
     }
 
-    public async Task<List<Card>> ChooseCardInPlay()
+    public async Task<List<Card>> ChooseCardInPlay(String instruction = null)
     {
         //todo: real choice
         List<Card> options = inPlay.cards.Concat(opponent.inPlay.cards).ToList();
         if (options.Count<1) return new List<Card>();
-        return await ChooseUpToXCardsFromList(1, options);
+        return await ChooseUpToXCardsFromList(1, options, instruction);
     }
     
-    public async Task<List<Card>> ChooseCardInHand()
+    public async Task<List<Card>> ChooseCardInHand(String instruction = null)
     {
         //todo: real choice
         List<Card> options = hand.cards;
         if (options.Count<1) return new List<Card>();
-        return await ChooseUpToXCardsFromList(1, options);
+        return await ChooseUpToXCardsFromList(1, options, instruction);
     }
 
-    public async Task<List<Card>> ChooseCardsFromList(List<Card> cards)
+    public async Task<List<Card>> ChooseCardsFromList(List<Card> cards, String instruction = null)
     {
         if(cards.Count<1) return new List<Card>();
         //todo: real choice
-        return await ChooseUpToXCardsFromList(cards.Count, cards);
+        return await ChooseUpToXCardsFromList(cards.Count, cards,instruction);
         return cards;
     }
     
-    public virtual async Task<List<Card>> ChooseUpToXCardsFromList(int x, List<Card> cards)
+    public virtual async Task<List<Card>> ChooseUpToXCardsFromList(int x, List<Card> cards,String instruction = null)
     {
         if(cards.Count<1) return new List<Card>();
         //todo: real choice
@@ -171,17 +184,13 @@ public class CardPlayerData
     public List<CardData> collection = new List<CardData>();
     public String name;
     public CardData[,] decks = new CardData[3, 4];
-    public TextAsset csv;
-    public String cardArtFolderPath;
-    private CardDataLoader cardDataLoader;
+    
     
 
     public CardPlayerData(List<CardData> collection, String name = "Chuddy Default Player")
     {
         this.collection = collection;
         this.name = name;
-        
-        cardDataLoader = new CardDataLoader(csv, cardArtFolderPath);
         ConstructStarterDecks(decks);
     }
 
@@ -191,7 +200,7 @@ public class CardPlayerData
         {
             for (int j = 0; j < _decks.GetLength(1); j++)
             {
-                _decks[i,j] = cardDataLoader.cardDatabase["Hammond Banks"];
+                _decks[i,j] = CardDataLoader.GetCardData("Hammond Banks");
             }
         }
     }

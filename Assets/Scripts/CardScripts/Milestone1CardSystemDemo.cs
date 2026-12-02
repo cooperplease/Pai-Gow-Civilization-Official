@@ -16,12 +16,9 @@ public class Milestone1CardSystemDemo : MonoBehaviour
 
     public String cardArtFolderPath;
     
-    CardDataLoader cardDataLoader;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        cardDataLoader = new CardDataLoader(csv,cardArtFolderPath);
-        
         TriggerData UpkeepGain3life = new TriggerData("UpkeepStep",
             new Conditional(new InZone(new ThisCard(), CardZone.ZoneType.INPLAY),new Conditional(new OwnerIsActivePlayer(new ThisCard()),new ChangeLife(new Owner(), 3))));
         CardData chuddyCard = new CardData("chuddy","this card is a basic 1/1 chud nvm I have HASTE!","oops, I am a chud - chud", 1,1,null,new List<TriggerData>(){UpkeepGain3life},new List<Keywords>
@@ -31,8 +28,8 @@ public class Milestone1CardSystemDemo : MonoBehaviour
         List<CardData> collection = new List<CardData>();
         for (int i = 0; i < 6; i++)
         {
-            collection.Add(cardDataLoader.cardDatabase["Jonesey the Dog"]);
-            collection.Add(cardDataLoader.cardDatabase["Hammond Banks"]);
+            collection.Add(CardDataLoader.GetCardData("Jonesey the Dog"));
+            collection.Add(CardDataLoader.GetCardData("Hammond Banks"));
         }
         CardPlayerData playerData = new CardPlayerData(collection, "Human");
         CardPlayerData playerData2 = new CardPlayerData(collection, "Chuddy");

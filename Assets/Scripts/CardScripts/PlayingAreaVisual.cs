@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,6 +22,7 @@ public class PlayingAreaVisual : MonoBehaviour
     public List<TargetingVisual> targetingVisuals = new List<TargetingVisual>();
     
     public Button submitButton;
+    public TextMeshProUGUI InstructionText;
     public Canvas submitButtonCanvas;
     bool readyToSubmit = false;
     List<CardVisual> selectedCardVisuals = new List<CardVisual>();
@@ -46,6 +48,11 @@ public class PlayingAreaVisual : MonoBehaviour
         CardVisual cardVisualScript = cardVisual.GetComponent<CardVisual>();
         cardVisualScript.SetCard(card);
         cards.Add(cardVisualScript);
+    }
+
+    public void SetInstructionText(string text)
+    {
+        InstructionText.text = text;
     }
 
     public async Task<List<Card>> ChooseRangeOfCardsFromList(int min, int max, List<Card> selectableCards)
