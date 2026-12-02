@@ -33,6 +33,13 @@ public class CardGameManager
 
     public async Task<CardPlayer> StartGame()
     {
+        if (playingArea != null)
+        {
+            playingArea.ShowGUI();
+            playingArea.SetHumanLifeTotal(5);
+            playingArea.SetCPULifeTotal(5);
+        }
+        
         Debug.Log("Starting game");
         
         //TODO: randomly choose starting player
@@ -86,6 +93,12 @@ public class CardGameManager
         Debug.Log(player2.name+" Score: " + player2Score);
         
         CardPlayer matchWinner = (player1Score > player2Score) ? player1 : player2;
+        
+        if (playingArea != null)
+        {
+            playingArea.HideGUI();
+        }
+        
         return matchWinner;
     }
 }
@@ -176,13 +189,17 @@ public class RoundManager
             {
                 Debug.Log("adding events to stack");
                 triggerEventSystem.AddTriggersToStack(stack);
-                await InstantSpeed();
-                triggerEventSystem.AddTriggersToStack(stack);
                 continue;
             }
-            
             if (stack.IsEmpty) break;
-
+            
+            int count = stack.Count;
+            var top = stack.abilityToResolve;
+            await InstantSpeed();
+            if (count != stack.Count || top != stack.abilityToResolve)
+            {
+                continue;
+            }
             await stack.ResolveNextTrigger();
         }
        resolvingStack = false;
@@ -285,6 +302,17 @@ public class RoundManager
     public async Task ChangeLife(CardPlayer player, int delta)
     {
         player.ChangeLife(delta);
+        if (playingArea != null)
+        {
+            if (player is HumanCardPlayer)
+            {
+                playingArea.SetHumanLifeTotal(player.life);
+            }
+            else
+            {
+                playingArea.SetCPULifeTotal(player.life);
+            }
+        }
         await ChangeLifeEvent(player, delta);
         
     }
@@ -305,10 +333,10 @@ public class RoundManager
     public async Task MoveCard(Card card, CardZone to)
     {
         CardZone oldZone = card.state.zone;
-        CardZone.MoveCard(card, to);
-        Debug.Log("move card: " + card +" to zone: " + to);
         triggerEventSystem.TriggerEvent(new GameEvent("CardLeftZone", card, from: oldZone));
         triggerEventSystem.TriggerEvent(new GameEvent("CardEnteredZone", card, to: to));
+        CardZone.MoveCard(card, to);
+        Debug.Log("move card: " + card +" to zone: " + to);
     }
 
     public async Task PlayCard(CardPlayer player, Card card)
@@ -454,6 +482,18 @@ public class RoundManager
  
             if (damage.targetCard != null) damage.targetCard.TakeDamage(damage.amount);
             else damage.targetPlayer.ChangeLife(-damage.amount);
+            if (playingArea != null && damage.targetPlayer !=null)
+            {
+                if (damage.targetPlayer is HumanCardPlayer)
+                {
+                    playingArea.SetHumanLifeTotal(damage.targetPlayer.life);
+                }
+                else
+                {
+                    playingArea.SetCPULifeTotal(damage.targetPlayer.life);
+                }
+            }
+            
         }
         
         foreach (DamageData damage in damageData)
@@ -496,18 +536,22 @@ public class RoundManager
         if(activePlayer.opponent.CanPlayACard)
         {
             Debug.Log("checking instant speed for inactive player");
-            TriggerData triggerData = new TriggerData("",
+            TriggerData triggerData = new TriggerData("flash",
                 new PlayCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose a card to play in response to: " + stack.abilityToResolve),
                     new InctivePlayer()));
             triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+            triggerEventSystem.AddTriggersToStack(stack);
+            await stack.ResolveNextTrigger();
         }
         if(activePlayer.CanPlayACard)
         {
             Debug.Log("checking instant speed for active player");
-            TriggerData triggerData = new TriggerData("",
-                new PlayCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to :" + stack.abilityToResolve),
+            TriggerData triggerData = new TriggerData("flash",
+                new PlayCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to:" + stack.abilityToResolve),
                     new ActivePlayer()));
             triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+            triggerEventSystem.AddTriggersToStack(stack);
+            await stack.ResolveNextTrigger();
         }
     }
 
