@@ -106,15 +106,15 @@ public class CardState
 
 public class Card
 {
-    public readonly CardData cardData;
+    public readonly CardData data;
     public readonly CardState state;
     public List<Trigger> abilities;
-    public int Toughness => cardData.toughness-state.damage;
+    public int Toughness => data.toughness-state.damage;
     
-    public Card(CardData cardData, CardPlayer owner, CardZone zone)
+    public Card(CardData data, CardPlayer owner, CardZone zone)
     {
         state = new CardState(owner, zone);
-        this.cardData = cardData;
+        this.data = data;
     }
     
     public void Tap()
@@ -145,7 +145,7 @@ public class Card
     public void DeclareAttacker()
     {
         state.DeclareAttacker();
-        if (!cardData.keywords.Contains(Keywords.VIGILANCE))
+        if (!data.keywords.Contains(Keywords.VIGILANCE))
         {
             Tap();
         }
@@ -154,7 +154,7 @@ public class Card
     public void RegisterTriggers(RoundManager roundManager)
     {
         abilities = new List<Trigger>();
-        foreach(TriggerData data in cardData.abilities)
+        foreach(TriggerData data in data.abilities)
         {
             abilities.Add(new Trigger(data,roundManager,this));
         }

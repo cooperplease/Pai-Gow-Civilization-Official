@@ -38,7 +38,7 @@ public class HumanCardPlayer : CardPlayer
             List<Card> EligibleAttackers = new List<Card>();
             foreach (Card attacker in attackers)
             {
-                if(!(attacker.cardData.keywords.Contains(Keywords.TUNNEL)&&!defender.cardData.keywords.Contains(Keywords.TUNNEL))) EligibleAttackers.Add(attacker);
+                if(!(attacker.data.keywords.Contains(Keywords.TUNNEL)&&!defender.data.keywords.Contains(Keywords.TUNNEL))) EligibleAttackers.Add(attacker);
             }
 
             Card blockee = await HighlightFromList(EligibleAttackers);

@@ -151,7 +151,7 @@ public class CardPlayer
             List<Card> EligibleAttackers = new List<Card>();
             foreach (Card attacker in attackers)
             {
-                if(!(attacker.cardData.keywords.Contains(Keywords.TUNNEL)&&!blocker.cardData.keywords.Contains(Keywords.TUNNEL))) EligibleAttackers.Add(attacker);
+                if(!(attacker.data.keywords.Contains(Keywords.TUNNEL)&&!blocker.data.keywords.Contains(Keywords.TUNNEL))) EligibleAttackers.Add(attacker);
             }
             
             List<Card> blockee = (await ChooseUpToXCardsFromList(1, EligibleAttackers));
@@ -191,6 +191,12 @@ public class CardPlayerData
     {
         this.collection = collection;
         this.name = name;
+
+        for (int i = 0; i < 12; i++)
+        {
+            collection.Add(CardDataLoader.GetCardData("Jonesey the Dog"));
+        }
+        
         ConstructStarterDecks(decks);
     }
 
@@ -200,7 +206,7 @@ public class CardPlayerData
         {
             for (int j = 0; j < _decks.GetLength(1); j++)
             {
-                _decks[i,j] = CardDataLoader.GetCardData("Hammond Banks");
+                _decks[i, j] = collection[i * 4 + j];
             }
         }
     }

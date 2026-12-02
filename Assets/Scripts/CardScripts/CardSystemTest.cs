@@ -13,9 +13,11 @@ public class CardSystemTest : MonoBehaviour
 
     public String cardArtFolderPath;
     
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
         
         TriggerData UpkeepGain3life = new TriggerData("UpkeepStep",
             new Conditional(new InZone(new ThisCard(), CardZone.ZoneType.INPLAY),new Conditional(new OwnerIsActivePlayer(new ThisCard()),new ChangeLife(new Owner(), 3))));

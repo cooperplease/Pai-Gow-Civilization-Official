@@ -54,22 +54,22 @@ public class CardVisual : MonoBehaviour
 
     void SetStats()
     {
-        cardName.text = card.cardData.name;
+        cardName.text = card.data.name;
         
         String descriptionText = "";
-        foreach (Keywords keyword in card.cardData.keywords)
+        foreach (Keywords keyword in card.data.keywords)
         {
             descriptionText += keyword.ToString();
             descriptionText += " ";
         }
         descriptionText += '\n';
-        descriptionText += card.cardData.description;
+        descriptionText += card.data.description;
         descriptionText += '\n';
-        descriptionText += "<i>"+card.cardData.flavorText+"</i>";
+        descriptionText += "<i>"+card.data.flavorText+"</i>";
         descriptionText += '\n';
-        descriptionText += "<size=150%><align=right>"+card.cardData.power + "/" + card.cardData.toughness + "";
+        descriptionText += "<size=150%><align=right>"+card.data.power + "/" + card.data.toughness + "";
         cardDescription.text = descriptionText;
-        if(card.cardData.art!=null) art.sprite = card.cardData.art;
+        if(card.data.art!=null) art.sprite = card.data.art;
         
     }
     
