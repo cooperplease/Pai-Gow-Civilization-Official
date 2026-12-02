@@ -16,10 +16,6 @@ public class InventoryManagerUI : MonoBehaviour
     private List<CardVisual2D> selectedCards = new List<CardVisual2D>();
     [SerializeField] private Button submitButton;
     
-    
-    
-    
-
     void Start()
     {
         InstantiateCards(GlobalVariables.PlayerData.decks);
@@ -27,7 +23,7 @@ public class InventoryManagerUI : MonoBehaviour
         submitButton.onClick.AddListener(OnSubmitSwap);
     }
 
-    private void InstantiateCards(CardData[,] _decks)
+    private void InstantiateCards(CardData[][] _decks)
     //(numPanel, column, row)
     {
         for (int i = 0; i < _decks.GetLength(0); i++)
@@ -43,9 +39,9 @@ public class InventoryManagerUI : MonoBehaviour
                     newCard = GameObject.Instantiate(CardPrefab, panel2.transform, false);
                 }else newCard = GameObject.Instantiate(CardPrefab, panel3.transform, false);
                 CardVisual2D script = newCard.GetComponent<CardVisual2D>();
+                script.SetStats(_decks[i][j]);
                 script.deckIndex = i;
                 script.slotIndex = j;
-                script.SetStats(_decks[i, j]);
                 script.SetSelectCallback(SelectCard);
                 Vector2 cardPosition = GetPosition(i, j);
                 newCard.GetComponent<RectTransform>().anchoredPosition = cardPosition;
@@ -131,10 +127,10 @@ public class InventoryManagerUI : MonoBehaviour
     private void swapCards(CardVisual2D cardA, CardVisual2D cardB)
     {
         
-        CardData[,] decks = GlobalVariables.PlayerData.decks;
-        CardData tempData = decks[cardA.deckIndex, cardA.slotIndex];
-        decks[cardA.deckIndex, cardA.slotIndex] = decks[cardB.deckIndex, cardB.slotIndex];
-        decks[cardB.deckIndex, cardB.slotIndex] = tempData;
+        CardData[][] decks = GlobalVariables.PlayerData.decks;
+        CardData tempData = decks[cardA.deckIndex][cardA.slotIndex];
+        decks[cardA.deckIndex][cardA.slotIndex] = decks[cardB.deckIndex][cardB.slotIndex];
+        decks[cardB.deckIndex][cardB.slotIndex] = tempData;
         
         int tempDeck = cardA.deckIndex;
         int tempSlot = cardA.slotIndex;

@@ -6,37 +6,27 @@ using UnityEngine;
 public class NPCCardPlayer : CardPlayer
 {
     Personality personality;
-    public Queue<List<CardData>> decks;
+    public CardData[][] decks;
     
     public NPCCardPlayer(CPUCardPlayerData cpuData) : base(cpuData.data)
     {
         this.personality = cpuData.personality;
         this.decks = cpuData.decks;
     }
-
-    public override async Task<Queue<List<CardData>>> CreateDecks(int numDecks, int cardsPerDeck)
-    {
-        await Task.Yield();
-        return decks;
-    }
 }
 
 public class CPUCardPlayerData
 {
     public Personality personality;
-    public Queue<List<CardData>> decks;
+    public CardData[][] decks;
     public CardPlayerData data;
 
-    public CPUCardPlayerData(String name, Personality personality, Queue<List<CardData>> decks)
+    public CPUCardPlayerData(String name, Personality personality, CardData[][] decks)
     {
         this.personality = personality;
         this.decks = decks;
-        List<CardData> collection = new List<CardData>();
-        foreach (List<CardData> cards in decks)
-        {
-            collection.AddRange(cards);
-        }
-        data = new CardPlayerData(collection, name);
+        
+        data = new CardPlayerData(this.decks, name);
     }
 }
 
