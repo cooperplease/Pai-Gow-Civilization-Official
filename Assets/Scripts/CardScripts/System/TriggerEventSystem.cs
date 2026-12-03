@@ -116,7 +116,6 @@ public class TriggerEventSystem
 
     public void AddTriggersToStack(Stack stack)
     {
-        pendingStackObjects.Reverse();
         foreach (StackObject stackObject in pendingStackObjects)
         {
             stack.AddTrigger(stackObject);

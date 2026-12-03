@@ -11,8 +11,8 @@ public class CardGameManager
     private CardPlayer player1;
     private CardPlayer player2;
     
-    int player1Score = 0;
-    int player2Score = 0;
+    int player1Score;
+    int player2Score;
     
     CardPlayer firstPlayer;
     
@@ -40,6 +40,9 @@ public class CardGameManager
             playingArea.SetHumanLifeTotal(5);
             playingArea.SetCPULifeTotal(5);
         }
+        
+        player1Score = 0;
+        player2Score = 0;
         
         Debug.Log("Starting game");
         
@@ -389,9 +392,10 @@ public class RoundManager
     public async Task MoveCard(Card card, CardZone to)
     {
         CardZone oldZone = card.state.zone;
+        CardZone.MoveCard(card, to);
         triggerEventSystem.TriggerEvent(new GameEvent("CardLeftZone", card, from: oldZone));
         triggerEventSystem.TriggerEvent(new GameEvent("CardEnteredZone", card, to: to));
-        CardZone.MoveCard(card, to);
+        
         Debug.Log("move card: " + card +" to zone: " + to);
     }
 
@@ -404,7 +408,6 @@ public class RoundManager
     {
         foreach (Card card in cards)
         {
-            triggerEventSystem.TriggerEvent(new GameEvent("PlayerPlayedCard", card, player));
             if (player == null)
             {
                 Debug.Log("null player");
@@ -414,6 +417,7 @@ public class RoundManager
                 Debug.Log("null zone");
             }
             await MoveCard(card, player.inPlay);
+            triggerEventSystem.TriggerEvent(new GameEvent("PlayerPlayedCard", card, player));
         }
     }
     
@@ -422,13 +426,11 @@ public class RoundManager
         foreach (Card card in cards)
         {
             if(!player.CanPlayACard) return;
-            
             await MoveCard(card, StackZone);
-            
-            triggerEventSystem.TriggerEvent(new GameEvent("PlayerCastedCard", card, player));
             
             TriggerData triggerData = new TriggerData("PlayerPlayingCard", new PlayCard(card, player));
             triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+            triggerEventSystem.TriggerEvent(new GameEvent("PlayerCastedCard", card, player));
             
             player.ChangeCardsToPlayThisTurn(-1);
             if (card.data.keywords.Contains(Keywords.GOAGAIN))
@@ -440,9 +442,9 @@ public class RoundManager
 
     private async Task Untap()
     {
-        triggerEventSystem.TriggerEvent(new GameEvent("UntapStep"));
         TriggerData triggerData = new TriggerData("", new Untap(new AllMyCardsInPlay(new ActivePlayer())));
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        triggerEventSystem.TriggerEvent(new GameEvent("UntapStep"));
     }
 
     private async Task Upkeep()
@@ -462,16 +464,16 @@ public class RoundManager
 
     private async Task DeclareAttackers()
     {
-        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareAttackersStep"));
         TriggerData triggerData = new TriggerData("", new DeclareAttacker(new ChooseAttackers()));
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareAttackersStep"));
     }
 
     private async Task DeclareBlockers()
     {
-        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareBlockersStep"));
         TriggerData triggerData = new TriggerData("", new AssignBlockers());
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareBlockersStep"));
     }
 
     private class DamageData
@@ -632,9 +634,9 @@ public class RoundManager
 
     private async Task Endstep()
     {
-        triggerEventSystem.TriggerEvent(new  GameEvent("EndStep"));
         TriggerData triggerData = new TriggerData("", new EndstepReset(new AllCardsInPlay()));
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        triggerEventSystem.TriggerEvent(new  GameEvent("EndStep"));
     }
 
     private List<Card> CreateDeck(List<CardData> cards, CardPlayer player, CardZone hand)
