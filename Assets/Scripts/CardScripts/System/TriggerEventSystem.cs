@@ -44,6 +44,7 @@ public class Stack
 public class TriggerEventSystem
 {
     Dictionary<String, List<Trigger>> triggers;
+    private Dictionary<String, List<Action>> dialogueTriggers;
     private Func<Task> StateBasedActions;
     private List<StackObject> pendingStackObjects = new List<StackObject>();
     public bool PendingObjects => pendingStackObjects.Count > 0;
@@ -52,6 +53,7 @@ public class TriggerEventSystem
     {
         StateBasedActions = stateBasedActions;
         triggers = new Dictionary<string, List<Trigger>>();
+        dialogueTriggers = new Dictionary<string, List<Action>>();
     }
 
     public void AddTrigger(String eventName, Trigger trigger)
@@ -61,6 +63,15 @@ public class TriggerEventSystem
             triggers.Add(eventName, new List<Trigger>());
         }
         triggers[eventName].Add(trigger);
+    }
+    
+    public void AddDialogueTrigger(String eventName, Action dialogueTrigger)
+    {
+        if (!dialogueTriggers.ContainsKey(eventName))
+        {
+            dialogueTriggers.Add(eventName, new List<Action>());
+        }
+        dialogueTriggers[eventName].Add(dialogueTrigger);
     }
 
     public void RemoveTrigger(String eventName, Trigger trigger)
@@ -85,6 +96,14 @@ public class TriggerEventSystem
         else
         {
             Debug.Log(eventName+ " triggered with 0 listeners");
+        }
+        if (dialogueTriggers.TryGetValue(eventName, out var dialogueList))
+        {
+            Debug.Log(eventName+ " triggered");
+            foreach (Action action in new List<Action>(dialogueList))
+            {
+                if(action!=null) action.Invoke();
+            }
         }
 
         //await StateBasedActions();

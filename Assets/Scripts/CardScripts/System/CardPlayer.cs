@@ -56,14 +56,22 @@ public class CardPlayer
     public Queue<List<CardData>> CreateDecks(int numDecks, int cardsPerDeck)
     {
         Queue < List < CardData >> newdecks = new Queue<List<CardData>>();
+        List<CardData> collection = new List<CardData>();
+        for(int i = 0; i < 3; i++ )
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                collection.Add(decks[i][j]);
+            }
+        }
         for(int i = 0; i < numDecks; i++ )
         {
-            List<CardData> cards = new List<CardData>();
+            List<CardData> newDeck = new List<CardData>();
             for (int j = 0; j < cardsPerDeck; j++)
             {
-                cards.Add(decks[i][j]);
+                newDeck.Add(collection[i*4+j]);
             }
-            newdecks.Enqueue(cards);
+            newdecks.Enqueue(newDeck);
         }
         return newdecks;
     }

@@ -17,18 +17,19 @@ public class CardGameManager
     CardPlayer firstPlayer;
     
     
-    private int totalRounds = 1;
+    private int totalRounds = 3;
     private int numDecks = 3;
     private int cardsPerDeck = 4;
     
     PlayingAreaVisual playingArea;
 
-    public CardGameManager(CardPlayer player1, CardPlayer player2, PlayingAreaVisual playingArea = null)
+    public CardGameManager(CardPlayer player1, CardPlayer player2, PlayingAreaVisual playingArea = null, int totalRounds = 3)
     {
         this.player1 = player1;
         this.player2 = player2;
         CardPlayer.SetOpponents(player1, player2);
         this.playingArea = playingArea;
+        this.totalRounds = totalRounds;
     }
 
     public async Task<CardPlayer> StartGame()
@@ -68,22 +69,61 @@ public class CardGameManager
                 roundManager = new RoundManager(player1, player2, firstPlayer, player1Deck, player2Deck);
             }
             CardPlayer winner = await roundManager.StartRound();
-            if (winner == player1)
+            if (winner == null)
             {
-                player1Score += 1;
+                Debug.Log("Round "+(i+1)+" ends in draw");
+                firstPlayer = firstPlayer.opponent;
             }
-            if (winner == player2)
+            else
             {
-                player2Score += 1;
+                if (winner == player1)
+                {
+                    player1Score += 1;
+                }
+                if (winner == player2)
+                {
+                    player2Score += 1;
+                }
+                Debug.Log("Round "+(i+1)+" Winner " + winner.name);
+                firstPlayer = winner.opponent;
             }
-            Debug.Log("Round "+(i+1)+" Winner " + winner.name);
-            firstPlayer = winner.opponent;
+            
             if (player1Score > totalRounds / 2)
             {
                 break;
             }
             if (player2Score > totalRounds / 2)
             {
+                break;
+            }
+        }
+
+        while (!(player1Score > totalRounds / 2) && !(player2Score > totalRounds / 2))
+        {
+            Debug.Log("Tiebreaker");
+            List<CardData> player1Deck =  player1.CreateDecks(1, 12).Dequeue();
+            List<CardData> player2Deck =  player2.CreateDecks(1, 12).Dequeue();
+            
+            RoundManager roundManager;
+            if (playingArea != null)
+            {
+                roundManager = new RoundManager(player1, player2, firstPlayer, player1Deck, player2Deck, playingArea);
+            }
+            else
+            {
+                roundManager = new RoundManager(player1, player2, firstPlayer, player1Deck, player2Deck);
+            }
+            CardPlayer winner = await roundManager.StartRound();
+            if (winner != null)
+            {
+                if (winner == player1)
+                {
+                    player1Score += 100;
+                }
+                if (winner == player2)
+                {
+                    player2Score += 100;
+                }
                 break;
             }
         }
@@ -97,13 +137,16 @@ public class CardGameManager
         {
             playingArea.HideGUI();
         }
-        
         return matchWinner;
     }
 }
 
 public class RoundManager
 {
+    private int turnsWithoutLifeLost = 0;
+    private int player1LifeAtTurnStart = 0;
+    private int player2LifeAtTurnStart = 0;
+    
     bool roundOver = false;
     CardPlayer winner;
     CardPlayer player1;
@@ -144,9 +187,21 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new GameEvent("RoundStart"));
         while (true)
         {
+            if (player2.life >= player2LifeAtTurnStart && player1.life >= player1LifeAtTurnStart)
+            {
+                turnsWithoutLifeLost++;
+            } else turnsWithoutLifeLost = 0;
+
+            if (turnsWithoutLifeLost >= 30)
+            {
+                winner = null;
+                break;
+            }
             triggerEventSystem.TriggerEvent(new GameEvent("TurnStart"));
             player1.SetCardsToPlayThisTurn(1);
             player2.SetCardsToPlayThisTurn(1);
+            player1LifeAtTurnStart =  player1.life;
+            player2LifeAtTurnStart =  player2.life;
             
             await PlayStep(Untap);
             await PlayStep(Upkeep);
@@ -164,7 +219,6 @@ public class RoundManager
             if (roundOver) break;
             
             activePlayer = activePlayer.opponent;
-            await Awaitable.WaitForSecondsAsync(1f);
             //todo: draw condition!
         }
         foreach(Card card in deck1) card.UnregisterTriggers(this);
@@ -203,7 +257,6 @@ public class RoundManager
                 continue;
             }
             await stack.ResolveNextTrigger();
-            await Awaitable.WaitForSecondsAsync(.2f);
         }
        resolvingStack = false;
     }

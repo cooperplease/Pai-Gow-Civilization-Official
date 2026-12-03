@@ -7,9 +7,9 @@ using UnityEngine.UIElements;
 
 public static class GlobalVariables
 {
-    private static string decklist1 = "Hammond Banks\nHammond Banks\nFlasher\nHammond Banks";
-    private static string decklist2 = "Hammond Banks\nHammond Banks\nHammond Banks\nHammond Banks";
-    private static string decklist3 = "Hammond Banks\nHammond Banks\nHammond Banks\nHammond Banks";
+    private static string decklist1 = "Cecilia Harper\nCecilia Harper\nFlasher\nCecilia Harper";
+    private static string decklist2 = "Cecilia Harper\nCecilia Harper\nFlasher\nCecilia Harper";
+    private static string decklist3 = "Cecilia Harper\nCecilia Harper\nFlasher\nCecilia Harper";
 
     private static CardPlayerData playerData;
     public static CardPlayerData PlayerData

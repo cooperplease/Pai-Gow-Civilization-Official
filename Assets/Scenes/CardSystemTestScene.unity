@@ -205,7 +205,7 @@ Transform:
   m_GameObject: {fileID: 279807731}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5147457, y: -0, z: -0, w: 0.8573429}
-  m_LocalPosition: {x: 0.08, y: 1.4, z: -1}
+  m_LocalPosition: {x: 0.08, y: 1.4, z: -1.16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -320,8 +320,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardSystemTest
   playingArea: {fileID: 1047083799}
-  csv: {fileID: 4900000, guid: 081f4d5edcef44d85b24386636d4994f, type: 3}
-  cardArtFolderPath: CardArt
 --- !u!4 &1083753383
 Transform:
   m_ObjectHideFlags: 0
