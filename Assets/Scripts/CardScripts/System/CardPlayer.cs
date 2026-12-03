@@ -10,39 +10,28 @@ public class CardPlayer
 {
     //player stats
     public readonly String name;
-    public readonly String cpuType;
     public CardData[][] decks;
     public int life { get; private set; }
     private int cardsToPlayThisTurn;
-    public bool CanPlayACard =>cardsToPlayThisTurn > 0;
+    public bool CanPlayACard => cardsToPlayThisTurn > 0;
     
     public CardZone hand;
     public CardZone inPlay;
     public CardZone graveyard;
     public CardPlayer opponent;
 
-    public static readonly List<string> CpuTypes = new List<string>
+    public override string ToString()
     {
-        "Basic",
-        "Competitive",
-        "Airhead"
-    };
+        if(name!=null) return name;
+        return base.ToString();
+    }
     
-
     public CardPlayer(CardPlayerData data)
     {
         decks = data.decks;
         name = data.name;
-        
-        //randomize 
-        cpuType = CpuTypes[UnityEngine.Random.Range(0, CpuTypes.Count)];
     }
-
-    public static string GetRandomCpuTypes()
-    {
-        int index = UnityEngine.Random.Range(0, CpuTypes.Count);
-        return null;
-    }
+    
 
     public void SetLife(int value)
     {
@@ -173,7 +162,7 @@ public class CardPlayerData
     public CardData[][] decks;
 
 
-    public CardPlayerData(CardData[][] decks, String name = "Chuddy Default Player")
+    public CardPlayerData(CardData[][] decks, String name = "Opponent")
     {
         this.decks = decks;
         this.name = name;

@@ -54,7 +54,6 @@ public class CardGameManager
         
         for (int i = 0; i < totalRounds; i++)
         {
-            //TODO: choose active decks
             List<CardData> player1Deck = player1Decks.Dequeue();
             List<CardData> player2Deck = player2Decks.Dequeue();
             
@@ -117,6 +116,7 @@ public class RoundManager
     
     public TriggerEventSystem triggerEventSystem { get; private set; }
     public Stack stack = new Stack();
+    public CardZone StackZone;
     PlayingAreaVisual playingArea;
     
     public RoundManager(CardPlayer player1, CardPlayer player2, CardPlayer activePlayer, List<CardData> player1Deck, List <CardData> player2Deck, PlayingAreaVisual playingArea = null)
@@ -142,7 +142,6 @@ public class RoundManager
         foreach(Card card in deck2) card.RegisterTriggers(this);
        
         triggerEventSystem.TriggerEvent(new GameEvent("RoundStart"));
-        
         while (true)
         {
             triggerEventSystem.TriggerEvent(new GameEvent("TurnStart"));
@@ -195,12 +194,16 @@ public class RoundManager
             
             int count = stack.Count;
             var top = stack.abilityToResolve;
+            
             await InstantSpeed();
+            triggerEventSystem.AddTriggersToStack(stack);
+            
             if (count != stack.Count || top != stack.abilityToResolve)
             {
                 continue;
             }
             await stack.ResolveNextTrigger();
+            await Awaitable.WaitForSecondsAsync(.2f);
         }
        resolvingStack = false;
     }
@@ -348,7 +351,6 @@ public class RoundManager
     {
         foreach (Card card in cards)
         {
-            if(!player.CanPlayACard) return;
             triggerEventSystem.TriggerEvent(new GameEvent("PlayerPlayedCard", card, player));
             if (player == null)
             {
@@ -359,6 +361,22 @@ public class RoundManager
                 Debug.Log("null zone");
             }
             await MoveCard(card, player.inPlay);
+        }
+    }
+    
+    public async Task CastCards(CardPlayer player, List<Card> cards)
+    {
+        foreach (Card card in cards)
+        {
+            if(!player.CanPlayACard) return;
+            
+            await MoveCard(card, StackZone);
+            
+            triggerEventSystem.TriggerEvent(new GameEvent("PlayerCastedCard", card, player));
+            
+            TriggerData triggerData = new TriggerData("PlayerPlayingCard", new PlayCard(card, player));
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+            
             player.ChangeCardsToPlayThisTurn(-1);
             if (card.data.keywords.Contains(Keywords.GOAGAIN))
             {
@@ -384,8 +402,8 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new  GameEvent("PreCombatStep"));
         if(activePlayer.CanPlayACard)
         {
-            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
-            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+            TriggerData triggerData = new TriggerData("", new CastCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
+            await new Trigger(triggerData, this).Activate();
         }
     }
 
@@ -525,8 +543,8 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new  GameEvent("PostCombatStep"));
         if (activePlayer.CanPlayACard)
         {
-            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(),"Choose a card to play."),new ActivePlayer()));
-            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+            TriggerData triggerData = new TriggerData("", new CastCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
+            await new Trigger(triggerData, this).Activate();
         }
     }
 
@@ -537,21 +555,25 @@ public class RoundManager
         {
             Debug.Log("checking instant speed for inactive player");
             TriggerData triggerData = new TriggerData("flash",
-                new PlayCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose a card to play in response to: " + stack.abilityToResolve),
+                new CastCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose a card to play in response to: " + stack.abilityToResolve),
                     new InctivePlayer()));
-            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
-            triggerEventSystem.AddTriggersToStack(stack);
-            await stack.ResolveNextTrigger();
+            await new Trigger(triggerData, this).Activate();
         }
         if(activePlayer.CanPlayACard)
         {
             Debug.Log("checking instant speed for active player");
+            /*
             TriggerData triggerData = new TriggerData("flash",
                 new PlayCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to:" + stack.abilityToResolve),
                     new ActivePlayer()));
             triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
             triggerEventSystem.AddTriggersToStack(stack);
             await stack.ResolveNextTrigger();
+            */
+            TriggerData triggerData = new TriggerData("flash",
+                new CastCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to:" + stack.abilityToResolve),
+                    new ActivePlayer()));
+            await new Trigger(triggerData, this).Activate();
         }
     }
 
@@ -597,6 +619,8 @@ public class RoundManager
             player2.hand = hand2;
             player2.inPlay = battlefield2;
             player2.graveyard = graveyard2;
+            
+            StackZone = new CardZone(CardZone.ZoneType.STACK, playingArea.stack);
         }
         else
         {
@@ -606,6 +630,7 @@ public class RoundManager
             player2.hand = new CardZone(CardZone.ZoneType.HAND);
             player2.graveyard = new CardZone(CardZone.ZoneType.GRAVEYARD);
             player2.inPlay = new CardZone(CardZone.ZoneType.INPLAY);
+            StackZone = new CardZone(CardZone.ZoneType.STACK);
         }
     }
 }

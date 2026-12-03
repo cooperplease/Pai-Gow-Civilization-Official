@@ -97,6 +97,7 @@ public class TriggerEventSystem
 
     public void AddTriggersToStack(Stack stack)
     {
+        pendingStackObjects.Reverse();
         foreach (StackObject stackObject in pendingStackObjects)
         {
             stack.AddTrigger(stackObject);
@@ -121,6 +122,7 @@ public class GameEvent
         this.player = player;
         this.amount = amount;
         this.from = from;
+        this.to = to;
     }
     
     public GameEvent(string name, CardPlayer player, int amount = 0)
@@ -182,7 +184,7 @@ public class Trigger
 
     public override string ToString()
     {
-        return data.eventName + " " + data.ability;
+        return data.ability.ToString();
     }
 
     public void AddTrigger(TriggerEventSystem triggerEventSystem)

@@ -14,6 +14,8 @@ public class PlayingAreaVisual : MonoBehaviour
 
     public CardZoneVisual player1Graveyard;
     public CardZoneVisual player2Graveyard;
+
+    public CardZoneVisual stack;
     
     public GameObject CardVisualPrefab;
     public GameObject TargetingArrowPrefab;
@@ -50,6 +52,7 @@ public class PlayingAreaVisual : MonoBehaviour
         player2Graveyard.GetComponent<MeshRenderer>().enabled = false;
         player1Hand.GetComponent<MeshRenderer>().enabled = false;
         player2Hand.GetComponent<MeshRenderer>().enabled = false;
+        stack.GetComponent<MeshRenderer>().enabled = false;
     }
 
     public void SpawnCard(Card card)
@@ -235,6 +238,7 @@ public class PlayingAreaVisual : MonoBehaviour
         player2Battlefield.cards.Clear();
         player1Graveyard.cards.Clear();
         player2Graveyard.cards.Clear();
+        stack.cards.Clear();
         cards.Clear();
         SetHumanLifeTotal(5);
         SetCPULifeTotal(5);

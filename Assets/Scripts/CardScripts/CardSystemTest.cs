@@ -8,31 +8,13 @@ public class CardSystemTest : MonoBehaviour
 {
     public PlayingAreaVisual playingArea;
     public CardGameManager cardGameManager;
-
-    public TextAsset csv;
-
-    public String cardArtFolderPath;
     
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
-        
-        TriggerData UpkeepGain3life = new TriggerData("UpkeepStep",
-            new Conditional(new InZone(new ThisCard(), CardZone.ZoneType.INPLAY),new Conditional(new OwnerIsActivePlayer(new ThisCard()),new ChangeLife(new Owner(), 3))));
-        CardData chuddyCard = new CardData("chuddy","this card is a basic 1/1 chud nvm I have HASTE!","oops, I am a chud - chud", 1,1,null,new List<TriggerData>(){UpkeepGain3life},new List<Keywords>
-            {
-                Keywords.QUICK, Keywords.POWERTHROUGH
-            });
-        List<CardData> collection = new List<CardData>();
-        for (int i = 0; i < 6; i++)
-        {
-            collection.Add(CardDataLoader.GetCardData("Jonesey the Dog"));
-            collection.Add(CardDataLoader.GetCardData("Flasher"));
-        }
         CardPlayer player1 = new HumanCardPlayer(GlobalVariables.PlayerData,playingArea);
-        CardPlayer player2 = new CardPlayer(GlobalVariables.PlayerData);
+        CardPlayer player2 = new CPUCardPlayer(new CPUCardPlayerData("Old Man",Personality.COLLECTOR,GlobalVariables.PlayerData.decks));
         cardGameManager = new CardGameManager(player1, player2,playingArea);
         StartTest();
 

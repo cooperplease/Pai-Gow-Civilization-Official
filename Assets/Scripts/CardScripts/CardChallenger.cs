@@ -43,7 +43,7 @@ public class CardChallenger : MonoBehaviour
         CPUCardPlayerData npcData = new CPUCardPlayerData(name, personality, decks.ToArray());
         
         HumanCardPlayer human = new HumanCardPlayer(GlobalVariables.PlayerData, cardGamePrefabManager.playingAreaVisual);
-        CardPlayer winner = await cardGamePrefabManager.StartGame(human, new NPCCardPlayer(npcData));
+        CardPlayer winner = await cardGamePrefabManager.StartGame(human, new CPUCardPlayer(npcData));
         dialogueRunner.VariableStorage.SetValue("$wonCardGame", winner == human);
     }
 

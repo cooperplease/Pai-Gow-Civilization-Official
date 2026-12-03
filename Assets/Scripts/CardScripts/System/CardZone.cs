@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CardZone
 {
-    public enum ZoneType {HAND, GRAVEYARD, INPLAY}
+    public enum ZoneType {HAND, GRAVEYARD, INPLAY, STACK}
     public ZoneType zoneType;
     public readonly CardZoneVisual visual;
     public readonly List<Card> cards = new List<Card>();

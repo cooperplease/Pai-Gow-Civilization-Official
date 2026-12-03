@@ -136,3 +136,25 @@ public class ThisCard : CardSelector
     }
 }
 
+public class PreselectedCard : CardSelector
+{
+    Card card;
+    public PreselectedCard(Card card)
+    {
+        this.card = card;
+    }
+
+    public override async Task<List<Card>> Resolve(EffectContext source)
+    {
+        if (card != null) return new List<Card>() { card };
+        else return new List<Card>();
+    }
+    
+    public List<Card> Resolve()
+    {
+        if (card != null) return new List<Card>() { card };
+        else return new List<Card>();
+    }
+    
+}
+
