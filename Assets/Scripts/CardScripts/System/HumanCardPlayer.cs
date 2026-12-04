@@ -9,6 +9,7 @@ public class HumanCardPlayer : CardPlayer
     public HumanCardPlayer(CardPlayerData data, PlayingAreaVisual visual) : base(data)
     {
         this.visual = visual;
+        data.name = "You";
     }
 
     public override async Task<List<Card>> ChooseUpToXCardsFromList(int x, List<Card> cards, String instruction = null)

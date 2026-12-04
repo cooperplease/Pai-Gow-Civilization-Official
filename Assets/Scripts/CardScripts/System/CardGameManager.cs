@@ -11,24 +11,25 @@ public class CardGameManager
     private CardPlayer player1;
     private CardPlayer player2;
     
-    int player1Score = 0;
-    int player2Score = 0;
+    int player1Score;
+    int player2Score;
     
     CardPlayer firstPlayer;
     
     
-    private int totalRounds = 1;
+    private int totalRounds = 3;
     private int numDecks = 3;
     private int cardsPerDeck = 4;
     
     PlayingAreaVisual playingArea;
 
-    public CardGameManager(CardPlayer player1, CardPlayer player2, PlayingAreaVisual playingArea = null)
+    public CardGameManager(CardPlayer player1, CardPlayer player2, PlayingAreaVisual playingArea = null, int totalRounds = 3)
     {
         this.player1 = player1;
         this.player2 = player2;
         CardPlayer.SetOpponents(player1, player2);
         this.playingArea = playingArea;
+        this.totalRounds = totalRounds;
     }
 
     public async Task<CardPlayer> StartGame()
@@ -39,6 +40,9 @@ public class CardGameManager
             playingArea.SetHumanLifeTotal(5);
             playingArea.SetCPULifeTotal(5);
         }
+        
+        player1Score = 0;
+        player2Score = 0;
         
         Debug.Log("Starting game");
         
@@ -54,7 +58,6 @@ public class CardGameManager
         
         for (int i = 0; i < totalRounds; i++)
         {
-            //TODO: choose active decks
             List<CardData> player1Deck = player1Decks.Dequeue();
             List<CardData> player2Deck = player2Decks.Dequeue();
             
@@ -69,22 +72,61 @@ public class CardGameManager
                 roundManager = new RoundManager(player1, player2, firstPlayer, player1Deck, player2Deck);
             }
             CardPlayer winner = await roundManager.StartRound();
-            if (winner == player1)
+            if (winner == null)
             {
-                player1Score += 1;
+                Debug.Log("Round "+(i+1)+" ends in draw");
+                firstPlayer = firstPlayer.opponent;
             }
-            if (winner == player2)
+            else
             {
-                player2Score += 1;
+                if (winner == player1)
+                {
+                    player1Score += 1;
+                }
+                if (winner == player2)
+                {
+                    player2Score += 1;
+                }
+                Debug.Log("Round "+(i+1)+" Winner " + winner.name);
+                firstPlayer = winner.opponent;
             }
-            Debug.Log("Round "+(i+1)+" Winner " + winner.name);
-            firstPlayer = winner.opponent;
+            
             if (player1Score > totalRounds / 2)
             {
                 break;
             }
             if (player2Score > totalRounds / 2)
             {
+                break;
+            }
+        }
+
+        while (!(player1Score > totalRounds / 2) && !(player2Score > totalRounds / 2))
+        {
+            Debug.Log("Tiebreaker");
+            List<CardData> player1Deck =  player1.CreateDecks(1, 12).Dequeue();
+            List<CardData> player2Deck =  player2.CreateDecks(1, 12).Dequeue();
+            
+            RoundManager roundManager;
+            if (playingArea != null)
+            {
+                roundManager = new RoundManager(player1, player2, firstPlayer, player1Deck, player2Deck, playingArea);
+            }
+            else
+            {
+                roundManager = new RoundManager(player1, player2, firstPlayer, player1Deck, player2Deck);
+            }
+            CardPlayer winner = await roundManager.StartRound();
+            if (winner != null)
+            {
+                if (winner == player1)
+                {
+                    player1Score += 100;
+                }
+                if (winner == player2)
+                {
+                    player2Score += 100;
+                }
                 break;
             }
         }
@@ -98,13 +140,16 @@ public class CardGameManager
         {
             playingArea.HideGUI();
         }
-        
         return matchWinner;
     }
 }
 
 public class RoundManager
 {
+    private int turnsWithoutLifeLost = 0;
+    private int player1LifeAtTurnStart = 0;
+    private int player2LifeAtTurnStart = 0;
+    
     bool roundOver = false;
     CardPlayer winner;
     CardPlayer player1;
@@ -117,6 +162,7 @@ public class RoundManager
     
     public TriggerEventSystem triggerEventSystem { get; private set; }
     public Stack stack = new Stack();
+    public CardZone StackZone;
     PlayingAreaVisual playingArea;
     
     public RoundManager(CardPlayer player1, CardPlayer player2, CardPlayer activePlayer, List<CardData> player1Deck, List <CardData> player2Deck, PlayingAreaVisual playingArea = null)
@@ -142,12 +188,23 @@ public class RoundManager
         foreach(Card card in deck2) card.RegisterTriggers(this);
        
         triggerEventSystem.TriggerEvent(new GameEvent("RoundStart"));
-        
         while (true)
         {
+            if (player2.life >= player2LifeAtTurnStart && player1.life >= player1LifeAtTurnStart)
+            {
+                turnsWithoutLifeLost++;
+            } else turnsWithoutLifeLost = 0;
+
+            if (turnsWithoutLifeLost >= 30)
+            {
+                winner = null;
+                break;
+            }
             triggerEventSystem.TriggerEvent(new GameEvent("TurnStart"));
             player1.SetCardsToPlayThisTurn(1);
             player2.SetCardsToPlayThisTurn(1);
+            player1LifeAtTurnStart =  player1.life;
+            player2LifeAtTurnStart =  player2.life;
             
             await PlayStep(Untap);
             await PlayStep(Upkeep);
@@ -165,7 +222,6 @@ public class RoundManager
             if (roundOver) break;
             
             activePlayer = activePlayer.opponent;
-            await Awaitable.WaitForSecondsAsync(1f);
             //todo: draw condition!
         }
         foreach(Card card in deck1) card.UnregisterTriggers(this);
@@ -195,7 +251,10 @@ public class RoundManager
             
             int count = stack.Count;
             var top = stack.abilityToResolve;
+            
             await InstantSpeed();
+            triggerEventSystem.AddTriggersToStack(stack);
+            
             if (count != stack.Count || top != stack.abilityToResolve)
             {
                 continue;
@@ -333,9 +392,10 @@ public class RoundManager
     public async Task MoveCard(Card card, CardZone to)
     {
         CardZone oldZone = card.state.zone;
+        CardZone.MoveCard(card, to);
         triggerEventSystem.TriggerEvent(new GameEvent("CardLeftZone", card, from: oldZone));
         triggerEventSystem.TriggerEvent(new GameEvent("CardEnteredZone", card, to: to));
-        CardZone.MoveCard(card, to);
+        
         Debug.Log("move card: " + card +" to zone: " + to);
     }
 
@@ -348,8 +408,6 @@ public class RoundManager
     {
         foreach (Card card in cards)
         {
-            if(!player.CanPlayACard) return;
-            triggerEventSystem.TriggerEvent(new GameEvent("PlayerPlayedCard", card, player));
             if (player == null)
             {
                 Debug.Log("null player");
@@ -359,6 +417,21 @@ public class RoundManager
                 Debug.Log("null zone");
             }
             await MoveCard(card, player.inPlay);
+            triggerEventSystem.TriggerEvent(new GameEvent("PlayerPlayedCard", card, player));
+        }
+    }
+    
+    public async Task CastCards(CardPlayer player, List<Card> cards)
+    {
+        foreach (Card card in cards)
+        {
+            if(!player.CanPlayACard) return;
+            await MoveCard(card, StackZone);
+            
+            TriggerData triggerData = new TriggerData("PlayerPlayingCard", new PlayCard(card, player));
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+            triggerEventSystem.TriggerEvent(new GameEvent("PlayerCastedCard", card, player));
+            
             player.ChangeCardsToPlayThisTurn(-1);
             if (card.data.keywords.Contains(Keywords.GOAGAIN))
             {
@@ -369,9 +442,9 @@ public class RoundManager
 
     private async Task Untap()
     {
-        triggerEventSystem.TriggerEvent(new GameEvent("UntapStep"));
         TriggerData triggerData = new TriggerData("", new Untap(new AllMyCardsInPlay(new ActivePlayer())));
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        triggerEventSystem.TriggerEvent(new GameEvent("UntapStep"));
     }
 
     private async Task Upkeep()
@@ -384,23 +457,23 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new  GameEvent("PreCombatStep"));
         if(activePlayer.CanPlayACard)
         {
-            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
-            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+            TriggerData triggerData = new TriggerData("", new CastCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
+            await new Trigger(triggerData, this).Activate();
         }
     }
 
     private async Task DeclareAttackers()
     {
-        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareAttackersStep"));
         TriggerData triggerData = new TriggerData("", new DeclareAttacker(new ChooseAttackers()));
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareAttackersStep"));
     }
 
     private async Task DeclareBlockers()
     {
-        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareBlockersStep"));
         TriggerData triggerData = new TriggerData("", new AssignBlockers());
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareBlockersStep"));
     }
 
     private class DamageData
@@ -525,8 +598,8 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new  GameEvent("PostCombatStep"));
         if (activePlayer.CanPlayACard)
         {
-            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(),"Choose a card to play."),new ActivePlayer()));
-            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+            TriggerData triggerData = new TriggerData("", new CastCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
+            await new Trigger(triggerData, this).Activate();
         }
     }
 
@@ -537,29 +610,33 @@ public class RoundManager
         {
             Debug.Log("checking instant speed for inactive player");
             TriggerData triggerData = new TriggerData("flash",
-                new PlayCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose a card to play in response to: " + stack.abilityToResolve),
+                new CastCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose a card to play in response to: " + stack.abilityToResolve),
                     new InctivePlayer()));
-            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
-            triggerEventSystem.AddTriggersToStack(stack);
-            await stack.ResolveNextTrigger();
+            await new Trigger(triggerData, this).Activate();
         }
         if(activePlayer.CanPlayACard)
         {
             Debug.Log("checking instant speed for active player");
+            /*
             TriggerData triggerData = new TriggerData("flash",
                 new PlayCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to:" + stack.abilityToResolve),
                     new ActivePlayer()));
             triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
             triggerEventSystem.AddTriggersToStack(stack);
             await stack.ResolveNextTrigger();
+            */
+            TriggerData triggerData = new TriggerData("flash",
+                new CastCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to:" + stack.abilityToResolve),
+                    new ActivePlayer()));
+            await new Trigger(triggerData, this).Activate();
         }
     }
 
     private async Task Endstep()
     {
-        triggerEventSystem.TriggerEvent(new  GameEvent("EndStep"));
         TriggerData triggerData = new TriggerData("", new EndstepReset(new AllCardsInPlay()));
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
+        triggerEventSystem.TriggerEvent(new  GameEvent("EndStep"));
     }
 
     private List<Card> CreateDeck(List<CardData> cards, CardPlayer player, CardZone hand)
@@ -597,6 +674,8 @@ public class RoundManager
             player2.hand = hand2;
             player2.inPlay = battlefield2;
             player2.graveyard = graveyard2;
+            
+            StackZone = new CardZone(CardZone.ZoneType.STACK, playingArea.stack);
         }
         else
         {
@@ -606,6 +685,7 @@ public class RoundManager
             player2.hand = new CardZone(CardZone.ZoneType.HAND);
             player2.graveyard = new CardZone(CardZone.ZoneType.GRAVEYARD);
             player2.inPlay = new CardZone(CardZone.ZoneType.INPLAY);
+            StackZone = new CardZone(CardZone.ZoneType.STACK);
         }
     }
 }
