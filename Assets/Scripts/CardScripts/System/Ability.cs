@@ -31,7 +31,45 @@ public class PlayCard : Ability
 {
     CardSelector selector;
     PlayerSelector selectorPlayer;
+    Card card;
+    private CardPlayer player;
+    
     public PlayCard(CardSelector selector, PlayerSelector playerSelector)
+    {
+        this.selector = selector;
+        this.selectorPlayer = playerSelector;
+    }
+
+    public PlayCard(Card card, CardPlayer player)
+    {
+        this.card = card;
+        this.player = player;
+    }
+
+    public override string ToString()
+    {
+        if(card!=null && player!=null) return player.ToString()+" playing "+ card.ToString();
+        else return base.ToString();
+    }
+
+    public override async Task Activate(EffectContext context)
+    {
+        if (card != null && player != null)
+        {
+            await context.roundManager.PlayCards(player,new List<Card>(){card});
+        }
+        else
+        {
+            await context.roundManager.PlayCards(selectorPlayer.Resolve(context)[0],await selector.Resolve(context));
+        }
+    }
+}
+
+public class CastCard : Ability
+{
+    CardSelector selector;
+    PlayerSelector selectorPlayer;
+    public CastCard(CardSelector selector, PlayerSelector playerSelector)
     {
         this.selector = selector;
         this.selectorPlayer = playerSelector;
@@ -39,7 +77,7 @@ public class PlayCard : Ability
 
     public override async Task Activate(EffectContext context)
     {
-        await context.roundManager.PlayCards(selectorPlayer.Resolve(context)[0],await selector.Resolve(context));
+        await context.roundManager.CastCards(selectorPlayer.Resolve(context)[0],await selector.Resolve(context));
     }
 }
 

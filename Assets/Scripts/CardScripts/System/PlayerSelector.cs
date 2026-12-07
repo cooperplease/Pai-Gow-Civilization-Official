@@ -36,3 +36,23 @@ public class InctivePlayer : PlayerSelector
         return new List<CardPlayer> { source.roundManager.activePlayer.opponent };
     }
 }
+
+public class PreselectedPlayer : PlayerSelector
+{
+    public CardPlayer player;
+    public PreselectedPlayer(CardPlayer player)
+    {
+        this.player = player;
+    }
+    public override List<CardPlayer> Resolve(EffectContext source)
+    {
+        if(player!=null) return new List<CardPlayer>(){player};
+        else return new List<CardPlayer>();
+    }
+
+    public List<CardPlayer> Resolve()
+    {
+        if(player!=null) return new List<CardPlayer>(){player};
+        else return new List<CardPlayer>();
+    }
+}

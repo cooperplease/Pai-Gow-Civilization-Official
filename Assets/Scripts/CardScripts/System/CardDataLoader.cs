@@ -38,6 +38,12 @@ public static class CardDataLoader
                     case "FLASH":
                         keywordsList.Add(Keywords.FLASH);
                         break;
+                    case "GOAGAIN":
+                        keywordsList.Add(Keywords.GOAGAIN);
+                        break;
+                    case "VIGILANCE":
+                        keywordsList.Add(Keywords.VIGILANCE);
+                        break;
                     default:
                         Debug.Log(keyword + " failed to find keyword from csv");
                         break;
