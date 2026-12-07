@@ -10,39 +10,28 @@ public class CardPlayer
 {
     //player stats
     public readonly String name;
-    public readonly String cpuType;
     public CardData[][] decks;
     public int life { get; private set; }
     private int cardsToPlayThisTurn;
-    public bool CanPlayACard =>cardsToPlayThisTurn > 0;
+    public bool CanPlayACard => cardsToPlayThisTurn > 0;
     
     public CardZone hand;
     public CardZone inPlay;
     public CardZone graveyard;
     public CardPlayer opponent;
 
-    public static readonly List<string> CpuTypes = new List<string>
+    public override string ToString()
     {
-        "Basic",
-        "Competitive",
-        "Airhead"
-    };
+        if(name!=null) return name;
+        return base.ToString();
+    }
     
-
     public CardPlayer(CardPlayerData data)
     {
         decks = data.decks;
         name = data.name;
-        
-        //randomize 
-        cpuType = CpuTypes[UnityEngine.Random.Range(0, CpuTypes.Count)];
     }
-
-    public static string GetRandomCpuTypes()
-    {
-        int index = UnityEngine.Random.Range(0, CpuTypes.Count);
-        return null;
-    }
+    
 
     public void SetLife(int value)
     {
@@ -67,14 +56,22 @@ public class CardPlayer
     public Queue<List<CardData>> CreateDecks(int numDecks, int cardsPerDeck)
     {
         Queue < List < CardData >> newdecks = new Queue<List<CardData>>();
+        List<CardData> collection = new List<CardData>();
+        for(int i = 0; i < 3; i++ )
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                collection.Add(decks[i][j]);
+            }
+        }
         for(int i = 0; i < numDecks; i++ )
         {
-            List<CardData> cards = new List<CardData>();
+            List<CardData> newDeck = new List<CardData>();
             for (int j = 0; j < cardsPerDeck; j++)
             {
-                cards.Add(decks[i][j]);
+                newDeck.Add(collection[i*4+j]);
             }
-            newdecks.Enqueue(cards);
+            newdecks.Enqueue(newDeck);
         }
         return newdecks;
     }
@@ -173,7 +170,7 @@ public class CardPlayerData
     public CardData[][] decks;
 
 
-    public CardPlayerData(CardData[][] decks, String name = "Chuddy Default Player")
+    public CardPlayerData(CardData[][] decks, String name = "Opponent")
     {
         this.decks = decks;
         this.name = name;

@@ -117,6 +117,12 @@ public class Card
         this.data = data;
     }
     
+    public override string ToString()
+    {
+        if(data?.name!=null) return data?.name;
+        else return base.ToString();
+    }
+    
     public void Tap()
     {
         state.Tap();
