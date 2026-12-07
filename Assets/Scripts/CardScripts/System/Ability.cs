@@ -180,6 +180,41 @@ public class AssignBlockers : Ability
     }
 }
 
+public class IfSourceIsThisCard : Ability
+{
+    private Ability ifTrue;
+
+    public IfSourceIsThisCard(Ability ifTrue)
+    {
+        this.ifTrue = ifTrue;
+    }
+    
+    public override async Task Activate(EffectContext context)
+    {
+        if (context.eventCard == context.cardSource)
+        {
+            await ifTrue.Activate(context);
+        }
+    }
+}
+
+public class GiveCounters : Ability
+{
+    public int delta;
+    public CardSelector selector;
+    public GiveCounters(int delta, CardSelector selector)
+    {
+        this.delta = delta;
+        this.selector = selector;
+    }
+    public override async Task Activate(EffectContext context)
+    {
+        await context.roundManager.GiveCounters(delta, await selector.Resolve(context));
+    }
+    
+    
+}
+
 public class Conditional : Ability
 {
     Condition test;

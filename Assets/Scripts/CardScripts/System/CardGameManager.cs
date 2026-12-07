@@ -289,7 +289,7 @@ public class RoundManager
         List<Card> cardsToKill = new List<Card>();
         foreach (Card card in cards)
         {
-            if (card.Toughness<=0 && !card.data.keywords.Contains(Keywords.INDESTRUCTABLE))
+            if (card.Toughness<=0 && !card.HasKeyword(Keywords.INDESTRUCTABLE))
             {
                 cardsToKill.Add(card);
             }
@@ -342,6 +342,14 @@ public class RoundManager
     {
         card.Untap();
         triggerEventSystem.TriggerEvent(new GameEvent("CardUntap", card));
+    }
+    
+    public async Task GiveCounters(int delta, List<Card> cards)
+    {
+        foreach (Card card in cards)
+        {
+            card.state.AddCounters(delta);
+        }
     }
     
     public async Task DeclareAttacker(Card card)
@@ -433,7 +441,7 @@ public class RoundManager
             triggerEventSystem.TriggerEvent(new GameEvent("PlayerCastedCard", card, player));
             
             player.ChangeCardsToPlayThisTurn(-1);
-            if (card.data.keywords.Contains(Keywords.GOAGAIN))
+            if (card.HasKeyword(Keywords.GOAGAIN))
             {
                 player.ChangeCardsToPlayThisTurn(1);
             }
@@ -526,19 +534,19 @@ public class RoundManager
 
         foreach (Card attacker in blocks.Keys)
         {
-            int totalPower = attacker.data.power;
+            int totalPower = attacker.Power;
             int totalDealtByBlockers = 0;
             foreach (Card blocker in blocks[attacker])
             {
-                if(totalDealtByBlockers >= attacker.Toughness&&!attacker.data.keywords.Contains(Keywords.INDESTRUCTABLE))continue;
-                int damageDealt = Math.Clamp(totalPower,0,blocker.data.toughness);
+                if(totalDealtByBlockers >= attacker.Toughness&&!attacker.HasKeyword(Keywords.INDESTRUCTABLE))continue;
+                int damageDealt = Math.Clamp(totalPower,0,blocker.Toughness);
                 totalPower -= damageDealt;
                 damageData.Add(new DamageData(attacker, blocker,null, damageDealt));
-                damageData.Add(new DamageData(blocker, attacker, null, blocker.data.power));
-                totalDealtByBlockers += blocker.data.power;
+                damageData.Add(new DamageData(blocker, attacker, null, blocker.Power));
+                totalDealtByBlockers += blocker.Power;
             }
 
-            if (totalPower > 0 && attacker.data.keywords.Contains(Keywords.POWERTHROUGH))
+            if (totalPower > 0 && attacker.HasKeyword(Keywords.POWERTHROUGH))
             {
                 damageData.Add(new DamageData(attacker, null, activePlayer.opponent, totalPower));
             }
@@ -546,7 +554,7 @@ public class RoundManager
         
         foreach (Card attacker in unblockedAttackers)
         {
-            damageData.Add(new DamageData(attacker, null, activePlayer.opponent, attacker.data.power));
+            damageData.Add(new DamageData(attacker, null, activePlayer.opponent, attacker.Power));
         }
 
         foreach (DamageData damage in damageData)
@@ -574,12 +582,12 @@ public class RoundManager
             if (damage.amount <= 0) continue;
             
             triggerEventSystem.TriggerEvent(new GameEvent("CardDealDamage", damage.source, damage.source.state.owner, amount: damage.amount));
-            Debug.Log("card: "+damage.source.data.name +" deals damage: "+ damage.amount);
+            Debug.Log("card: "+damage.source.Name +" deals damage: "+ damage.amount);
  
             if (damage.targetCard != null)
             {
                 triggerEventSystem.TriggerEvent(new GameEvent("CardTakeDamage", damage.targetCard, damage.targetCard.state.owner, amount: damage.amount));
-                Debug.Log("card: "+damage.targetCard.data.name +" takes damage: "+ damage.amount+ " new toughness: "+damage.targetCard.Toughness);
+                Debug.Log("card: "+damage.targetCard.Name +" takes damage: "+ damage.amount+ " new toughness: "+damage.targetCard.Toughness);
             }
             else
             {
