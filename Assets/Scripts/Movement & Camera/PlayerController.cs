@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
     private Controls _controls;
     private Vector2 _moveInput;
     private bool wasLocked;
+    private bool dialogueLock = false;
 
     [SerializeField] private Rigidbody _rb;
 
@@ -21,7 +22,12 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
     private void OnEnable()
     {
         _controls.Player.Enable();
+        DialogueEvents.OnDialogueStart += LockMovement;
+        DialogueEvents.OnDialogueEnd += UnlockMovement;
     }
+    
+    private void LockMovement() => dialogueLock = true;
+    private void UnlockMovement() => dialogueLock = false;
 
     private void OnDisable()
     {
@@ -50,6 +56,8 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
         {
             movement.Normalize();
         }
+        
+        if(dialogueLock) StopMovement();
 
         transform.Translate(movement * (speed * Time.deltaTime));
         //_rb.AddForce(movement*speed);

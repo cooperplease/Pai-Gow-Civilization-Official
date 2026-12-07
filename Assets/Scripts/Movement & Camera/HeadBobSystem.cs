@@ -6,6 +6,8 @@ public class HeadBobSystem : MonoBehaviour, Controls.IPlayerActions
     [Range(0.01f, 0.2f)]
     public float amount = 0.05f;
     [Range(1f, 30f)]
+    
+    private bool dialogueLock = false;
 
     public float frequency = 12.0f;
 
@@ -29,7 +31,12 @@ public class HeadBobSystem : MonoBehaviour, Controls.IPlayerActions
         {
             _controls.Player.Enable();
         }
+        DialogueEvents.OnDialogueStart += LockMovement;
+        DialogueEvents.OnDialogueEnd += UnlockMovement;
     }
+
+    private void LockMovement() => dialogueLock = true;
+    private void UnlockMovement() => dialogueLock = false;
 
     private void OnDisable()
     {
@@ -48,6 +55,12 @@ public class HeadBobSystem : MonoBehaviour, Controls.IPlayerActions
         if (GameplayLock.IsLocked)
         {
             _moveInput = Vector2.zero;
+            StopHeadBob();
+            return;
+        }
+        
+        if(dialogueLock)
+        {
             StopHeadBob();
             return;
         }
