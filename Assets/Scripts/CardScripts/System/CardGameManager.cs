@@ -661,14 +661,32 @@ public class RoundManager
         player2.SetLife(5);
         if (playingArea!=null)
         {
-            CardZone hand1 = new CardZone(CardZone.ZoneType.HAND,playingArea.player1Hand);
+            CardZone hand1;
+            if (player1 is CPUCardPlayer)
+            {
+                hand1 = new CardZone(CardZone.ZoneType.HAND,playingArea.player1Hand,false);
+            }
+            else
+            {
+                hand1 = new CardZone(CardZone.ZoneType.HAND,playingArea.player1Hand);
+            }
+            
             CardZone battlefield1 = new CardZone(CardZone.ZoneType.INPLAY,playingArea.player1Battlefield);
             CardZone graveyard1 = new CardZone(CardZone.ZoneType.GRAVEYARD,playingArea.player1Graveyard);
             player1.hand = hand1;
             player1.inPlay = battlefield1;
             player1.graveyard = graveyard1;
+
+            CardZone hand2;
+            if (player2 is CPUCardPlayer)
+            {
+                hand2 = new CardZone(CardZone.ZoneType.HAND,playingArea.player2Hand,false);
+            }
+            else
+            {
+                hand2 = new CardZone(CardZone.ZoneType.HAND,playingArea.player2Hand);
+            }
             
-            CardZone hand2 = new CardZone(CardZone.ZoneType.HAND,playingArea.player2Hand);
             CardZone battlefield2 = new CardZone(CardZone.ZoneType.INPLAY,playingArea.player2Battlefield);
             CardZone graveyard2 = new CardZone(CardZone.ZoneType.GRAVEYARD,playingArea.player2Graveyard);
             player2.hand = hand2;

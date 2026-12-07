@@ -109,7 +109,10 @@ public class CardVisual : MonoBehaviour
         Quaternion goalRot = baseRot;
         quaternion canvasGoalRot = Quaternion.identity;
         
-        if (hovered)
+        if (!card.state.visible)
+        {
+            goalRot*= Quaternion.Euler(0,180,0);
+        } else if (hovered)
         {
             canvasGoalRot = Quaternion.Inverse(canvas.transform.parent.rotation) * mainCam.transform.rotation;
             if (Physics.Raycast(mainCam.ScreenPointToRay(Input.mousePosition), out RaycastHit hit))

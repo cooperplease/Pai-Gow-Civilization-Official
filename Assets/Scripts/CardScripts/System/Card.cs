@@ -34,6 +34,7 @@ public class CardData
 public class CardState
 {
     public bool tapped { get; private set; } = false;
+    public bool visible = true;
     public bool summoningSick { get; private set; } = true;
     public bool declaredAttacker { get; private set; } = false;
     public int damage { get; private set; } = 0;
