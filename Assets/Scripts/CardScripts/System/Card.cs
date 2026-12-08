@@ -36,7 +36,7 @@ public class CardState
 {
     public bool tapped { get; private set; } = false;
     public bool visible = true;
-    public bool summoningSick { get; private set; } = true;
+    public bool summoningSick { get; private set; } = false;
     public bool declaredAttacker { get; private set; } = false;
     public int damage { get; private set; } = 0;
     public Card blockingTarget { get; private set; } = null;
@@ -44,6 +44,7 @@ public class CardState
     public CardPlayer owner { get; private set; }
     public List<Keywords> keywords { get; private set; } = new List<Keywords>();
     public int counters = 0;
+    public Action VisualCallback;
 
     public CardState(CardPlayer owner, CardZone zone)
     {
@@ -54,27 +55,32 @@ public class CardState
     public void Tap()
     {
         tapped = true;
+        VisualCallback?.Invoke();
     }
 
     public void Untap()
     {
         tapped = false;
+        VisualCallback?.Invoke();
     }
 
     public void Endstep()
     {
         damage = 0;
         summoningSick = false;
+        VisualCallback?.Invoke();
     }
 
     public void Heal()
     {
         damage = 0;
+        VisualCallback?.Invoke();
     }
 
     public void AddCounters(int delta)
     {
         counters += delta;
+        VisualCallback?.Invoke();
     }
 
     public void Reset()
@@ -83,39 +89,51 @@ public class CardState
         declaredAttacker = false;
         damage = 0;
         blockingTarget = null;
+        VisualCallback?.Invoke();
     }
 
     public void DeclareAttacker()
     {
         declaredAttacker = true;
+        VisualCallback?.Invoke();
     }
 
     public void DeclareBlocker(Card card)
     {
         blockingTarget = card;
+        VisualCallback?.Invoke();
     }
     
     public void EndCombat()
     {
         blockingTarget = null;
         declaredAttacker = false;
+        VisualCallback?.Invoke();
     }
 
     public void ChangeZone(CardZone newZone)
     {
         zone = newZone;
-        summoningSick = true;
+        VisualCallback?.Invoke();
     }
 
     public void TakeDamage(int damage)
     {
         this.damage += damage;
+        VisualCallback?.Invoke();
+    }
+
+    public void SummoningSick(bool sickness)
+    {
+        summoningSick = sickness;
+        VisualCallback?.Invoke();
     }
 }
 
 public class Card
 {
     private CardData data;
+    public CardData NewDataDoNotUse => data;
     public readonly CardState state;
     public List<Trigger> abilities;
     public int Toughness => data.toughness-state.damage+state.counters;
@@ -135,6 +153,12 @@ public class Card
     {
         if(data?.name!=null) return "<i>"+data.name+"</i>";
         else return base.ToString();
+    }
+
+    public void ChangeZone(CardZone newZone)
+    {
+        state.SummoningSick( !HasKeyword(global::Keywords.QUICK)&&(newZone.zoneType == CardZone.ZoneType.INPLAY));
+        state.ChangeZone(newZone);
     }
     
     public void Tap()

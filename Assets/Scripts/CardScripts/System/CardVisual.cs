@@ -13,10 +13,10 @@ public class CardVisual : MonoBehaviour
     public Image selection;
     public Canvas canvas;
     public Image art;
+    public Image deathIcon;
+    public Image summoningSickIcon;
     public TextMeshProUGUI cardName;
     public TextMeshProUGUI cardDescription;
-    public TextMeshProUGUI stats;
-    public TextMeshProUGUI flavorText;
     
     public CardZone currentZone;
     public Collider col; 
@@ -48,6 +48,7 @@ public class CardVisual : MonoBehaviour
     public void SetCard(Card card)
     {
         this.card = card;
+        card.state.VisualCallback = SetStats;
         SetStats();
         UpdateZone();
     }
@@ -65,9 +66,17 @@ public class CardVisual : MonoBehaviour
         descriptionText += '\n';
         descriptionText += card.Description;
         descriptionText += '\n';
-        descriptionText += "<size=150%><align=right>"+card.Power + "/" + card.Toughness + "";
+        string toughnessColor = "<color=white>";
+        string powerColor = "<color=white>";
+        if (card.Toughness>card.NewDataDoNotUse.toughness) toughnessColor = "<color=green>";
+        if(card.Toughness<card.NewDataDoNotUse.toughness) toughnessColor = "<color=red>";
+        if (card.Power>card.NewDataDoNotUse.power) powerColor = "<color=green>";
+        if(card.Power<card.NewDataDoNotUse.power) powerColor = "<color=red>";
+        
+        descriptionText += "<size=150%><align=right>"+powerColor+card.Power + "</color>/" +toughnessColor+ card.Toughness + "</color></size>";
         cardDescription.text = descriptionText;
         if(card.Art!=null) art.sprite = card.Art;
+        summoningSickIcon.enabled = card.state.summoningSick;
         
     }
     
@@ -80,6 +89,7 @@ public class CardVisual : MonoBehaviour
             currentZone.visual.RemoveCard(this);
 
         currentZone = newZone;
+        deathIcon.enabled = (newZone.zoneType == CardZone.ZoneType.GRAVEYARD);
 
         if (currentZone != null && currentZone.visual != null)
             currentZone.visual.AddCard(this);
