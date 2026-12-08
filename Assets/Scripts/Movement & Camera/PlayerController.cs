@@ -43,7 +43,6 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
             if (!wasLocked)
             {
                 wasLocked = true;
-                MoveToPlayerPosition();
             }
 
             return;
@@ -77,23 +76,6 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
     public void StopMovement()
     {
         _moveInput = Vector2.zero;
-    }
-
-    private void MoveToPlayerPosition()
-    {
-        Transform target = GameplayLock.PlayerPosition;
-        if (target == null) return;
-
-        Quaternion rotation = Quaternion.Euler(0f, target.eulerAngles.y, 0f);
-        transform.SetPositionAndRotation(target.position, rotation);
-
-        if (_rb != null)
-        {
-            _rb.position = target.position;
-            _rb.rotation = rotation;
-            _rb.linearVelocity = Vector3.zero;
-            _rb.angularVelocity = Vector3.zero;
-        }
     }
 
     public void OnLook(InputAction.CallbackContext context) { }

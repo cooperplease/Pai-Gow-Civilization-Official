@@ -4,16 +4,15 @@ using UnityEngine;
 public class CardGamePrefabManager : MonoBehaviour
 {
     public PlayingAreaVisual playingAreaVisual;
-    public Transform cameraFocus;
-    public Transform playerPosition;
+    
+    public Transform goalCamPosition;
 
     [SerializeField] private GameObject InventoryPrefab;
 
     public async Task<CardPlayer> StartGame(CardPlayer player1, CardPlayer player2)
     {
-        Transform focus = cameraFocus != null ? cameraFocus : playingAreaVisual != null ? playingAreaVisual.transform : transform;
 
-        if (!GameplayLock.TryLock(focus, playerPosition))
+        if (!GameplayLock.TryLock(goalCamPosition))
         {
             return null;
         }

@@ -901,6 +901,7 @@ Transform:
   - {fileID: 6377102790006114923}
   - {fileID: 7293008564396296842}
   - {fileID: 7953959022081181007}
+  - {fileID: 5859632687728713153}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &3630744129321646103
@@ -947,6 +948,7 @@ MonoBehaviour:
   playingAreaVisual: {fileID: 3630744129321646103}
   cameraFocus: {fileID: 0}
   playerPosition: {fileID: 0}
+  goalCamPosition: {fileID: 5859632687728713153}
   InventoryPrefab: {fileID: 0}
 --- !u!1 &3910030152009417238
 GameObject:
@@ -1375,6 +1377,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6710151933644299528
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5859632687728713153}
+  m_Layer: 0
+  m_Name: CamGoalPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5859632687728713153
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6710151933644299528}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.2422528, y: -0, z: -0, w: 0.9702132}
+  m_LocalPosition: {x: 0.29999998, y: -10.200001, z: -11.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4082482250655073518}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8017854339208852161
 GameObject:
   m_ObjectHideFlags: 0

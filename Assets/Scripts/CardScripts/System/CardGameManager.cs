@@ -454,7 +454,7 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new  GameEvent("PreCombatStep"));
         if(activePlayer.CanPlayACard)
         {
-            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
+            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(), "Choose up to one card to play"), new ActivePlayer()));
             triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
         }
     }
@@ -595,7 +595,7 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new  GameEvent("PostCombatStep"));
         if (activePlayer.CanPlayACard)
         {
-            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
+            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(), "Choose up to one card to play"), new ActivePlayer()));
             triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
         }
     }
@@ -607,7 +607,7 @@ public class RoundManager
         {
             Debug.Log("checking instant speed for inactive player");
             TriggerData triggerData = new TriggerData("flash",
-                new PlayCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose a card to play in response to: " + stack.abilityToResolve),
+                new PlayCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose up to one card to play in response to: " + stack.abilityToResolve),
                     new InctivePlayer()));
             triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
         }
@@ -623,7 +623,7 @@ public class RoundManager
             await stack.ResolveNextTrigger();
             */
             TriggerData triggerData = new TriggerData("flash",
-                new PlayCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to:" + stack.abilityToResolve),
+                new PlayCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose up to one card to play in response to:" + stack.abilityToResolve),
                     new ActivePlayer()));
             triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
         }
