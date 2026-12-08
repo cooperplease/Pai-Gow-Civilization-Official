@@ -13,13 +13,18 @@ public class StackObject
         this.gameEvent = gameEvent;
     }
 
+    public async Task<bool> PutOnStack()
+    {
+        return await trigger.PutOnStack(gameEvent);
+    }
+
     public override String ToString()
     {
         return trigger.ToString();
     }
-    public async Task Resolve()
+    public void Resolve()
     {
-        await trigger.Activate(gameEvent);
+        trigger.Activate(gameEvent);
     }
 }
 public class Stack
@@ -34,10 +39,10 @@ public class Stack
         stack.Push(stackObject);
     }
 
-    public async Task ResolveNextTrigger()
+    public void ResolveNextTrigger()
     {
         StackObject trigger =  stack.Pop();
-        await trigger.Resolve();
+        trigger.Resolve();
     }
     
 }
@@ -114,13 +119,25 @@ public class TriggerEventSystem
         pendingStackObjects.Add(stackObject);
     }
 
-    public void AddTriggersToStack(Stack stack)
+    public async Task AddTriggersToStack(Stack stack)
     {
-        foreach (StackObject stackObject in pendingStackObjects)
+        while (pendingStackObjects.Count > 0)
         {
-            stack.AddTrigger(stackObject);
+            List<StackObject> batch = new List<StackObject>(pendingStackObjects);
+            pendingStackObjects.Clear();
+
+            foreach (StackObject stackObject in batch)
+            {
+                try
+                {
+                    if (await stackObject.PutOnStack()) stack.AddTrigger(stackObject);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                }
+            }
         }
-        pendingStackObjects.Clear();
     }
 }
 
@@ -215,15 +232,27 @@ public class Trigger
         triggerEventSystem.RemoveTrigger(data.eventName, this);
     }
 
-    public async Task Activate(GameEvent gameEvent = null)
+    public async Task<bool> PutOnStack(GameEvent gameEvent = null)
     {
         if (card != null)
         {
-            await data.ability.Activate(new EffectContext(card, roundManager, gameEvent));
+            return await data.ability.PutOnStack(new EffectContext(card, roundManager, gameEvent));
         }
         else
         {
-            await data.ability.Activate(new EffectContext(roundManager, gameEvent));
+            return await data.ability.PutOnStack(new EffectContext(roundManager, gameEvent));
+        }
+    }
+
+    public void Activate(GameEvent gameEvent = null)
+    {
+        if (card != null)
+        { 
+            data.ability.Activate(new EffectContext(card, roundManager, gameEvent));
+        }
+        else
+        {
+            data.ability.Activate(new EffectContext(roundManager, gameEvent));
         }
     }
 }

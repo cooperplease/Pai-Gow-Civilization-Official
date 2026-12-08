@@ -136,7 +136,7 @@ public class CardPlayer
             List<Card> EligibleAttackers = new List<Card>();
             foreach (Card attacker in attackers)
             {
-                if(!(attacker.data.keywords.Contains(Keywords.TUNNEL)&&!blocker.data.keywords.Contains(Keywords.TUNNEL))) EligibleAttackers.Add(attacker);
+                if(!(attacker.HasKeyword(Keywords.TUNNEL)&&!blocker.HasKeyword(Keywords.TUNNEL))) EligibleAttackers.Add(attacker);
             }
             
             List<Card> blockee = (await ChooseUpToXCardsFromList(1, EligibleAttackers));

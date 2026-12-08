@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class CardZone
 {
@@ -8,11 +9,13 @@ public class CardZone
     public ZoneType zoneType;
     public readonly CardZoneVisual visual;
     public readonly List<Card> cards = new List<Card>();
+    private bool visible;
 
-    public CardZone(ZoneType zoneType, CardZoneVisual visual = null)
+    public CardZone(ZoneType zoneType, CardZoneVisual visual = null, bool visible = true)
     {
         this.zoneType =  zoneType;
         this.visual = visual;
+        this.visible = visible;
     }
 
     public override String ToString()
@@ -25,6 +28,7 @@ public class CardZone
         card.state.zone.RemoveCard(card);
         to.AddCard(card);
         card.state.ChangeZone(to);
+        card.state.visible = to.visible;
     }
 
     public bool HasCard(Card card)
@@ -35,6 +39,7 @@ public class CardZone
     private void AddCard(Card card)
     {
         cards.Add(card);
+        card.state.visible = visible;
     }
 
     public void AddCard(List<Card> card)
@@ -43,6 +48,7 @@ public class CardZone
         foreach (Card newCard in card)
         {
             newCard.state.ChangeZone(this);
+            newCard.state.visible = visible;
         }
     }
 

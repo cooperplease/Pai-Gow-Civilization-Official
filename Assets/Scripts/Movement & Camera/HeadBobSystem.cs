@@ -55,16 +55,14 @@ public class HeadBobSystem : MonoBehaviour, Controls.IPlayerActions
         if (GameplayLock.IsLocked)
         {
             _moveInput = Vector2.zero;
-            StopHeadBob();
-            return;
-        }
-        
-        if(dialogueLock)
-        {
-            StopHeadBob();
             return;
         }
 
+        if (dialogueLock)
+        {
+            StopHeadBob(); 
+            return;
+        }
         CheckForHeadBobTrigger();
     }
 

@@ -56,8 +56,13 @@ public static class CardDataLoader
             Sprite sprite = Resources.Load<Sprite>((cardArtPath+'/'+fields[6]));
             Debug.Log("path: "+ cardArtPath+'/'+fields[6]);
             Debug.Log(sprite);
+            List<TriggerData> triggerData = null;
+            if(Abilities.abilityDatabase.ContainsKey(name))
+            {
+                triggerData = Abilities.abilityDatabase[name];
+            }
             //todo: add abilities loading
-            CardData newCardData = new CardData(name,description,flavorText, power, toughness,sprite,null,keywordsList);
+            CardData newCardData = new CardData(name,description,flavorText, power, toughness,sprite,triggerData,keywordsList);
             cardDatabase.Add(name,newCardData);
         }
     }

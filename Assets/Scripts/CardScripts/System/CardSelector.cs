@@ -53,7 +53,7 @@ public class AnyCardInMyHandWithFlash : CardSelector
         List<Card> options = new List<Card>();
         foreach (Card card in player.hand.cards)
         {
-            if (card.data.keywords.Contains(Keywords.FLASH))
+            if (card.HasKeyword(Keywords.FLASH))
             {
                 options.Add(card);
             }
@@ -111,7 +111,7 @@ public class ChooseAttackers : CardSelector
         List<Card> options = new List<Card>();
         foreach (Card card in player.inPlay.cards)
         {
-            if(!card.state.tapped &&(!card.state.summoningSick || card.data.keywords.Contains(Keywords.QUICK)))
+            if(!card.state.tapped &&(!card.state.summoningSick || card.HasKeyword(Keywords.QUICK)))
             {
                 options.Add(card);
             }

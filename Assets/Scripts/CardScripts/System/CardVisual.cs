@@ -54,22 +54,20 @@ public class CardVisual : MonoBehaviour
 
     void SetStats()
     {
-        cardName.text = card.data.name;
+        cardName.text = card.Name;
         
         String descriptionText = "";
-        foreach (Keywords keyword in card.data.keywords)
+        foreach (Keywords keyword in card.Keywords)
         {
             descriptionText += keyword.ToString();
             descriptionText += " ";
         }
         descriptionText += '\n';
-        descriptionText += card.data.description;
+        descriptionText += card.Description;
         descriptionText += '\n';
-        descriptionText += "<i>"+card.data.flavorText+"</i>";
-        descriptionText += '\n';
-        descriptionText += "<size=150%><align=right>"+card.data.power + "/" + card.data.toughness + "";
+        descriptionText += "<size=150%><align=right>"+card.Power + "/" + card.Toughness + "";
         cardDescription.text = descriptionText;
-        if(card.data.art!=null) art.sprite = card.data.art;
+        if(card.Art!=null) art.sprite = card.Art;
         
     }
     
@@ -109,7 +107,10 @@ public class CardVisual : MonoBehaviour
         Quaternion goalRot = baseRot;
         quaternion canvasGoalRot = Quaternion.identity;
         
-        if (hovered)
+        if (!card.state.visible)
+        {
+            goalRot*= Quaternion.Euler(0,180,0);
+        } else if (hovered)
         {
             canvasGoalRot = Quaternion.Inverse(canvas.transform.parent.rotation) * mainCam.transform.rotation;
             if (Physics.Raycast(mainCam.ScreenPointToRay(Input.mousePosition), out RaycastHit hit))

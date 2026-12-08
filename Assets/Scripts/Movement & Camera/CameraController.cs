@@ -13,9 +13,12 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
     private Vector2 mouseLook;
     private Vector2 smoothV;
     private bool wasLocked;
+    
+    private Vector3 startPos;
 
     private void Awake()
     {
+        startPos = transform.localPosition;
         _controls = new Controls();
         _controls.Player.SetCallbacks(this);
     }
@@ -55,14 +58,22 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
             wasLocked = true;
             _lookInput = Vector2.zero;
             smoothV = Vector2.zero;
-            Transform focus = GameplayLock.Focus;
-            if (focus != null)
+
+            float toFocus = Quaternion.Angle(GameplayLock.GoalCamPosition.rotation, transform.rotation);
+            if (toFocus > 0.0001f)
             {
-                Vector3 toFocus = focus.position - transform.position;
-                if (toFocus.sqrMagnitude > 0.0001f)
+                Quaternion target = GameplayLock.GoalCamPosition.rotation;
+                transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * 5f);
+            }
+            
+
+            Transform goalPos = GameplayLock.GoalCamPosition;
+            if (goalPos != null)
+            {
+                Vector3 toGoal = goalPos.position - transform.position;
+                if (toGoal.sqrMagnitude > 0.0001f)
                 {
-                    Quaternion target = Quaternion.LookRotation(toFocus);
-                    transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * 5f);
+                    transform.position = Vector3.Lerp(transform.position, goalPos.position, Time.deltaTime * 5f);
                 }
             }
             return;
@@ -71,6 +82,7 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
         if (wasLocked)
         {
             wasLocked = false;
+            transform.localPosition = startPos;
             Vector3 forward = transform.forward;
             mouseLook.x = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
             mouseLook.y = Mathf.Asin(Mathf.Clamp(forward.y, -1f, 1f)) * Mathf.Rad2Deg;

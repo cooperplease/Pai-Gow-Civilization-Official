@@ -39,7 +39,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _GlossMapScale: 1
+    - _GlossMapScale: 0.82
     - _GlossyReflections: 1
     - _SpecularHighlights: 1
     m_Colors: []

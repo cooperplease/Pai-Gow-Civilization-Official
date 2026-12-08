@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public enum Keywords { FLASH, QUICK, TUNNEL, VIGILANCE, INDESTRUCTABLE, POWERTHROUGH, GOAGAIN}
@@ -34,12 +35,15 @@ public class CardData
 public class CardState
 {
     public bool tapped { get; private set; } = false;
+    public bool visible = true;
     public bool summoningSick { get; private set; } = true;
     public bool declaredAttacker { get; private set; } = false;
     public int damage { get; private set; } = 0;
     public Card blockingTarget { get; private set; } = null;
     public CardZone zone { get; private set; }
     public CardPlayer owner { get; private set; }
+    public List<Keywords> keywords { get; private set; } = new List<Keywords>();
+    public int counters = 0;
 
     public CardState(CardPlayer owner, CardZone zone)
     {
@@ -66,6 +70,11 @@ public class CardState
     public void Heal()
     {
         damage = 0;
+    }
+
+    public void AddCounters(int delta)
+    {
+        counters += delta;
     }
 
     public void Reset()
@@ -106,11 +115,16 @@ public class CardState
 
 public class Card
 {
-    public readonly CardData data;
+    private CardData data;
     public readonly CardState state;
     public List<Trigger> abilities;
-    public int Toughness => data.toughness-state.damage;
-    
+    public int Toughness => data.toughness-state.damage+state.counters;
+    public int Power => data.power+state.counters;
+    public bool HasKeyword(Keywords keyword) => (data.keywords.Contains(keyword)||state.keywords.Contains(keyword));
+    public String Name => data.name;
+    public List<Keywords> Keywords => data.keywords.Concat(state.keywords).ToList();
+    public Sprite Art => data.art;
+    public String Description => data.description;
     public Card(CardData data, CardPlayer owner, CardZone zone)
     {
         state = new CardState(owner, zone);
@@ -119,7 +133,7 @@ public class Card
     
     public override string ToString()
     {
-        if(data?.name!=null) return data?.name;
+        if(data?.name!=null) return "<i>"+data.name+"</i>";
         else return base.ToString();
     }
     
@@ -151,7 +165,7 @@ public class Card
     public void DeclareAttacker()
     {
         state.DeclareAttacker();
-        if (!data.keywords.Contains(Keywords.VIGILANCE))
+        if (!HasKeyword(global::Keywords.VIGILANCE))
         {
             Tap();
         }
