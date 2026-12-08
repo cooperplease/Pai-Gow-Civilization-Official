@@ -145,6 +145,8 @@ public class GameEvent
 {
     public string Name { get; }
     public Card card { get; }
+    public Card dealingDamage { get; }
+    public Card takingDamage { get; }
     public CardPlayer player { get; }
     public int amount { get; }
     public CardZone from { get; }
@@ -164,6 +166,14 @@ public class GameEvent
     {
         Name = name;
         this.player = player;
+        this.amount = amount;
+    }
+
+    public GameEvent(string name, Card dealingDamage, Card takingDamage, int amount = 0)
+    {
+        Name = name;
+        this.dealingDamage = dealingDamage;
+        this.takingDamage = takingDamage;
         this.amount = amount;
     }
 }

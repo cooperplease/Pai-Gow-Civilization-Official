@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Resources;
 using UnityEngine;
 
 public enum Keywords { FLASH, QUICK, TUNNEL, VIGILANCE, INDESTRUCTABLE, POWERTHROUGH, GOAGAIN}
@@ -92,6 +93,14 @@ public class CardState
         VisualCallback?.Invoke();
     }
 
+    public void ResetForGraveyard()
+    {
+        tapped = false;
+        declaredAttacker = false;
+        blockingTarget = null;
+        VisualCallback?.Invoke();
+    }
+
     public void DeclareAttacker()
     {
         declaredAttacker = true;
@@ -157,6 +166,7 @@ public class Card
 
     public void ChangeZone(CardZone newZone)
     {
+        if(newZone.zoneType != CardZone.ZoneType.GRAVEYARD) state.Reset();
         state.SummoningSick( !HasKeyword(global::Keywords.QUICK)&&(newZone.zoneType == CardZone.ZoneType.INPLAY));
         state.ChangeZone(newZone);
     }
