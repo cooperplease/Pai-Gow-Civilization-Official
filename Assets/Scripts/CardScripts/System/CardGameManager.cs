@@ -244,7 +244,7 @@ public class RoundManager
             if (triggerEventSystem.PendingObjects)
             {
                 Debug.Log("adding events to stack");
-                triggerEventSystem.AddTriggersToStack(stack);
+                await triggerEventSystem.AddTriggersToStack(stack);
                 continue;
             }
             if (stack.IsEmpty) break;
@@ -253,13 +253,14 @@ public class RoundManager
             var top = stack.abilityToResolve;
             
             await InstantSpeed();
-            triggerEventSystem.AddTriggersToStack(stack);
+            await triggerEventSystem.AddTriggersToStack(stack);
             
             if (count != stack.Count || top != stack.abilityToResolve)
             {
+                await Awaitable.WaitForSecondsAsync(.5f);
                 continue;
             }
-            await stack.ResolveNextTrigger();
+            stack.ResolveNextTrigger();
         }
        resolvingStack = false;
     }
@@ -324,7 +325,7 @@ public class RoundManager
         foreach (Card card in cards)
         {
             card.state.Reset();
-            await MoveCard(card,card.state.owner.graveyard);
+            MoveCard(card,card.state.owner.graveyard);
         }
         foreach (Card card in cards)
         {
@@ -332,19 +333,25 @@ public class RoundManager
         }
     }
 
-    public async Task TapCard(Card card)
+    public void TapCard(Card card)
     {
-        card.Tap();
-        triggerEventSystem.TriggerEvent(new GameEvent("CardTap", card));
+        if (!card.state.tapped)
+        {
+            card.Tap();
+            triggerEventSystem.TriggerEvent(new GameEvent("CardTap", card));
+        }
     }
     
-    public async Task UntapCard(Card card)
+    public void UntapCard(Card card)
     {
-        card.Untap();
-        triggerEventSystem.TriggerEvent(new GameEvent("CardUntap", card));
+        if (card.state.tapped)
+        {
+            card.Untap();
+            triggerEventSystem.TriggerEvent(new GameEvent("CardUntap", card));
+        }
     }
     
-    public async Task GiveCounters(int delta, List<Card> cards)
+    public void GiveCounters(int delta, List<Card> cards)
     {
         foreach (Card card in cards)
         {
@@ -352,21 +359,21 @@ public class RoundManager
         }
     }
     
-    public async Task DeclareAttacker(Card card)
+    public void DeclareAttacker(Card card)
     {
         card.state.DeclareAttacker();
         triggerEventSystem.TriggerEvent(new  GameEvent("CardDeclaredAttacker", card));
-        await TapCard(card);
+        TapCard(card);
     }
     
-    public async Task AssignBlock(Card blocker, Card attacker)
+    public void AssignBlock(Card blocker, Card attacker)
     {
         blocker.state.DeclareBlocker(attacker);
         triggerEventSystem.TriggerEvent(new  GameEvent("CardDeclaredBlocker", blocker));
         triggerEventSystem.TriggerEvent(new  GameEvent("CardDeclaredBlocked", attacker));
     }
     
-    public async Task ChangeLife(CardPlayer player, int delta)
+    public void ChangeLife(CardPlayer player, int delta)
     {
         player.ChangeLife(delta);
         if (playingArea != null)
@@ -380,11 +387,11 @@ public class RoundManager
                 playingArea.SetCPULifeTotal(player.life);
             }
         }
-        await ChangeLifeEvent(player, delta);
+        ChangeLifeEvent(player, delta);
         
     }
  
-    private async Task ChangeLifeEvent(CardPlayer player, int delta)
+    private void ChangeLifeEvent(CardPlayer player, int delta)
     {
         if (delta < 0)
         {
@@ -397,7 +404,7 @@ public class RoundManager
         Debug.Log(player.name + " life changed by "  + delta + " life new life total: "+  player.life);
     }
 
-    public async Task MoveCard(Card card, CardZone to)
+    public void MoveCard(Card card, CardZone to)
     {
         CardZone oldZone = card.state.zone;
         CardZone.MoveCard(card, to);
@@ -407,44 +414,26 @@ public class RoundManager
         Debug.Log("move card: " + card +" to zone: " + to);
     }
 
-    public async Task PlayCard(CardPlayer player, Card card)
+    public void PlayCard(CardPlayer player, Card card)
     {
-        await PlayCards(player,new List<Card>{card});
+        PlayCards(player,new List<Card>{card});
     }
     
-    public async Task PlayCards(CardPlayer player, List<Card> cards)
+    public void PlayCards(CardPlayer player, List<Card> cards)
     {
         foreach (Card card in cards)
         {
             if (player == null)
             {
                 Debug.Log("null player");
+                return;
             }
             if (player.inPlay == null)
             {
                 Debug.Log("null zone");
             }
-            await MoveCard(card, player.inPlay);
+            MoveCard(card, player.inPlay);
             triggerEventSystem.TriggerEvent(new GameEvent("PlayerPlayedCard", card, player));
-        }
-    }
-    
-    public async Task CastCards(CardPlayer player, List<Card> cards)
-    {
-        foreach (Card card in cards)
-        {
-            if(!player.CanPlayACard) return;
-            await MoveCard(card, StackZone);
-            
-            TriggerData triggerData = new TriggerData("PlayerPlayingCard", new PlayCard(card, player));
-            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
-            triggerEventSystem.TriggerEvent(new GameEvent("PlayerCastedCard", card, player));
-            
-            player.ChangeCardsToPlayThisTurn(-1);
-            if (card.HasKeyword(Keywords.GOAGAIN))
-            {
-                player.ChangeCardsToPlayThisTurn(1);
-            }
         }
     }
 
@@ -465,8 +454,8 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new  GameEvent("PreCombatStep"));
         if(activePlayer.CanPlayACard)
         {
-            TriggerData triggerData = new TriggerData("", new CastCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
-            await new Trigger(triggerData, this).Activate();
+            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
         }
     }
 
@@ -591,7 +580,7 @@ public class RoundManager
             }
             else
             {
-                await ChangeLifeEvent(damage.targetPlayer, -damage.amount);
+                ChangeLifeEvent(damage.targetPlayer, -damage.amount);
             }
         }
 
@@ -606,8 +595,8 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new  GameEvent("PostCombatStep"));
         if (activePlayer.CanPlayACard)
         {
-            TriggerData triggerData = new TriggerData("", new CastCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
-            await new Trigger(triggerData, this).Activate();
+            TriggerData triggerData = new TriggerData("", new PlayCard(new AnyCardInMyHand(new ActivePlayer(), "Choose a card to play"), new ActivePlayer()));
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
         }
     }
 
@@ -618,9 +607,9 @@ public class RoundManager
         {
             Debug.Log("checking instant speed for inactive player");
             TriggerData triggerData = new TriggerData("flash",
-                new CastCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose a card to play in response to: " + stack.abilityToResolve),
+                new PlayCard(new AnyCardInMyHandWithFlash(new InctivePlayer(), "Choose a card to play in response to: " + stack.abilityToResolve),
                     new InctivePlayer()));
-            await new Trigger(triggerData, this).Activate();
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
         }
         if(activePlayer.CanPlayACard)
         {
@@ -634,10 +623,11 @@ public class RoundManager
             await stack.ResolveNextTrigger();
             */
             TriggerData triggerData = new TriggerData("flash",
-                new CastCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to:" + stack.abilityToResolve),
+                new PlayCard(new AnyCardInMyHandWithFlash(new ActivePlayer(), "Choose a card to play in response to:" + stack.abilityToResolve),
                     new ActivePlayer()));
-            await new Trigger(triggerData, this).Activate();
+            triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
         }
+        
     }
 
     private async Task Endstep()

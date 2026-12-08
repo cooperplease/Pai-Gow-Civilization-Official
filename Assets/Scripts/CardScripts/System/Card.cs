@@ -133,7 +133,7 @@ public class Card
     
     public override string ToString()
     {
-        if(data?.name!=null) return data?.name;
+        if(data?.name!=null) return "<i>"+data.name+"</i>";
         else return base.ToString();
     }
     
