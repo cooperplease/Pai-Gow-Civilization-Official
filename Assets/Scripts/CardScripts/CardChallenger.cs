@@ -19,10 +19,13 @@ public class CardChallenger : MonoBehaviour
     public string decklist2;
     [TextArea(3, 10)]
     public string decklist3;
+    [TextArea(3, 10)]
+    public string packDecklist;
     
     [YarnCommand("StartGame")]
     public async void StartGame()
     {
+        cardGamePrefabManager.pack = GetPack();
         List<CardData[]> decks = new List<CardData[]>();
         List<CardData> deck1 = new List<CardData>();
         foreach (String card in decklist1.Split('\n'))
@@ -53,6 +56,17 @@ public class CardChallenger : MonoBehaviour
             await  Awaitable.NextFrameAsync();
         }
         DialogueEvents.RequestDialogue(gameResultYarnNode);
+    }
+
+    public CardData[] GetPack()
+    {
+        String[] cards = decklist1.Split('\n');
+        CardData[] pack = new CardData[cards.Length];
+        for (int i = 0; i < cards.Length; i++)
+        {
+            pack[i]=CardDataLoader.GetCardData(cards[i]);
+        }
+        return pack;
     }
 
     // Update is called once per frame
