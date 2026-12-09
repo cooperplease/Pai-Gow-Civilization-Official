@@ -66,10 +66,14 @@ public class InventoryManagerUI : MonoBehaviour
     private void InstantiateBoosterCards(CardData[] _booster)
     {
         if (_booster == null || boosterPanel == null) return;
+
+        boosterPanel.SetActive(true);                
+        Canvas.ForceUpdateCanvases();                 
         LayoutRebuilder.ForceRebuildLayoutImmediate(boosterPanel.GetComponent<RectTransform>());
 
         foreach (Transform child in boosterPanel.transform)
         {
+            child.gameObject.SetActive(false);        
             Destroy(child.gameObject);
         }
 
@@ -93,22 +97,38 @@ public class InventoryManagerUI : MonoBehaviour
         ApplyCardTransform(script, deckIndex, slotIndex);
     }
     
+    private int BoosterCardCount => (boosterPack != null && boosterPack.Length > 0) ? boosterPack.Length : 3;
+
     private float GetBoosterCardScale()
     {
-        
         Rect boosterRect = boosterPanel.GetComponent<RectTransform>().rect;
         
         if (boosterRect.height <= 0 || boosterRect.width <= 0)
             return boosterCardScale;
         
         Rect cardRect = CardPrefab.GetComponent<RectTransform>().rect;
+        int count = BoosterCardCount;                                                 
 
-        
         float heightScale = (boosterRect.height * 0.85f) / cardRect.height;
-        float widthScale = (boosterRect.width * 0.85f) / (cardRect.width * 3f);
+        float widthScale = (boosterRect.width * 0.85f) / (cardRect.width * count);      
 
-        return Mathf.Min(1f, Mathf.Min(heightScale, widthScale));
+        return Mathf.Min(boosterCardScale, Mathf.Min(heightScale, widthScale));         
     }
+    
+    private Vector2 GetBoosterPosition(int j, float scale)
+    {
+        Rect boosterRect = boosterPanel.GetComponent<RectTransform>().rect;
+        float cardWidth = CardPrefab.GetComponent<RectTransform>().rect.width * scale;
+        int count = BoosterCardCount;
+
+        float gap = cardWidth * 0.15f;
+        if (boosterRect.width > 0)
+            gap = Mathf.Max(0f, (boosterRect.width - count * cardWidth) / (count + 1));
+
+        float step = cardWidth + gap;
+        float x = (j - (count - 1) / 2f) * step;
+        return new Vector2(x, 0f);
+    }   
 
     private Transform GetPanelTransform(int deckIndex)
     {
@@ -250,8 +270,14 @@ public class InventoryManagerUI : MonoBehaviour
 
         if (deckIndex == BOOSTER_DECK_INDEX)
         {
-            script.SetBaseScale(boosterCardScale);
+            cardRect.anchorMin = new Vector2(0.5f, 0.5f);                    
+            cardRect.anchorMax = new Vector2(0.5f, 0.5f);         
+            cardRect.pivot = new Vector2(0.5f, 0.5f);             
+
+            float scale = GetBoosterCardScale();                             
+            script.SetBaseScale(scale);                                     
             cardRect.SetSiblingIndex(slotIndex);
+            cardRect.anchoredPosition = GetBoosterPosition(slotIndex, scale);
         }
         else
         {
