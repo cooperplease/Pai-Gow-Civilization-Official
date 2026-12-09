@@ -27,7 +27,9 @@ public class CardPlayer
         if(name!=null) return name;
         return base.ToString();
     }
-    
+
+    public virtual void SetupDialogueTriggerCallbacks(TriggerEventSystem triggerEventSystem) { }
+
     public CardPlayer(CardPlayerData data)
     {
         decks = data.decks;

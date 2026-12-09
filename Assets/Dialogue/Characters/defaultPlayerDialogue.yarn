@@ -1,0 +1,33 @@
+title: DefaultRoundStart
+position: 0,0
+---
+=> Let the game begin!
+=> I won't go easy on you!
+=> Wait, have we started yet?
+=> Is it okay if I use my best deck now?
+=> There is no way I will lose!
+=> Focus! This will be the hardest match you ever play...
+===
+
+title: DefaultMyCardDied
+position: 0,0
+---
+=> I didn't really need that one anyways.
+=> Oh! I mean, thats what I expected.
+=> Heh. Ever heard of a gambit?
+=> Not my favorite card!
+=> Now you will pay!
+=> Wait, what!
+=> Everyone gets one takeback, right?
+===
+
+title: DefaultYourCardDied
+position: 0,0
+---
+=> Hah!
+=> You better pay more attention!
+=> Bye bye!
+=> I'll take that.
+=> No takebacks!
+=> Too easy.
+===

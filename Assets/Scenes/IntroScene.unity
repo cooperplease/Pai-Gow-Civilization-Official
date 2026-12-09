@@ -10914,6 +10914,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: 4895696615272511474, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -28.999908
+      objectReference: {fileID: 0}
     - target: {fileID: 6911359037568101748, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: playerPosition
       value: 
@@ -10922,6 +10926,10 @@ PrefabInstance:
       propertyPath: InventoryPrefab
       value: 
       objectReference: {fileID: 452037712}
+    - target: {fileID: 7385905391645195513, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
+      propertyPath: m_fontSize
+      value: 35.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -19696,7 +19704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardChallenger
   cardGamePrefabManager: {fileID: 1139793732}
-  dialogueRunner: {fileID: 0}
+  dialogueRunner: {fileID: 334861547}
   name: Old Man
   personality: 0
   decklist1: 'Hammond Banks
