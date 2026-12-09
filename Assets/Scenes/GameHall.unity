@@ -19714,7 +19714,6 @@ Transform:
   - {fileID: 1846809642}
   - {fileID: 164675547}
   - {fileID: 1887530027}
-  - {fileID: 2088413160}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1754546190
@@ -21221,10 +21220,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardChallenger
   cardGamePrefabManager: {fileID: 2088413161}
-  dialogueRunner: {fileID: 0}
+  dialogueRunner: {fileID: 334861547}
   name: Corunthias
   personality: 4
-  gameResultYarnVariable: $wonCorunthiasGame
+  gameResultYarnVariable: $wonCorunthias
   gameResultYarnNode: CorunthiasPostGame
   decklist1: 'Prescient Pike Fisher
 
@@ -21242,13 +21241,14 @@ MonoBehaviour:
 
     The
     Great Wave off Paigopia'
-  decklist3: 'Swimtrunks Steve
+  decklist3: 'Short Swimtrunks Steve
 
     Marathon Mandy
 
     Pufferfish
 
-    The Mollusk'
+    The
+    Mollusk'
 --- !u!135 &1887530029
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -23586,7 +23586,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1753429915}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3869995924502957912, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_Name
@@ -23594,35 +23594,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.0005
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.00049999985
+      value: 0.10000003
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.00066666654
+      value: 0.100000024
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.0005064201
+      value: -25.70492
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.003542423
+      value: 0.9385756
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.0059238356
+      value: 34.448486
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
       propertyPath: m_LocalRotation.y
@@ -23644,16 +23644,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6911359037568101748, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
+      propertyPath: InventoryPrefab
+      value: 
+      objectReference: {fileID: 3158068680757370917, guid: b96e8905d0e28014884032699a4554f8, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
---- !u!4 &2088413160 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4082482250655073518, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
-  m_PrefabInstance: {fileID: 2088413159}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2088413161 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6911359037568101748, guid: f3e8dd93469084e5e9be306b348be04b, type: 3}
@@ -24427,3 +24426,4 @@ SceneRoots:
   - {fileID: 1620884437}
   - {fileID: 1818849250}
   - {fileID: 1015692469}
+  - {fileID: 2088413159}
