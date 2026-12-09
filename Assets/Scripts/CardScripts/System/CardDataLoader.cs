@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -85,6 +86,10 @@ public static class CardDataLoader
 
         if (!cardDatabase.ContainsKey(name))
         {
+            if (name == "random")
+            {
+                return cardDatabase[cardDatabase.Keys.ToArray()[Random.Range(0, cardDatabase.Count)]];
+            }
             Debug.Log(name + " not found");
             return null;
         }

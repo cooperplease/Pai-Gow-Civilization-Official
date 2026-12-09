@@ -9,6 +9,8 @@ public class CardGamePrefabManager : MonoBehaviour
 
     [SerializeField] private GameObject InventoryPrefab;
 
+    public CardData[] pack;
+
     public async Task<CardPlayer> StartGame(CardPlayer player1, CardPlayer player2)
     {
 
@@ -67,7 +69,7 @@ public class CardGamePrefabManager : MonoBehaviour
             InventoryManagerUI inventoryManager = winObj.GetComponentInChildren<InventoryManagerUI>();
             if (inventoryManager != null)
             {
-                inventoryManager.OpenWithBoosterPack(GlobalVariables.GetBoosterContents("Old Man"));
+                inventoryManager.OpenWithBoosterPack(pack);
             }
         }
     }
