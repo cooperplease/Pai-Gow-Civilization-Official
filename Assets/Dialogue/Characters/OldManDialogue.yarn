@@ -29,3 +29,7 @@ Old Man: Beat me and I'll give you my cards!
     Old Man: Come back when you're ready for another round.
 <<endif>>
 ===
+title: toast_oldMan_takeDamage
+---
+Old Man: Ouch!
+===
