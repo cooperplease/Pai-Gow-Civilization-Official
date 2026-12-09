@@ -1,30 +1,89 @@
-Hammond Banks		1	2		“Coins, coins, coins, oh how they fill the belly and the heart!”	capybara
-Cecilia Harper		2	1		In a way, if you think about it (but not too hard), some say it might be true.”	scientist
-Jonesey the Dog	TUNNEL	1	1		“Most prefer to use animals as card fodder these days, but Old Man tries his best to take good care of me”	bride
-Flasher	FLASH	1	1		“Most prefer to use animals as card fodder these days, but Old Man tries his best to take good care of me”	baseball_player
-The Golden Camembert		1	1	Everytime you play this card, it permanently gains +1/+1.	No one knows where this card came from, but they say its stench travels across worlds.	lions
-Garbage Lid		0	2	When this dies, gain one life.	Clank.	fellows
-Mr. Seahorse		2	1		Blub, blub, blub…	bread_balloon
-Wizard of Loneliness	FLASH	3	1	When this creature enters, tap target creature.	Card City in here!	capybara
-Prewatch Piker	VIGILANCE	1	4		Thanks for unpausing the video, Hasan	capybara
-Charles Criticus		1	2	Gain a life everytime you attack with a foil. When this card dies, create a coin.	I finally did it! I found seriali-	capybara
-Diva	FLASH	2	3	When this card enters, create a 1/1 Soldier token. This card must attack every turn.	Nerf this!	capybara
-C.J. Prattle	VIGILANCE	1	3	When this card enters, create a 0/1 Advisee token.	Have you considered turning this into a narrative game?	capybara
-Lake Oswego Cringer	TUNNEL	2	1	If your opponent has any coins, this card does no damage.	Privatize the lake!	capybara
-Desperate Intern	GOAGAIN,FLASH	2	1	When this card enters, you lose a coin token (you couldn’t negotiate the housing stipend).	I get paid in increments of $5 Dutch Bros gift cards.	capybara
-Le Gros Phoque		1	1	Everytime a creature dies, this card eats it and becomes +1/+1.	Ough.	capybara
-Innocent Bystander		1	2		I saw their flesh ripped from their bones and their body stretched in ways the human mind cannot comprehend.	capybara
+Hammond Banks		1	2		“Coins, coins, coins, oh how they fill the belly and the heart!”	random
+Cecilia Harper	TUNNEL	2	1		In a way, if you think about it (but not too hard), some say it might be true.”	random
+Jonesey the Dog	VIGILANCE	1	3		“Most prefer to use animals as card fodder these days, but Old Man tries his best to take good care of me”	random
+The Golden Camembert		1	1	Give every card -1/-1.	No one knows where this card came from, but they say its stench travels across worlds.	random
+Garbage Lid		0	2	When this dies, gain 1 life.	Clank.	fellows
+Mr. Seahorse		2	1		Blub, blub, blub…	random
+Wizard of Loneliness	FLASH	3	1	When this enters, tap target card.	Oh, you have cards too? Card City in here!	capybara
+Prescient Pike Fisher	VIGILANCE	1	4		Only cast your rod when you know it will fly true.	capybara
+Charlie the Critic	FLASH	1	2	When this enters, deal 1 damage to target card.	I finally did it! I found seriali-	capybara
+Diva	FLASH	2	3	When this card enters, create a 1/1 Soldier.	[make sure to nerf this before the game is finished]	capybara
+Soldier		1	1	This card must attack every turn.		capybara
+C.J. Prattle	VIGILANCE	2	3	When this card enters, create a 0/1 Advisee.	Have you considered turning this into a narrative game?	capybara
+Advisee		0	1			capybara
+Lake-town Elitist		2	1	At the beginning of your turn, if you have more creatures than your opponent, they lose one life.	Privatize the lake!	capybara
+Desperate Intern	GOAGAIN,FLASH	2	1	When this card enters, tap target creature you control.	I get paid in increments of $5 Dutch Bros gift cards.	capybara
+Le Gros Phoque		1	1	Everytime a creature dies, this card gains +1/+1.	Ough.	capybara
+Cavalier Opportunist	QUICK	2	1	When another creature dies, this card gains +1/+1.	Carpe Diem!	capybara
 Transport Specialist	GOAGAIN,QUICK	2	1		Stop standing around, let’s go!	capybara
-Dedicated Field Nurse		2	1	When this card enters, return a creature from your graveyard to the battlefield.		capybara
+Dedicated Field Nurse		2	1	When this card enters, return a card from your graveyard to the battlefield.		capybara
 Regretful Soldier		3	2		I didn’t know they would get turned into cards, I swear! I was just following orders!	capybara
-The Hive		0	1	On your upkeep, create a 1/1 Wasp token.	Swarm up, hive!	capybara
-Corrupt Pailitician		1	1		You just saw what I just did? I never did that.	capybara
-Curious Cat, Death-Defying		1	1	When this creature dies, return it to your hand.	I thought I had nine lives. Meow!	capybara
-El Machismo	POWERTHROUGH	4	3		Watch out for my signature move!	capybara
-Celebrity Chef		2	3	When this creature enters, gain 3 life.		capybara
-Lonely Lion		2	2	Whenever another creature enters, gain 1 life.		capybara
-Assiduous Épéeist		2	2	Other creatures you control have first strike.		capybara
+The Hive		0	1	At the beginning of each of your turns, create a 1/1 Wasp.	Swarm up, hive!	capybara
+Wasp	TUNNEL	1	1		Bzzzzz!	capybara
+Corrupt Pailitician	FLASH	1	1	When this enters, return target card to its owner's hand.	I certainly never did that.	capybara
+Curious Cat, Death-Defying		1	1	When this dies, return it to your hand.	I thought I had nine lives. Meow!	capybara
+El Machismo	POWERTHROUGH	4	2		Watch out for my signature move!	capybara
+Celebrity Chef		2	3	When this enters, gain 3 life.	Have you ever tried a knuckle sandwich?	capybara
+Lonely Lion		2	2	Whenever another card you control enters, gain 1 life.		capybara
+Assiduous Épéeist	VIGILANCE	2	2	Other cards you control have vigilance.		capybara
 Sharp-Tongued Jester	FLASH,TUNNEL	2	1	When this card enters, tap or untap another card.		capybara
-Gifted Orator		2	2	When this creature enters, give all other creatures you control +1/+1.		capybara
-Simply-Worded Order	FLASH	1	1	When this enters, choose one: Counter target spell; Return a card to its owners hand; Tap all creatures your opponent controls.		capybara
-The Triplets		1	1	When this creature enters, create 2 1/1 Triplet creature tokens.		capybara
+Gifted Orator		2	2	When this enters, give all cards you control +1/+1.		capybara
+Simply-Worded Order	FLASH	1	1	When this enters, choose one: Counter target card; Return a card to its owners hand; Tap all cards your opponent controls.		capybara
+The Triplets		1	1	When this card enters, create 2 1/1 Triplets.	Pack, Snapple, and Crop.	capybara
+Triplet		1	1			capybara
+Spiteful Soldier	GOAGAIN	1	2	When this card dies, deal one damage to any card.	You'll pay for this!	capybara
+The Hydra		1	1	When this card dies, create 2 copies of it.	Make sure to go for the head!	capybara
+Woran Rood, Destroyer		4	1	When this card blocks, return it to your hand.	I don't have any new architecture designs.	capybara
+Rowan Wood, Builder	QUICK	1	4	When this card attacks, return it to your hand.	Have I told you about my new architecture design?	capybara
+Self-Taught Poison Brewer		1	2	When this card dies, destroy target card.		capybara
+Cruel Twin-Blade Wielder		2	1	When this card enters, each player sacrifices a card.		capybara
+Gentle Mentor		0	2	Whenever another card you control enters, it gets +1/+1 and QUICK.		capybara
+Last Stand Larry		1	2	When this card enters, it gets +2/+2 and POWERTHROUGH if you have 2 or less life.	Did I ever tell you about when I was on WWE? Maybe I've still got it...	capybara
+Burly Bouncer		1	2	Cards with power 3 or greater cannot attack.		capybara
+Younger Sibling		0	1	When this card enters, its power and toughness become equal to target card.		capybara
+Mad Scientist		1	1	When this enters, remove all abilities and keywords from one target card and put them on another target card.		
+Encore		1	1	When this card enters, return all cards in graveyards to their owner's hands.		capybara
+Opening Number		1	1	When this card enters and on your upkeep, if you control no other cards, gain 1 life.		capybara
+Stout Soldier		3	3			
+Tunneler	TUNNEL	2	2			capybara
+First Responder	FLASH	2	1			
+Third Wheel	VIGILANCE	1	1	If you control exactly two other cards, this card gets +2/+2		capybara
+Cornered Stray		2	3	When this creature deals damage to a card, if you control no other creatures, destroy that creature.		capybara
+Timely Traveler		1	2	When this card enters, give all cards your opponent controls summoning sickness.	It appears I've arrived right on time!	capybara
+Disappearing Trick		1	1	When this card dies, swap life totals with your opponent.		capybara
+Mean Mr. Monty		1	1	When this card deals damage to another card, destroy that card.	grr!	
+Vengeful Understudy	POWERTHROUGH	1	1	When another card you control dies, this card gets +1/+1.		capybara
+Morgue Owner		0	1	When another card dies, gain 1 life.		capybara
+Door-to-Door Salesman		1	1	When this card enters, for each card they control, your oppenent makes a decision: lose 1 life or give that card -1/-1.		capybara
+Gener		1	2	Whenever a creature enters, give this card +1/+1.		capybara
+Deaner	VIGILANCE	2	3	Whenever a card dies, tap target creature.		capybara
+Sleeping Giant		5	5	When this card enters, tap it. Then 		capybara
+RowannawoR, the Preserver		1	1	All other cards you control have INDESTRUCTIBLE.		capybara
+Big Bodyguard		1	3	Other cards you control get +1/+1	I'm highly trained in Krav-Maga.	capybara
+Dedicated Field Medic		1	2	When this card enters, give target card +2/+2.		capybara
+Speedwalker	QUICK	2	2			capybara
+Slowwalker	POWERTHROUGH	3	3	When this enters, tap it.		capybara
+Attentive Bloodhound		2	3	When this card attacks, gain 1 life.		capybara
+The Last Slice	FLASH	0	1	When this enters, choose: gain 1 life or give target card +1/+1	Shouldn't be too bad if you brush the dirt off the side.	capybara
+Hard-Shelled Clam		0	3	When this card dies, gain 2 life.		capybara
+Curious Crustacean		0	3	When this card dies, deal 1 damage to all of your opponent's cards.	Take a look, just not too close.	capybara
+Sneaky Squid	TUNNEL	1	3			capybara
+Sea-Floor Urchin		1	2	When this enters, tap target card.		capybara
+The Mollusk		2	3	When this card dies, discard a card, then add a random card to your hand.		capybara
+The Big Blue		0	1	Return up to 2 cards to their owner's hand.	I like to make a splash!	capybara
+Short Swimtrunks Steve	POWERTHROUGH	3	1		Cannonball!	capybara
+The Great Wave off Paigopia		1	2	On your end step, if you have not attacked this turn, your opponent loses 1 life.	The sea waits for no one.	capybara
+Kitty Maezel		2	1	All cards in your hand have FLASH.		kitty_maezel
+"Curtains" Corunthias		2	4	When this card blocks, your opponent loses 1 life.		curtains_corunthias
+Marathon Mandy	GOAGAIN	1	1		In it for the long haul.	capybara
+Pufferfish		1	3	When this card blocks, deal 1 damage to the attacking card.	Pufferfish venom is rarely deadly, at least to those who know what they are up against.	capybara
+Barstool Pailitician		1	3	When this card enters, both players reveal their hands	"I've found that the bar is the best place to talk business."	capybara
+Sticky Fingers	FLASH	1	1	Counter target card as it is played.		capybara
+Under the Wig	FLASH	0	2	When this enters, your opponent must discard a card.		capybara
+Charming Smile	FLASH	2	1	When this card enters, target card gets -2/-2 until end of turn.		capybara
+Entranced Clubgoer	VIGILANCE	2	3	When this card enters, return a card with FLASH from your graveyard to your hand.		capybara
+Hairpin Trap	FLASH	1	1	When this card enters, destroy an attacking card.		capybara
+Poker Face	FLASH	1	2	When this card enters, remove all abilities from target card.		capybara
+Helpful Hostess	GOAGAIN	2	1			capybara
+Shrewd Jewler		1	2	This card gets +1/+1 whenever you play a card with FLASH.	I love to see a gemstone glint!	capybara
+The Doorman		2	3	When an opponent's card enters, tap it.		capybara

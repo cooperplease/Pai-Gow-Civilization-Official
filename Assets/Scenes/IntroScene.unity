@@ -19707,22 +19707,22 @@ MonoBehaviour:
 
     Garbage
     Lid'
-  decklist2: 'Mr. Seahorse
+  decklist2: 'Hammond Banks
 
-    Charles Criticus
+    Cecilia Harper
 
-    C.J. Prattle
+    Jonesey the Dog
 
-    Lake Oswego
-    Cringer'
-  decklist3: 'Le Gros Phoque
+    Garbage
+    Lid'
+  decklist3: 'Hammond Banks
 
-    Innocent Bystander
+    Cecilia Harper
 
-    Transport Specialist
+    Jonesey the Dog
 
-    Hammond
-    Banks'
+    Garbage
+    Lid'
 --- !u!1 &1956477212
 GameObject:
   m_ObjectHideFlags: 0

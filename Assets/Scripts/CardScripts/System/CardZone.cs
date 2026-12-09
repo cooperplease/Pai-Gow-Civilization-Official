@@ -27,7 +27,7 @@ public class CardZone
     {
         card.state.zone.RemoveCard(card);
         to.AddCard(card);
-        card.state.ChangeZone(to);
+        card.ChangeZone(to);
         card.state.visible = to.visible;
     }
 
@@ -47,7 +47,7 @@ public class CardZone
         this.cards.AddRange(card);
         foreach (Card newCard in card)
         {
-            newCard.state.ChangeZone(this);
+            newCard.ChangeZone(this);
             newCard.state.visible = visible;
         }
     }

@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.NetworkInformation;
 using System.Threading.Tasks;
-using UnityEditor;
 using UnityEngine;
 
 public class CardGameManager
@@ -181,12 +179,12 @@ public class RoundManager
     {
         playingArea?.Reset();
         ReadyPlayers();
-        List<Card> deck1 = CreateDeck(player1Deck,player1,player1.hand);
-        List<Card> deck2 = CreateDeck(player2Deck,player2,player2.hand);
-        player1.hand.AddCard(deck1);
-        player2.hand.AddCard(deck2);
-        foreach(Card card in deck1) card.RegisterTriggers(this);
-        foreach(Card card in deck2) card.RegisterTriggers(this);
+        player1.deck = CreateDeck(player1Deck,player1,player1.hand);
+        player2.deck = CreateDeck(player2Deck,player2,player2.hand);
+        player1.hand.AddCard(player1.deck);
+        player2.hand.AddCard(player2.deck);
+        foreach(Card card in player1.deck) card.RegisterTriggers(this);
+        foreach(Card card in player2.deck) card.RegisterTriggers(this);
        
         triggerEventSystem.TriggerEvent(new GameEvent("RoundStart"));
         while (true)
@@ -225,8 +223,8 @@ public class RoundManager
             activePlayer = activePlayer.opponent;
             //todo: draw condition!
         }
-        foreach(Card card in deck1) card.UnregisterTriggers(this);
-        foreach(Card card in deck2) card.UnregisterTriggers(this);
+        foreach(Card card in player1.deck) card.UnregisterTriggers(this);
+        foreach(Card card in player2.deck) card.UnregisterTriggers(this);
         return winner;
     }
 
@@ -296,7 +294,7 @@ public class RoundManager
                 cardsToKill.Add(card);
             }
         }
-        await KillCards(cardsToKill);
+        KillCards(cardsToKill);
         if (cardsToKill.Count == 0)
         {
             return false;
@@ -316,16 +314,16 @@ public class RoundManager
         }
     }
 
-    public async Task KillCard(Card card)
+    public void KillCard(Card card)
     {
-        await KillCards(new List<Card>() { card });
+        KillCards(new List<Card>() { card });
     }
 
-    public async Task KillCards(List<Card> cards)
+    public void KillCards(List<Card> cards)
     {
         foreach (Card card in cards)
         {
-            card.state.Reset();
+            card.state.ResetForGraveyard();
             MoveCard(card,card.state.owner.graveyard);
         }
         foreach (Card card in cards)
@@ -341,6 +339,16 @@ public class RoundManager
             card.Tap();
             triggerEventSystem.TriggerEvent(new GameEvent("CardTap", card));
         }
+    }
+
+    public void CreateToken(String name, CardPlayer cardPlayer)
+    {
+        Card newCard = new Card(CardDataLoader.GetCardData(name), cardPlayer, cardPlayer.inPlay);
+        newCard.RegisterTriggers(this);
+        cardPlayer.inPlay.AddCard(new List<Card>{newCard});
+        cardPlayer.deck.Add(newCard);
+        if(playingArea) playingArea.SpawnCard(newCard);
+        
     }
     
     public void UntapCard(Card card)
@@ -358,6 +366,11 @@ public class RoundManager
         {
             card.state.AddCounters(delta);
         }
+    }
+
+    public void ReturnCardToHand(Card card)
+    {
+        MoveCard(card,card.state.owner.hand);
     }
     
     public void DeclareAttacker(Card card)
@@ -389,7 +402,6 @@ public class RoundManager
             }
         }
         ChangeLifeEvent(player, delta);
-        
     }
  
     private void ChangeLifeEvent(CardPlayer player, int delta)
@@ -440,7 +452,7 @@ public class RoundManager
 
     private async Task Untap()
     {
-        TriggerData triggerData = new TriggerData("", new Untap(new AllMyCardsInPlay(new ActivePlayer())));
+        TriggerData triggerData = new TriggerData("", new Untap(new AllPlayersCardsInPlay(new ActivePlayer())));
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
         triggerEventSystem.TriggerEvent(new GameEvent("UntapStep"));
     }
@@ -474,7 +486,7 @@ public class RoundManager
         triggerEventSystem.TriggerEvent(new  GameEvent("DeclareBlockersStep"));
     }
 
-    private class DamageData
+    public class DamageData
     {
         public readonly Card source;
         public readonly Card targetCard;
@@ -487,6 +499,43 @@ public class RoundManager
             this.targetCard = targetCard;
             this.targetPlayer = targetPlayer;
             this.amount = amount;
+        }
+    }
+
+    public void DealDamage(DamageData damage)
+    {
+        if (damage.amount <= 0) return;
+ 
+        if (damage.targetCard != null) damage.targetCard.TakeDamage(damage.amount);
+        else damage.targetPlayer.ChangeLife(-damage.amount);
+        if (playingArea != null && damage.targetPlayer != null)
+        {
+            if (damage.targetPlayer is HumanCardPlayer)
+            {
+                playingArea.SetHumanLifeTotal(damage.targetPlayer.life);
+            }
+            else
+            {
+                playingArea.SetCPULifeTotal(damage.targetPlayer.life);
+            }
+        }
+
+        if (damage.targetCard != null && damage.source != null)
+        {
+            triggerEventSystem.TriggerEvent(new GameEvent("CardToCardDamage", damage.source, damage.targetCard, amount: damage.amount));
+        }
+        
+        triggerEventSystem.TriggerEvent(new GameEvent("CardDealDamage", damage.source, damage.source.state.owner, amount: damage.amount));
+        Debug.Log("card: "+damage.source.Name +" deals damage: "+ damage.amount);
+
+        if (damage.targetCard != null)
+        {
+            triggerEventSystem.TriggerEvent(new GameEvent("CardTakeDamage", damage.targetCard, damage.targetCard.state.owner, amount: damage.amount));
+            Debug.Log("card: "+damage.targetCard.Name +" takes damage: "+ damage.amount+ " new toughness: "+damage.targetCard.Toughness);
+        }
+        else
+        {
+            ChangeLifeEvent(damage.targetPlayer, -damage.amount);
         }
     }
 
@@ -529,7 +578,7 @@ public class RoundManager
             foreach (Card blocker in blocks[attacker])
             {
                 if(totalDealtByBlockers >= attacker.Toughness&&!attacker.HasKeyword(Keywords.INDESTRUCTABLE))continue;
-                int damageDealt = Math.Clamp(totalPower,0,blocker.Toughness);
+                int damageDealt = Math.Clamp(totalPower,0,Math.Max(0, blocker.Toughness));
                 totalPower -= damageDealt;
                 damageData.Add(new DamageData(attacker, blocker,null, damageDealt));
                 damageData.Add(new DamageData(blocker, attacker, null, blocker.Power));
@@ -582,6 +631,10 @@ public class RoundManager
             else
             {
                 ChangeLifeEvent(damage.targetPlayer, -damage.amount);
+            }
+            if (damage.targetCard != null && damage.source != null)
+            {
+                triggerEventSystem.TriggerEvent(new GameEvent("CardToCardDamage", damage.source, damage.targetCard, amount: damage.amount));
             }
         }
 
