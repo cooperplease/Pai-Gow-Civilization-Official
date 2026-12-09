@@ -55,10 +55,6 @@ public class CardVisual : MonoBehaviour
 
     void SetStats()
     {
-        if(card.state == null) Debug.Log("hmm");
-        if(card.Name == null) Debug.Log("hmm 2");
-        if(cardName.text == null) Debug.Log("hmm 3");
-        
         cardName.text = card.Name;
         
         String descriptionText = "";
