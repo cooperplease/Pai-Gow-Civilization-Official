@@ -11,6 +11,8 @@ public class CardChallenger : MonoBehaviour
     public DialogueRunner  dialogueRunner;
     public String name;
     public Personality personality;
+    public String gameResultYarnVariable = "$wonTutorialCardGame";
+    public String gameResultYarnNode = "OldManPostGame";
     [TextArea(3, 10)]
     public string decklist1;
     [TextArea(3, 10)]
@@ -19,7 +21,7 @@ public class CardChallenger : MonoBehaviour
     public string decklist3;
     
     [YarnCommand("StartGame")]
-    public async Task StartGame()
+    public async void StartGame()
     {
         List<CardData[]> decks = new List<CardData[]>();
         List<CardData> deck1 = new List<CardData>();
@@ -44,7 +46,12 @@ public class CardChallenger : MonoBehaviour
         
         HumanCardPlayer human = new HumanCardPlayer(GlobalVariables.PlayerData, cardGamePrefabManager.playingAreaVisual);
         CardPlayer winner = await cardGamePrefabManager.StartGame(human, CPUCardPlayer.Create(npcData));
-        dialogueRunner.VariableStorage.SetValue("$wonCardGame", winner == human);
+        dialogueRunner.VariableStorage.SetValue(gameResultYarnVariable, winner == human);
+        while (DialogueEvents.IsDialogueActive)
+        {
+            await  Awaitable.NextFrameAsync();
+        }
+        DialogueEvents.RequestDialogue(gameResultYarnNode);
     }
 
     // Update is called once per frame
