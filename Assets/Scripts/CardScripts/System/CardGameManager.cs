@@ -435,11 +435,11 @@ public class RoundManager
     public void PlayCard(CardPlayer player, Card card)
     {
         PlayCards(player,new List<Card>{card});
-        if (player is HumanCardPlayer) turnsWithoutLifeLost = 0;
     }
     
     public void PlayCards(CardPlayer player, List<Card> cards)
     {
+        if (player is HumanCardPlayer) turnsWithoutLifeLost = 0;
         foreach (Card card in cards)
         {
             if (player == null)
@@ -489,7 +489,7 @@ public class RoundManager
     {
         TriggerData triggerData = new TriggerData("", new AssignBlockers());
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
-        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareBlockersStep"));
+        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareBlockersStep",activePlayer));
     }
 
     public class DamageData
