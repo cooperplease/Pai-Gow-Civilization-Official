@@ -165,8 +165,6 @@ public class RoundManager
     
     public RoundManager(CardPlayer player1, CardPlayer player2, CardPlayer activePlayer, List<CardData> player1Deck, List <CardData> player2Deck, PlayingAreaVisual playingArea = null)
     {
-        
-        ToastManager.Instance?.ShowToast("toast_oldMan_takeDamage");
         this.player1 = player1;
         this.player2 = player2;
         this.activePlayer = activePlayer;
