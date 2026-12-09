@@ -102,9 +102,10 @@ public class TriggerEventSystem
         {
             Debug.Log(eventName+ " triggered with 0 listeners");
         }
+        
         if (dialogueTriggers.TryGetValue(eventName, out var dialogueList))
         {
-            Debug.Log(eventName+ " triggered");
+            Debug.Log(eventName+ " triggered for dialogue");
             foreach (Action<GameEvent> action in new List<Action<GameEvent>>(dialogueList))
             {
                 if(action!=null) action.Invoke(gameEvent);

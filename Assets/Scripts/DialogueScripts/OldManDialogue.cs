@@ -3,6 +3,11 @@ using UnityEngine;
 public class OldManDialogue : CPUCardPlayer
 {
     private bool summoningSickTutorial = false;
+    private bool preambleGiven = false;
+    private bool declareAttackersTutorial = false;
+    private bool cardDiedTutorial = false;
+    private bool tieTutorial = false;
+    private bool blockersTutorial = false;
     
     public OldManDialogue(CPUCardPlayerData cpuData) : base(cpuData) { }
 
@@ -12,7 +17,10 @@ public class OldManDialogue : CPUCardPlayer
         triggerEventSystem.AddDialogueTrigger("CardDied", CardDiedDialogue);
         triggerEventSystem.AddDialogueTrigger("PlayerLostLife", LostLifeDialogue);
         triggerEventSystem.AddDialogueTrigger("PlayerPlayedCard", CardEnteredDialogue);
-        
+        triggerEventSystem.AddDialogueTrigger("UntapStep", StartingPreambleDialogue);
+        triggerEventSystem.AddDialogueTrigger("DeclareAttackersStep", DeclareAttackersTutorial);
+        triggerEventSystem.AddDialogueTrigger("Tie", TieTutorial);
+        triggerEventSystem.AddDialogueTrigger("DeclareBlockersStep", blockersTutorial);
     }
 
     public void CardEnteredDialogue(GameEvent gameEvent)
@@ -24,14 +32,70 @@ public class OldManDialogue : CPUCardPlayer
                 DialogueEvents.RequestDialogue("SummoningSickTutorial");
                 summoningSickTutorial = true;
             }
+        }
+    }
+    
+    public void TieTutorial(GameEvent gameEvent)
+    {
+        if (tieTutorial == false)
+        {
+            if (!DialogueEvents.IsDialogueActive)
+            {
+                DialogueEvents.RequestDialogue("TieTutorial");
+                tieTutorial = true;
+            }
+        }
+    }
+    
+    public void BlockersTutorial(GameEvent gameEvent)
+    {
+        if (blockersTutorial == false)
+        {
+            if (!DialogueEvents.IsDialogueActive)
+            {
+                DialogueEvents.RequestDialogue("BlockersTutorial");
+                 blockersTutorial = true;
+            }
+        }
+    }
+    
+    public void StartingPreambleDialogue(GameEvent gameEvent)
+    {
+        if (preambleGiven == false)
+        {
+            if (!DialogueEvents.IsDialogueActive)
+            {
+                DialogueEvents.RequestDialogue("TutorialPreamble");
+                preambleGiven = true;
+            }
             else
             {
-                Debug.Log("oops 2");
+                Debug.Log("Not Active");
             }
         }
         else
         {
-            Debug.Log("oops 1");
+            Debug.Log("var false");
+        }
+    }
+    
+    public void DeclareAttackersTutorial(GameEvent gameEvent)
+    {
+        if (declareAttackersTutorial == false)
+        {
+            if (!DialogueEvents.IsDialogueActive)
+            {
+                DialogueEvents.RequestDialogue("AttackingTutorial");
+                declareAttackersTutorial = true;
+            }
+            else
+            {
+                Debug.Log("Not Active");
+            }
+        }
+        else
+        {
+            Debug.Log("var false");
         }
     }
 
@@ -42,6 +106,19 @@ public class OldManDialogue : CPUCardPlayer
 
     public new void CardDiedDialogue(GameEvent gameEvent)
     {
+        if (!cardDiedTutorial)
+        {
+            if (!DialogueEvents.IsDialogueActive)
+            {
+                DialogueEvents.RequestDialogue("DeathTutorial");
+                cardDiedTutorial = true;
+                return;
+            }
+            else
+            {
+                Debug.Log("Not Active");
+            }
+        }
         if (gameEvent.card.state.owner == this) ToastManager.Instance?.ShowToast("toast_oldMan_cardDies");
         else ToastManager.Instance?.ShowToast("toast_oldMan_cardKill");
     }

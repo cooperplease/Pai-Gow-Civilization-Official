@@ -1,6 +1,7 @@
 ﻿title: OldManStart
 position: 0,0
 ---
+<<once>>
 <<declare $wonCardGame = false>>
 Old Man: Why, hello there. Can I help ya, young lad?
 -> You: Today's my last day here.
@@ -17,6 +18,12 @@ Old Man: Play me, won't ya? Good to get some practice in before tomorrow.
 Old Man: Game on!
 Old Man: Beat me and I'll give you my cards!
 <<StartGame OldMan>>
+<<else>>
+Old Man: Oh, it's you again!
+Old Man: Ready for another game?
+Old Man: My offer about the cards still stands, you know.
+<<StartGame OldMan>>
+<<endonce>>
 ===
 title: OldManPostGame
 position: 0,0
@@ -39,7 +46,9 @@ Old Man: Ouch!
 ===
 title: toast_oldMan_cardDies
 ---
-Old Man: Every failure is one step closer to victory...
+=> Old Man: Every failure is one step closer to victory...
+=> Old Man: Hmm, I guess I did my math wrong...
+
 ===
 title: toast_oldMan_cardKill
 ---
@@ -47,7 +56,9 @@ Old Man: Every victory is one step closer to victory...
 ===
 title: toast_oldMan_roundStart
 ---
-Old Man: Now, I will try.
+=> Old Man: Just because I like you doesn't mean I'll go easy!
+=> Old Man: All right, this deck is pretty special to me, so watch out!
+
 ===
 title: toast_oldMan_spaceFiller
 ---
@@ -64,4 +75,72 @@ position: 0,0
 Old Man: See that swirl on the cards after you play them?
 Old Man: That means they cant attack, since its the first turn they were played.
 Old Man: Back in my day, we had to remember that ourselves, ya know.
+===
+
+title: TutorialPreamble
+position: 0,0
+---
+<<once>>
+Old Man: This is Pai Gow!
+Old Man: I gave you a few old decks of mine to try out. In the past, they served me well.
+Old Man: They are a gift from me to you. Take care of them, and they'll take you far.
+Old Man: In Pai Gow, you get to play one card per turn. Try it!
+<<else>>
+Old Man: Best of luck this time!
+<<endonce>>
+===
+
+title: AttackingTutorial
+position: 0,0
+---
+<<once>>
+Old Man: See the numbers in the bottom right of each card?
+Old Man: Those are its combat stats. First, its attack, then its defense.
+Old Man: During combat, you can choose which cards to attack me with.
+Old Man: Then, I will have the chance to block them using my own cards.
+Old Man: If I don't, I'll lose life, and if I lose all 5 lives, I lose the game.
+<<else>>
+
+<<endonce>>
+===
+
+title: DeathTutorial
+position: 0,0
+---
+<<once>>
+Old Man: When a card is dealt more damage than it's defense in one turn, it dies.
+Old Man: It then goes to your graveyard, out of play.
+Old Man: Some sneaky cards can bring other cards back from the graveyard, though!
+Old Man: I remember playing in the Fourteenth Annual Tournament, and in the first round a player used a graveyard strategy against me...
+Old Man: I had never seen anything like it before...
+Old Man: Pai Gow is all about creating unique decks with unique and powerful combinations.
+<<else>>
+
+<<endonce>>
+===
+
+title: TieTutorial
+position: 0,0
+---
+<<once>>
+Old Man: Sometimes, if we run out of cards or nothing happens for a long time, the game ends in a tie.
+Old Man: If so, we just play again with new decks. If the 3 game match ends without a best of 3 winner, we'll go to a tiebreaker.
+Old Man: In a tiebreaker, we play sudden death matches using all of the cards from all of our decks in one game, until someone wins. It can get crazy!
+<<else>>
+
+<<endonce>>
+===
+
+title: BlockersTutorial
+position: 0,0
+---
+<<once>>
+Old Man: Ok, so here's how you block an attack.
+Old Man: When you block, first select the attacker and then choose a blocker to block it with.
+Old Man: You can repeat this to unblock.
+Old Man: Cards that are turned sideways can't block, so don't attack with something you want to block with later.
+Old Man: Also, cards with the TUNNEL keyword can only be blocked by other cards with tunnel, so keep that in mind.
+<<else>>
+
+<<endonce>>
 ===

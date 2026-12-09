@@ -187,6 +187,7 @@ public class RoundManager
         foreach(Card card in player2.deck) card.RegisterTriggers(this);
        
         triggerEventSystem.TriggerEvent(new GameEvent("RoundStart"));
+        await Awaitable.WaitForSecondsAsync(.25f);
         while (true)
         {
             if (player2.life >= player2LifeAtTurnStart && player1.life >= player1LifeAtTurnStart)
@@ -194,7 +195,7 @@ public class RoundManager
                 turnsWithoutLifeLost++;
             } else turnsWithoutLifeLost = 0;
 
-            if (turnsWithoutLifeLost >= 30)
+            if (turnsWithoutLifeLost >= 6)
             {
                 winner = null;
                 break;
@@ -225,6 +226,8 @@ public class RoundManager
         }
         foreach(Card card in player1.deck) card.UnregisterTriggers(this);
         foreach(Card card in player2.deck) card.UnregisterTriggers(this);
+        if(winner == null ) triggerEventSystem.TriggerEvent(new GameEvent("Tie"));
+        await Awaitable.WaitForSecondsAsync(.25f);
         return winner;
     }
 
@@ -270,6 +273,7 @@ public class RoundManager
         if(roundOver) return;
         await step();
         await ResolveStack();
+        await Awaitable.NextFrameAsync();
     }
 
     public async Task CheckStateBasedActions()
@@ -431,6 +435,7 @@ public class RoundManager
     public void PlayCard(CardPlayer player, Card card)
     {
         PlayCards(player,new List<Card>{card});
+        if (player is HumanCardPlayer) turnsWithoutLifeLost = 0;
     }
     
     public void PlayCards(CardPlayer player, List<Card> cards)
