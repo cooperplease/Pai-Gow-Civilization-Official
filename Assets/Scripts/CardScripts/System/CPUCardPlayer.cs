@@ -34,6 +34,7 @@ public class CPUCardPlayer : CardPlayer
         switch (cpuData.data.name)
         {
             case "Old Man": return new OldManDialogue(cpuData);
+            case "Corunthias": return new CorunthiasDialogue(cpuData);
             default: return new CPUCardPlayer(cpuData);
         }
     }
