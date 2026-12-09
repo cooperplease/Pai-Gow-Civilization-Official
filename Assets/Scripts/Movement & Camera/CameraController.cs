@@ -63,7 +63,7 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
             if (toFocus > 0.0001f)
             {
                 Quaternion target = GameplayLock.GoalCamPosition.rotation;
-                transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * 5f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * 1.5f);
             }
             
 
@@ -73,7 +73,7 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
                 Vector3 toGoal = goalPos.position - transform.position;
                 if (toGoal.sqrMagnitude > 0.0001f)
                 {
-                    transform.position = Vector3.Lerp(transform.position, goalPos.position, Time.deltaTime * 5f);
+                    transform.position = Vector3.Lerp(transform.position, goalPos.position, Time.deltaTime*1.5f);
                 }
             }
             return;
