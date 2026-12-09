@@ -143,6 +143,7 @@ public class PlayingAreaVisual : MonoBehaviour
 
     public void TrySubmitSelections()
     {
+        if (GameplayLock.CardGameInputLocked) return;
         switch (mode)
         {
             case Mode.SELECTING:

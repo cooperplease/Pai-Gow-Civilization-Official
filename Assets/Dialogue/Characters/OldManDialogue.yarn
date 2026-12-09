@@ -17,6 +17,10 @@ Old Man: Play me, won't ya? Good to get some practice in before tomorrow.
 Old Man: Game on!
 Old Man: Beat me and I'll give you my cards!
 <<StartGame OldMan>>
+===
+title: OldManPostGame
+position: 0,0
+---
 <<if $wonCardGame>>
     Old Man: Well, I'll be. You've got a real knack for this.
     You: Wait! What's happening?
@@ -52,4 +56,12 @@ Old Man: I forgot to draw, mind if I do it now?
 title: toast_oldMan_dealDamage
 ---
 Old Man: Things are looking bad for you!
+===
+
+title: SummoningSickTutorial
+position: 0,0
+---
+Old Man: See that swirl on the cards after you play them?
+Old Man: That means they cant attack, since its the first turn they were played.
+Old Man: Back in my day, we had to remember that ourselves, ya know.
 ===

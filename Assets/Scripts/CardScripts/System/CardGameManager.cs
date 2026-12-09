@@ -14,7 +14,6 @@ public class CardGameManager
     
     CardPlayer firstPlayer;
     
-    
     private int totalRounds = 3;
     private int numDecks = 3;
     private int cardsPerDeck = 4;
@@ -261,6 +260,7 @@ public class RoundManager
                 continue;
             }
             stack.ResolveNextTrigger();
+            await Awaitable.WaitForSecondsAsync(.5f);
         }
        resolvingStack = false;
     }

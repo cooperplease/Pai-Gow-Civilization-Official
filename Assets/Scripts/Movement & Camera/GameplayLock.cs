@@ -3,6 +3,7 @@ using UnityEngine;
 public static class GameplayLock
 {
     public static bool IsLocked { get; private set; }
+    public static bool CardGameInputLocked { get; private set; } = false;
     
     public static Transform GoalCamPosition { get; private set; }
 
@@ -18,5 +19,14 @@ public static class GameplayLock
     {
         IsLocked = false;
         GoalCamPosition =  null;
+    }
+
+    public static void LockCardGameInput()
+    {
+        CardGameInputLocked = true;
+    }
+    public static void UnlockCardGameInput()
+    {
+        CardGameInputLocked = false;
     }
 }

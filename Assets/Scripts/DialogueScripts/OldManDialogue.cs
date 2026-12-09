@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class OldManDialogue : CPUCardPlayer
 {
+    private bool summoningSickTutorial = false;
+    
     public OldManDialogue(CPUCardPlayerData cpuData) : base(cpuData) { }
 
     public override void SetupDialogueTriggerCallbacks(TriggerEventSystem triggerEventSystem)
@@ -9,6 +11,28 @@ public class OldManDialogue : CPUCardPlayer
         triggerEventSystem.AddDialogueTrigger("RoundStart", RoundStartDialogue);
         triggerEventSystem.AddDialogueTrigger("CardDied", CardDiedDialogue);
         triggerEventSystem.AddDialogueTrigger("PlayerLostLife", LostLifeDialogue);
+        triggerEventSystem.AddDialogueTrigger("PlayerPlayedCard", CardEnteredDialogue);
+        
+    }
+
+    public void CardEnteredDialogue(GameEvent gameEvent)
+    {
+        if (summoningSickTutorial == false)
+        {
+            if (!DialogueEvents.IsDialogueActive)
+            {
+                DialogueEvents.RequestDialogue("SummoningSickTutorial");
+                summoningSickTutorial = true;
+            }
+            else
+            {
+                Debug.Log("oops 2");
+            }
+        }
+        else
+        {
+            Debug.Log("oops 1");
+        }
     }
 
     public new void RoundStartDialogue(GameEvent gameEvent)
