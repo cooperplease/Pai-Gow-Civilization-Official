@@ -46,6 +46,7 @@ public class CardChallenger : MonoBehaviour
         
         HumanCardPlayer human = new HumanCardPlayer(GlobalVariables.PlayerData, cardGamePrefabManager.playingAreaVisual);
         CardPlayer winner = await cardGamePrefabManager.StartGame(human, CPUCardPlayer.Create(npcData));
+        
         dialogueRunner.VariableStorage.SetValue(gameResultYarnVariable, winner == human);
         while (DialogueEvents.IsDialogueActive)
         {

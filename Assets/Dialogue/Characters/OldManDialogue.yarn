@@ -2,7 +2,7 @@
 position: 0,0
 ---
 <<once>>
-<<declare $wonCardGame = false>>
+<<declare $wonTutorialCardGame = false>>
 Old Man: Why, hello there. Can I help ya, young lad?
 -> You: Today's my last day here.
 Old Man: Is that so? Don't tell me you entered into the Annual Pai Gow Tournament.
@@ -28,7 +28,7 @@ Old Man: My offer about the cards still stands, you know.
 title: OldManPostGame
 position: 0,0
 ---
-<<if $wonCardGame>>
+<<if $wonTutorialCardGame>>
     Old Man: Well, I'll be. You've got a real knack for this.
     You: Wait! What's happening?
     Old Man: The game isn't always as it seems, but I'll be okay! Don't worry about me, young lad. 
