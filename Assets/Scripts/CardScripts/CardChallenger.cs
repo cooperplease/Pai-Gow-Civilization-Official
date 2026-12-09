@@ -60,7 +60,7 @@ public class CardChallenger : MonoBehaviour
 
     public CardData[] GetPack()
     {
-        String[] cards = decklist1.Split('\n');
+        String[] cards = packDecklist.Split('\n');
         CardData[] pack = new CardData[cards.Length];
         for (int i = 0; i < cards.Length; i++)
         {

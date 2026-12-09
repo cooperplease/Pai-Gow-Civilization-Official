@@ -52,7 +52,7 @@ public class CardGamePrefabManager : MonoBehaviour
 
     private void HandlePlayerWin()
     {
-        //Time.timeScale = 0f;
+        Time.timeScale = 0f;
 
         if (InventoryPrefab != null)
         {
