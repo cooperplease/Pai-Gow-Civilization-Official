@@ -58,15 +58,16 @@ public class CameraController : MonoBehaviour, Controls.IPlayerActions
             wasLocked = true;
             _lookInput = Vector2.zero;
             smoothV = Vector2.zero;
-
-            float toFocus = Quaternion.Angle(GameplayLock.GoalCamPosition.rotation, transform.rotation);
-            if (toFocus > 0.0001f)
+            if (GameplayLock.GoalCamPosition != null)
             {
-                Quaternion target = GameplayLock.GoalCamPosition.rotation;
-                transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * 1.5f);
+                float toFocus = Quaternion.Angle(GameplayLock.GoalCamPosition.rotation, transform.rotation);
+                if (toFocus > 0.0001f)
+                {
+                    Quaternion target = GameplayLock.GoalCamPosition.rotation;
+                    transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * 1.5f);
+                }
             }
             
-
             Transform goalPos = GameplayLock.GoalCamPosition;
             if (goalPos != null)
             {
