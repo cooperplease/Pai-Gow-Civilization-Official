@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -85,10 +86,6 @@ public class PlayCard : Ability
         {
             context.roundManager.PlayCards(player,new List<Card>(){card});
         }
-        else
-        {
-            context.roundManager.PlayCards(player,new List<Card>(){card});
-        }
     }
 }
 
@@ -133,6 +130,33 @@ public class Tap : Ability
         else
         {
             return base.ToString();
+        }
+    }
+}
+
+public class DealDamageToCard : Ability
+{
+    CardSelector selector;
+    List<Card> cards;
+    private int amount;
+    
+    public DealDamageToCard(int amount, CardSelector selector)
+    {
+        this.selector = selector;
+        this.amount = amount;
+    }
+    
+    public override async Task<bool> PutOnStack(EffectContext context)
+    {
+        cards = await selector.Resolve(context);
+        return cards.Count > 0;
+    }
+
+    public override void Activate(EffectContext context)
+    {
+        foreach (Card card in cards)
+        {
+            context.roundManager.DealDamage(new RoundManager.DamageData(context.cardSource,card,null,amount));
         }
     }
 }
@@ -323,6 +347,88 @@ public class IfToIsZone : Ability
     }
 }
 
+public class IfFromIsZone : Ability
+{
+    private Ability ifTrue;
+    private CardZone.ZoneType zoneType;
+    public IfFromIsZone( CardZone.ZoneType zoneType,  Ability ifTrue)
+    {
+        this.ifTrue = ifTrue;
+        this.zoneType = zoneType;
+    }
+
+    public override string ToString()
+    {
+        if (ifTrue != null) return ifTrue.ToString();
+        return base.ToString();
+    }
+
+    public override async Task<bool> PutOnStack(EffectContext context)
+    {
+        if (context.gameEvent.from.zoneType != zoneType) return false;
+        return await ifTrue.PutOnStack(context);
+    }
+    
+    public override void Activate(EffectContext context)
+    {
+        ifTrue.Activate(context);
+    }
+}
+
+public class IfBlockerIsThis : Ability
+{
+    private Ability ifTrue;
+    public IfBlockerIsThis(Ability ifTrue)
+    {
+        this.ifTrue = ifTrue;
+    }
+
+    public override string ToString()
+    {
+        if (ifTrue != null) return ifTrue.ToString();
+        return base.ToString();
+    }
+
+    public override async Task<bool> PutOnStack(EffectContext context)
+    {
+        if (context.gameEvent.card != context.cardSource) return false;
+        return await ifTrue.PutOnStack(context);
+    }
+    
+    public override void Activate(EffectContext context)
+    {
+        ifTrue.Activate(context);
+    }
+}
+
+public class IfDamageDealerIsThis : Ability
+{
+    private Ability ifTrue;
+    public IfDamageDealerIsThis(Ability ifTrue)
+    {
+        this.ifTrue = ifTrue;
+    }
+
+    public override string ToString()
+    {
+        if (ifTrue != null) return ifTrue.ToString();
+        return base.ToString();
+    }
+
+    public override async Task<bool> PutOnStack(EffectContext context)
+    {
+        if (context.gameEvent.dealingDamage != context.cardSource) return false;
+        return await ifTrue.PutOnStack(context);
+    }
+    
+    public override void Activate(EffectContext context)
+    {
+        ifTrue.Activate(context);
+    }
+}
+
+
+
 public class GiveCounters : Ability
 {
     public int delta;
@@ -347,13 +453,46 @@ public class GiveCounters : Ability
 
     public override string ToString()
     {
+        if(cards==null) return base.ToString();
         string cardNames = new string("");
         
         foreach (Card card in cards) cardNames+=(card.ToString()+ " ");
         
         string sign = delta < 0 ? "" : "+";
-        if(cards != null) return "Give "  + sign+delta+"/"+sign+delta + " to " + cardNames;
-            else return base.ToString();
+        return "Give "  + sign+delta+"/"+sign+delta + " to " + cardNames;
+    }
+}
+
+public class DestroyCard : Ability
+{
+    public CardSelector selector;
+    public List<Card> cards;
+    public DestroyCard( CardSelector selector)
+    {
+        this.selector = selector;
+    }
+
+    public override async Task<bool> PutOnStack(EffectContext context)
+    {
+        cards = await selector.Resolve(context);
+        List<Card> destroyedCards = new List<Card>();
+        foreach (Card card in cards) if(!card.HasKeyword(Keywords.INDESTRUCTABLE)) destroyedCards.Add(card);
+        cards = destroyedCards;
+        return cards.Count > 0;
+    }
+
+    public override void Activate(EffectContext context)
+    {
+        context.roundManager.KillCards(cards);
+    }
+
+    public override string ToString()
+    {
+        if(cards==null) return base.ToString();
+        string cardNames = new string("");
+        foreach (Card card in cards) cardNames+=(card.ToString()+ " ");
+        
+        return "Destroy " + cardNames;
     }
 }
 
@@ -384,3 +523,276 @@ public class Conditional : Ability
         return base.ToString();
     }
 }
+
+public abstract class Guard : Ability
+{
+    protected readonly Ability ifTrue;
+
+    protected Guard(Ability ifTrue)
+    {
+        this.ifTrue = ifTrue;
+    }
+
+    protected abstract bool Test(EffectContext context);
+
+    public override async Task<bool> PutOnStack(EffectContext context)
+    {
+        if (!Test(context)) return false;
+        return await ifTrue.PutOnStack(context);
+    }
+
+    public override void Activate(EffectContext context)
+    {
+        ifTrue.Activate(context);
+    }
+
+    public override string ToString()
+    {
+        return ifTrue != null ? ifTrue.ToString() : base.ToString();
+    }
+}
+
+public class IfSourceIsNotThisCard : Guard
+{
+    public IfSourceIsNotThisCard(Ability ifTrue) : base(ifTrue) { }
+
+    protected override bool Test(EffectContext context)
+    {
+        return context.eventCard != context.cardSource;
+    }
+}
+
+public class IfSourceInPlay : Guard
+{
+    public IfSourceInPlay(Ability ifTrue) : base(ifTrue) { }
+ 
+    protected override bool Test(EffectContext context)
+    {
+        Card source = context.cardSource;
+        return source != null && source.state.owner != null && source.state.owner.inPlay.cards.Contains(source);
+    }
+}
+
+public class IfEventCardIsMine : Guard
+{
+    public IfEventCardIsMine(Ability ifTrue) : base(ifTrue) { }
+ 
+    protected override bool Test(EffectContext context)
+    {
+        return context.eventCard != null
+               && context.cardSource != null
+               && context.eventCard.state.owner == context.cardSource.state.owner;
+    }
+}
+
+public class IfEventCardHasKeyword : Guard
+{
+    Keywords keyword;
+    public IfEventCardHasKeyword(Ability ifTrue, Keywords keyword) : base(ifTrue)
+    {
+        this.keyword = keyword;
+    }
+ 
+    protected override bool Test(EffectContext context)
+    {
+        return context.eventCard.HasKeyword(keyword);
+    }
+}
+
+public class IfNoOtherCardsControlled : Guard
+{
+    public IfNoOtherCardsControlled(Ability ifTrue) : base(ifTrue) { }
+ 
+    protected override bool Test(EffectContext context)
+    {
+        Card source = context.cardSource;
+        return !source.state.owner.inPlay.cards.Any(c => c != source);
+    }
+}
+
+public class IfControlMoreCardsThanOpponent : Guard
+{
+    public IfControlMoreCardsThanOpponent(Ability ifTrue) : base(ifTrue)
+    {
+    }
+
+    protected override bool Test(EffectContext context)
+    {
+        CardPlayer player = context.cardSource.state.owner;
+        return (player.inPlay.cards.Count() > player.opponent.inPlay.cards.Count());
+    }
+}
+
+public class IfEventCardIsOpponents : Guard
+{
+    public IfEventCardIsOpponents(Ability ifTrue) : base(ifTrue) { }
+
+    protected override bool Test(EffectContext context)
+    {
+        return context.eventCard != null
+               && context.cardSource != null
+               && context.eventCard.state.owner != context.cardSource.state.owner;
+    }
+}
+
+public class ReturnToHand : Ability
+{
+    private readonly CardSelector selector;
+    private readonly CardZone.ZoneType fromZone;
+    private List<Card> cards;
+ 
+    public ReturnToHand(CardSelector selector, CardZone.ZoneType fromZone = CardZone.ZoneType.INPLAY)
+    {
+        this.selector = selector;
+        this.fromZone = fromZone;
+    }
+ 
+    public override async Task<bool> PutOnStack(EffectContext context)
+    {
+        List<Card> chosen = await selector.Resolve(context);
+        cards = chosen.Where(c => (c.state.zone.zoneType == fromZone)).ToList();
+        return cards.Count > 0;
+    }
+ 
+    public override void Activate(EffectContext context)
+    {
+        foreach (Card card in cards.ToList())
+        {
+            if (card.state.zone.zoneType == fromZone) context.roundManager.ReturnCardToHand(card);
+        }
+    }
+ 
+    public override string ToString()
+    {
+        if (cards == null || cards.Count == 0) return base.ToString();
+        return "Return " + string.Join(", ", cards.Select(c => c.ToString())) + " to hand";
+    }
+}
+
+public class ReturnAllGraveyardCardsToHands : Ability
+{
+    private static List<Card> GraveyardCards(EffectContext context)
+    {
+        CardPlayer me = context.cardSource.state.owner;
+        List<Card> all = new List<Card>();
+        all.AddRange(me.graveyard.cards);
+        all.AddRange(me.opponent.graveyard.cards);
+        return all;
+    }
+ 
+    public override Task<bool> PutOnStack(EffectContext context)
+    {
+        return Task.FromResult(GraveyardCards(context).Count > 0);
+    }
+ 
+    public override void Activate(EffectContext context)
+    {
+        foreach (Card card in GraveyardCards(context))
+        {
+            context.roundManager.ReturnCardToHand(card);
+        }
+    }
+}
+
+public class DiscardCard : Ability
+{
+    private readonly CardSelector selector;
+    private List<Card> cards;
+ 
+    public DiscardCard(CardSelector selector)
+    {
+        this.selector = selector;
+    }
+ 
+    public override async Task<bool> PutOnStack(EffectContext context)
+    {
+        List<Card> chosen = await selector.Resolve(context);
+        cards = chosen.Where(c => c.state.zone.zoneType==(CardZone.ZoneType.HAND)).ToList();
+        return cards.Count > 0;
+    }
+ 
+    public override void Activate(EffectContext context)
+    {
+        foreach (Card card in cards.ToList())
+        {
+            if (card.state.zone.zoneType == (CardZone.ZoneType.HAND))
+            {
+                context.roundManager.MoveCard(card, card.state.owner.graveyard);
+            }
+        }
+    }
+}
+
+public class CreateTokens : Ability
+{
+    private string cardName;
+    private PlayerSelector player;
+    private CardPlayer cardPlayer;
+
+    public CreateTokens(string CardName, PlayerSelector player)
+    {
+        this.cardName = CardName;
+        this.player = player;
+    }
+    
+    public override async Task<bool> PutOnStack(EffectContext context)
+    {
+        cardPlayer = player.Resolve(context)[0];
+        if(cardPlayer == null) return false;
+        return true;
+    }
+
+    public override void Activate(EffectContext context)
+    {
+        context.roundManager.CreateToken(cardName, cardPlayer);
+    }
+    
+    
+}
+
+public class SwapLifeTotalsWithOpponent : Ability
+{
+    public override Task<bool> PutOnStack(EffectContext context)
+    {
+        return Task.FromResult(true);
+    }
+ 
+    public override void Activate(EffectContext context)
+    {
+        CardPlayer me = context.cardSource.state.owner;
+        CardPlayer them = me.opponent;
+        int myLife = me.life;
+        int theirLife = them.life;
+ 
+        context.roundManager.ChangeLife(me, theirLife - myLife);
+        context.roundManager.ChangeLife(them, myLife - theirLife);
+    }
+}
+
+public class TapEventCard : Ability
+{
+    public override Task<bool> PutOnStack(EffectContext context)
+    {
+        return Task.FromResult(context.eventCard.state.zone.zoneType == (CardZone.ZoneType.INPLAY));
+    }
+ 
+    public override void Activate(EffectContext context)
+    {
+        Card card = context.eventCard;
+        if (card.state.zone.zoneType==(CardZone.ZoneType.INPLAY)) context.roundManager.TapCard(card);
+    }
+}
+
+public class IfMyTurn : Guard
+{
+    public IfMyTurn(Ability ifTrue) : base(ifTrue) { }
+
+    protected override bool Test(EffectContext context)
+    {
+        return (context.controller == context.roundManager.activePlayer);
+    }
+}
+
+
+
+

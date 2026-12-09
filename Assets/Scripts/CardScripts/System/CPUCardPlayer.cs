@@ -11,6 +11,23 @@ public class CPUCardPlayer : CardPlayer
     {
         this.personality = cpuData.personality;
     }
+
+    public override void SetupDialogueTriggerCallbacks(TriggerEventSystem triggerEventSystem)
+    {
+        triggerEventSystem.AddDialogueTrigger("RoundStart", RoundStartDialogue);
+        triggerEventSystem.AddDialogueTrigger("CardDied", CardDiedDialogue);
+    }
+    
+    public void RoundStartDialogue(GameEvent gameEvent)
+    {
+        ToastManager.Instance?.ShowToast("DefaultRoundStart");
+    }
+    
+    public void CardDiedDialogue(GameEvent gameEvent)
+    {
+        if(gameEvent.card.state.owner == this)ToastManager.Instance?.ShowToast("DefaultMyCardDied");
+        else ToastManager.Instance?.ShowToast("DefaultYourCardDied");
+    }
 }
 
 public class CPUCardPlayerData
