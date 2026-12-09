@@ -1,4 +1,54 @@
-﻿title: KittyMaezelDialogue
+﻿title: KittyMaezelStart
+position: 0,0
 ---
-This is an example of a Yarn Spinner script. Write your dialogue here!
+<<declare $wonKittyMaezel = false>>
+<<once>>
+Kitty Maezel: Oh, hello, darling. Don't mind me, just admiring the view.
+-> You: Are you... looking at my cards?
+    Kitty Maezel: Me? Heavens, no. I only look at things worth keeping.
+-> You: I'm here to play.
+    Kitty Maezel: How refreshing. Most people come here to lose.
+Kitty Maezel: I used to plan campaigns for a living, you know. Now I just plan my next hand.
+Kitty Maezel: Shall we? Do keep your cards close, sweetheart.
+<<StartGame KittyMaezel>>
+<<else>>
+Kitty Maezel: Back so soon? You must have something I want.
+<<StartGame KittyMaezel>>
+<<endonce>>
+===
+title: KittyMaezelPostGame
+position: 0,0
+---
+<<if $wonKittyMaezel>>
+    Kitty Maezel: Well. Fool me once...
+    Kitty Maezel: Don't look so pleased, darling. I never forget a face, or a card.
+<<else>>
+    Kitty Maezel: Mm. I'll take good care of what you left behind.
+    Kitty Maezel: Come back when you've got something worth hiding.
+<<endif>>
+===
+title: toast_kittyMaezel_takeDamage
+---
+Kitty Maezel: Careful. I hold grudges.
+===
+title: toast_kittyMaezel_dealDamage
+---
+Kitty Maezel: Did you think I wasn't paying attention?
+===
+title: toast_kittyMaezel_killCard
+---
+Kitty Maezel: Into the wig with you.
+===
+title: toast_kittyMaezel_cardDies
+---
+Kitty Maezel: A calculated loss, dear.
+===
+title: toast_kittyMaezel_roundStart
+---
+=> Kitty Maezel: Shall we dance, darling?
+=> Kitty Maezel: Mind your hand. It's ever so easy to misplace things.
+===
+title: toast_kittyMaezel_spaceFiller
+---
+Kitty Maezel: Take your time. I've waited out longer sieges.
 ===
