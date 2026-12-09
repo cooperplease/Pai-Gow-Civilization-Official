@@ -49,7 +49,7 @@ public class OldManDialogue : CPUCardPlayer
     
     public void BlockersTutorial(GameEvent gameEvent)
     {
-        if (blockersTutorial == false)
+        if (blockersTutorial == false && gameEvent.player == this)
         {
             if (!DialogueEvents.IsDialogueActive)
             {

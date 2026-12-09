@@ -67,6 +67,10 @@ public static class CardDataLoader
             {
                 triggerData = Abilities.abilityDatabase[name];
             }
+            else
+            {
+                description = "";
+            }
             CardData newCardData = new CardData(name,description,flavorText, power, toughness,sprite,triggerData,keywordsList);
             cardDatabase.Add(name,newCardData);
         }
@@ -86,6 +90,4 @@ public static class CardDataLoader
         }
         return cardDatabase[name];
     }
-    
-
 }
