@@ -1,17 +1,21 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Runtime.CompilerServices;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public static class CardDataLoader
 {
     private static Dictionary<String, CardData> cardDatabase;
     static string csv = Resources.Load<TextAsset>("CardData").text;
     static string cardArtPath = "CardArt";
+    
+    static List<Sprite> sprites = new List<Sprite>();
 
     static void Initialize()
     {
+        Sprite[] loaded = Resources.LoadAll<Sprite>(cardArtPath);
+        sprites = new List<Sprite>(loaded);
+        
         string[] data = csv.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
         
         cardDatabase = new Dictionary<string, CardData>();
@@ -53,7 +57,9 @@ public static class CardDataLoader
             int toughness = int.Parse(fields[3]);
             String description = fields[4];
             String flavorText = fields[5];
-            Sprite sprite = Resources.Load<Sprite>((cardArtPath+'/'+fields[6]));
+            Sprite sprite;
+            if (fields[6] == "random") sprite = sprites[Random.Range(0, sprites.Count)];
+            else sprite = Resources.Load<Sprite>((cardArtPath+'/'+fields[6]));
             Debug.Log("path: "+ cardArtPath+'/'+fields[6]);
             Debug.Log(sprite);
             List<TriggerData> triggerData = null;
@@ -61,7 +67,6 @@ public static class CardDataLoader
             {
                 triggerData = Abilities.abilityDatabase[name];
             }
-            //todo: add abilities loading
             CardData newCardData = new CardData(name,description,flavorText, power, toughness,sprite,triggerData,keywordsList);
             cardDatabase.Add(name,newCardData);
         }
