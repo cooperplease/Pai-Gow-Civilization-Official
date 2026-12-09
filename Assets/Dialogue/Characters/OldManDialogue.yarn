@@ -34,7 +34,7 @@ position: 0,0
     Old Man: The game isn't always as it seems, but I'll be okay! Don't worry about me, young lad. 
     You: But you're turning into a card!!!
     Old Man: Carry me with you, and best of luck in the tournament. 
-    <<load_scene SceneLoader Milestone2Scene>>
+    <<load_scene SceneLoader GameHall>>
 <<else>>
     Old Man: Heh. Still got it.
     Old Man: Come back when you're ready for another round.
