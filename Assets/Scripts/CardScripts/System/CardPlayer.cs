@@ -11,6 +11,8 @@ public class CardPlayer
     //player stats
     public readonly String name;
     public CardData[][] decks;
+    
+    public List<Card> deck;
     public int life { get; private set; }
     private int cardsToPlayThisTurn;
     public bool CanPlayACard => cardsToPlayThisTurn > 0;
@@ -25,7 +27,9 @@ public class CardPlayer
         if(name!=null) return name;
         return base.ToString();
     }
-    
+
+    public virtual void SetupDialogueTriggerCallbacks(TriggerEventSystem triggerEventSystem) { }
+
     public CardPlayer(CardPlayerData data)
     {
         decks = data.decks;
@@ -91,15 +95,20 @@ public class CardPlayer
 
     public async Task<List<Card>> ChooseCardInPlay(String instruction = null)
     {
-        //todo: real choice
         List<Card> options = inPlay.cards.Concat(opponent.inPlay.cards).ToList();
         if (options.Count<1) return new List<Card>();
         return await ChooseUpToXCardsFromList(1, options, instruction);
     }
     
+    public async Task<List<Card>> ChooseUpToXCardsInPlay(int amount, String instruction = null)
+    {
+        List<Card> options = inPlay.cards.Concat(opponent.inPlay.cards).ToList();
+        if (options.Count<1) return new List<Card>();
+        return await ChooseUpToXCardsFromList(amount, options, instruction);
+    }
+    
     public async Task<List<Card>> ChooseCardInHand(String instruction = null)
     {
-        //todo: real choice
         List<Card> options = hand.cards;
         if (options.Count<1) return new List<Card>();
         return await ChooseUpToXCardsFromList(1, options, instruction);
@@ -108,15 +117,12 @@ public class CardPlayer
     public async Task<List<Card>> ChooseCardsFromList(List<Card> cards, String instruction = null)
     {
         if(cards.Count<1) return new List<Card>();
-        //todo: real choice
         return await ChooseUpToXCardsFromList(cards.Count, cards,instruction);
-        return cards;
     }
     
     public virtual async Task<List<Card>> ChooseUpToXCardsFromList(int x, List<Card> cards,String instruction = null)
     {
         if(cards.Count<1) return new List<Card>();
-        //todo: real choice
         await Awaitable.WaitForSecondsAsync(1f);
         return cards.GetRange(0,x);
     }

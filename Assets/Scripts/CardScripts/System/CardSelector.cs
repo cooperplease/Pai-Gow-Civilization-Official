@@ -32,6 +32,50 @@ public class AnyCardInMyHand : CardSelector
     }
 }
 
+public class AnyCardInPlay : CardSelector
+{
+    private String instruction;
+    public AnyCardInPlay( String instruction = null)
+    {
+        this.instruction = instruction;
+    }
+    public override async Task<List<Card>> Resolve(EffectContext source)
+    {
+        CardPlayer player = source.controller;
+
+        if (player == null)
+        {
+            Debug.Log("no valid player");
+            return new List<Card>();
+        }
+
+        return await player.ChooseCardInPlay(instruction);
+    }
+}
+
+public class AnyXCardsInPlay : CardSelector
+{
+    private String instruction;
+    private int amount;
+    public AnyXCardsInPlay( int amount, String instruction = null)
+    {
+        this.amount = amount;
+        this.instruction = instruction;
+    }
+    public override async Task<List<Card>> Resolve(EffectContext source)
+    {
+        CardPlayer player = source.controller;
+
+        if (player == null)
+        {
+            Debug.Log("no valid player");
+            return new List<Card>();
+        }
+
+        return await player.ChooseUpToXCardsInPlay(amount, instruction);
+    }
+}
+
 public class AnyCardInMyHandWithFlash : CardSelector
 {
     private PlayerSelector playerSelector;
@@ -62,10 +106,10 @@ public class AnyCardInMyHandWithFlash : CardSelector
     }
 }
 
-public class AllMyCardsInPlay : CardSelector
+public class AllPlayersCardsInPlay : CardSelector
 {
     private PlayerSelector _selector;
-    public AllMyCardsInPlay(PlayerSelector selector)
+    public AllPlayersCardsInPlay(PlayerSelector selector)
     {
         _selector = selector;
     }
@@ -84,6 +128,24 @@ public class AllMyCardsInPlay : CardSelector
         {
             cards.AddRange(player.inPlay.cards);
         }
+        return cards;
+    }
+}
+
+public class AllMyCardsInPlay : CardSelector
+{
+    public override async Task<List<Card>> Resolve(EffectContext source)
+    {
+        CardPlayer player = source.controller;
+
+        if (player == null)
+        {
+            Debug.Log("no valid player");
+            return new List<Card>();
+        }
+        List<Card> cards =  new List<Card>();
+        cards.AddRange(player.inPlay.cards);
+        
         return cards;
     }
 }
@@ -133,6 +195,56 @@ public class ThisCard : CardSelector
         {
             return new List<Card>();
         }
+    }
+}
+
+public class BlockedCard : CardSelector
+{
+    public override async Task<List<Card>> Resolve(EffectContext source)
+    {
+        if (source.cardSource != null)
+        {
+            return new List<Card>() { source.cardSource.state.blockingTarget };
+        }
+        else
+        {
+            return new List<Card>();
+        }
+    }
+}
+
+public class AttackingCard : CardSelector
+{
+    string instruction;
+    public AttackingCard(string instructions = null)
+    {
+        this.instruction = instructions;
+    }
+    
+    public override async Task<List<Card>> Resolve(EffectContext source)
+    {
+        List<Card> options = new List<Card>();
+        CardPlayer player = source.controller;
+        foreach (Card card in source.roundManager.activePlayer.inPlay.cards)
+        {
+            if (card.state.declaredAttacker)
+            {
+                options.Add(card);
+            }
+        }
+        List<Card> result = await player.ChooseUpToXCardsFromList(1,options, instruction);
+        return result;
+        
+    }
+}
+
+public class CardTakingDamage : CardSelector
+{
+    public override async Task<List<Card>> Resolve(EffectContext context)
+    {
+        if (context.gameEvent.takingDamage != null) return new List<Card> { context.gameEvent.takingDamage };
+        else return new List<Card>();
+        
     }
 }
 

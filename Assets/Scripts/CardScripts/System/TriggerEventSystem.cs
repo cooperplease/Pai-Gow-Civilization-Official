@@ -49,7 +49,7 @@ public class Stack
 public class TriggerEventSystem
 {
     Dictionary<String, List<Trigger>> triggers;
-    private Dictionary<String, List<Action>> dialogueTriggers;
+    private Dictionary<String, List<Action<GameEvent>>> dialogueTriggers;
     private Func<Task> StateBasedActions;
     private List<StackObject> pendingStackObjects = new List<StackObject>();
     public bool PendingObjects => pendingStackObjects.Count > 0;
@@ -58,7 +58,7 @@ public class TriggerEventSystem
     {
         StateBasedActions = stateBasedActions;
         triggers = new Dictionary<string, List<Trigger>>();
-        dialogueTriggers = new Dictionary<string, List<Action>>();
+        dialogueTriggers = new Dictionary<string, List<Action<GameEvent>>>();
     }
 
     public void AddTrigger(String eventName, Trigger trigger)
@@ -70,11 +70,11 @@ public class TriggerEventSystem
         triggers[eventName].Add(trigger);
     }
     
-    public void AddDialogueTrigger(String eventName, Action dialogueTrigger)
+    public void AddDialogueTrigger(String eventName, Action<GameEvent> dialogueTrigger)
     {
         if (!dialogueTriggers.ContainsKey(eventName))
         {
-            dialogueTriggers.Add(eventName, new List<Action>());
+            dialogueTriggers.Add(eventName, new List<Action<GameEvent>>());
         }
         dialogueTriggers[eventName].Add(dialogueTrigger);
     }
@@ -105,9 +105,9 @@ public class TriggerEventSystem
         if (dialogueTriggers.TryGetValue(eventName, out var dialogueList))
         {
             Debug.Log(eventName+ " triggered");
-            foreach (Action action in new List<Action>(dialogueList))
+            foreach (Action<GameEvent> action in new List<Action<GameEvent>>(dialogueList))
             {
-                if(action!=null) action.Invoke();
+                if(action!=null) action.Invoke(gameEvent);
             }
         }
 
@@ -145,6 +145,8 @@ public class GameEvent
 {
     public string Name { get; }
     public Card card { get; }
+    public Card dealingDamage { get; }
+    public Card takingDamage { get; }
     public CardPlayer player { get; }
     public int amount { get; }
     public CardZone from { get; }
@@ -164,6 +166,14 @@ public class GameEvent
     {
         Name = name;
         this.player = player;
+        this.amount = amount;
+    }
+
+    public GameEvent(string name, Card dealingDamage, Card takingDamage, int amount = 0)
+    {
+        Name = name;
+        this.dealingDamage = dealingDamage;
+        this.takingDamage = takingDamage;
         this.amount = amount;
     }
 }
