@@ -22,7 +22,7 @@ public static class DialogueEvents
     {
         IsDialogueActive = true;
         OnDialogueStart?.Invoke();
-       GameplayLock.LockCardGameInput();
+        GameplayLock.LockCardGameInput();
     }
     public static void NotifyDialogueEnd() 
     {
