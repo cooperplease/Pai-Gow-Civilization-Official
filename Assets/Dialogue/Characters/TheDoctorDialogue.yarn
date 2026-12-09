@@ -1,0 +1,60 @@
+﻿title: TheDoctorStart
+position: 0,0
+---
+<<declare $wonTheDoctor = false>>
+<<once>>
+The Doctor: Ahh... a new patient. Come in, come in. Don't mind the frames on the wall.
+-> You: Are those... cards?
+    The Doctor: Former patients. They don't complain anymore. Heh heh.
+-> You: I'm not sick.
+    The Doctor: Everyone's sick, my dear. Some just haven't been diagnosed.
+The Doctor: Sit. Shuffle. Say "ahh."
+The Doctor: This won't hurt a bit. Well... it won't hurt ME.
+<<StartGame TheDoctor>>
+<<else>>
+The Doctor: Back for a follow-up? I knew you'd return. They always do.
+-> You: Got any canned pork?
+    The Doctor: ...Don't toy with me. Sit down.
+-> You: Let's just play.
+    The Doctor: Eager. I like that in a patient.
+<<StartGame TheDoctor>>
+<<endonce>>
+===
+title: TheDoctorPostGame
+position: 0,0
+---
+<<if $wonTheDoctor>>
+    The Doctor: Hm. A clean bill of health. How... disappointing.
+    The Doctor: Don't get comfortable. I still have a frame with your name on it.
+<<else>>
+    The Doctor: There, there. The procedure went perfectly.
+    The Doctor: For me, anyway. Heh heh heh.
+<<endif>>
+===
+title: toast_theDoctor_takeDamage
+---
+The Doctor: Ooh, that tickles.
+===
+title: toast_theDoctor_dealDamage
+---
+=> The Doctor: Just a little pinch!
+=> The Doctor: Hold still, this goes deeper.
+===
+title: toast_theDoctor_killCard
+---
+=> The Doctor: Another one for the wall.
+=> The Doctor: Time of death... now. Heh.
+===
+title: toast_theDoctor_cardDies
+---
+The Doctor: Tragic. I'll bill you for it.
+===
+title: toast_theDoctor_roundStart
+---
+=> The Doctor: Open wide!
+=> The Doctor: The doctor will see you now.
+===
+title: toast_theDoctor_spaceFiller
+---
+The Doctor: Mmm... I could go for some canned pork right about now.
+===
