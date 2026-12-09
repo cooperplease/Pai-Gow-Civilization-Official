@@ -28,6 +28,15 @@ public class CPUCardPlayer : CardPlayer
         if(gameEvent.card.state.owner == this)ToastManager.Instance?.ShowToast("DefaultMyCardDied");
         else ToastManager.Instance?.ShowToast("DefaultYourCardDied");
     }
+    
+    public static CPUCardPlayer Create(CPUCardPlayerData cpuData)
+    {
+        switch (cpuData.data.name)
+        {
+            case "Old Man": return new OldManDialogue(cpuData);
+            default: return new CPUCardPlayer(cpuData);
+        }
+    }
 }
 
 public class CPUCardPlayerData
