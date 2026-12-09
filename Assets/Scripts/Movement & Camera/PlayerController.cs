@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour, Controls.IPlayerActions
 {
     [SerializeField] public float speed = 10.0f;
+    [SerializeField] private float groundCheckDistance = 1.2f;
 
     private Controls _controls;
     private Vector2 _moveInput;
@@ -25,13 +26,20 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
         DialogueEvents.OnDialogueStart += LockMovement;
         DialogueEvents.OnDialogueEnd += UnlockMovement;
     }
-    
-    private void LockMovement() => dialogueLock = true;
+
+    private void LockMovement()
+    {
+        dialogueLock = true;
+        StopMovement();
+    }
     private void UnlockMovement() => dialogueLock = false;
 
     private void OnDisable()
     {
         _controls.Player.Disable();
+        DialogueEvents.OnDialogueStart -= LockMovement;
+        DialogueEvents.OnDialogueEnd -= UnlockMovement;
+        SoundManager.StopFootsteps();
     }
 
     void Update()
@@ -39,6 +47,7 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
         if (GameplayLock.IsLocked)
         {
             _moveInput = Vector2.zero;
+            SoundManager.StopFootsteps();
 
             if (!wasLocked)
             {
@@ -50,16 +59,32 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
 
         wasLocked = false;
 
+        if (dialogueLock)
+        {
+            StopMovement();
+            return;
+        }
+
         Vector3 movement = new Vector3(_moveInput.x, 0f, _moveInput.y);
-        if(movement.sqrMagnitude > 1f)
+        if (movement.sqrMagnitude > 1f)
         {
             movement.Normalize();
         }
-        
-        if(dialogueLock) StopMovement();
 
         transform.Translate(movement * (speed * Time.deltaTime));
         //_rb.AddForce(movement*speed);
+        
+        //footsteps sound stuff
+        if (movement.sqrMagnitude > 0.01f && Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, groundCheckDistance))
+        {
+            AudioClip clip = hit.collider.CompareTag("Grass") ? SoundManager.Instance.walkGrass : SoundManager.Instance.walkFloor;
+            SoundManager.StartFootsteps(clip);
+        }
+        else
+        {
+            SoundManager.StopFootsteps();
+        }
+        
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -76,6 +101,7 @@ public class PlayerController : MonoBehaviour, Controls.IPlayerActions
     public void StopMovement()
     {
         _moveInput = Vector2.zero;
+        SoundManager.StopFootsteps();
     }
 
     public void OnLook(InputAction.CallbackContext context) { }
