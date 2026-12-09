@@ -1,4 +1,18 @@
-﻿title: toast_corunthias_takeDamage
+﻿title: CorunthiasStart
+---
+<<declare $wonCorunthias = false>>
+Corunthias: You dare challenge me?
+<<StartGame Corunthias>>
+===
+title: CorunthiasPostGame
+---
+<<if $wonCorunthias>>
+    Corunthias: Impossible!
+<<else>>
+    Corunthias: Snip snap, better luck next time.
+<<endif>>
+===
+title: toast_corunthias_takeDamage
 ---
 Corunthias: Ha! Didn't even scratch the shell! ...Er, the armor!
 ===
