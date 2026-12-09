@@ -33,3 +33,23 @@ title: toast_oldMan_takeDamage
 ---
 Old Man: Ouch!
 ===
+title: toast_oldMan_cardDies
+---
+Old Man: Every failure is one step closer to victory...
+===
+title: toast_oldMan_cardKill
+---
+Old Man: Every victory is one step closer to victory...
+===
+title: toast_oldMan_roundStart
+---
+Old Man: Now, I will try.
+===
+title: toast_oldMan_spaceFiller
+---
+Old Man: I forgot to draw, mind if I do it now?
+===
+title: toast_oldMan_dealDamage
+---
+Old Man: Things are looking bad for you!
+===
