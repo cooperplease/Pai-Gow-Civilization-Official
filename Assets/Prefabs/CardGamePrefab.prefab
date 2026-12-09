@@ -140,10 +140,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7953959022081181007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.17178923, y: 0.2347338}
-  m_AnchorMax: {x: 0.8281265, y: 0.72031605}
-  m_AnchoredPosition: {x: 0, y: 11}
-  m_SizeDelta: {x: 443, y: 256}
+  m_AnchorMin: {x: 0.17178923, y: 0.7383334}
+  m_AnchorMax: {x: 0.8256012, y: 0.9250001}
+  m_AnchoredPosition: {x: 1.5, y: -117.5}
+  m_SizeDelta: {x: 446, y: 603}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2763315016215174264
 CanvasRenderer:
@@ -208,7 +208,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -239,7 +239,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 226.19986, y: 139.24687, z: 226.12079, w: 117.71225}
+  m_margin: {x: 226.19986, y: 184.43913, z: 226.12079, w: 416.6562}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
