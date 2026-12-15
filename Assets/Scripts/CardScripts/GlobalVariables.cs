@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 public static class GlobalVariables
 {
-    private static string decklist1 = "The Golden Camembert\nShrewd Jewler\nThe Hive\nCecilia Harper";
+    private static string decklist1 = "Regretful Soldier\nJonesey the Dog\nHammond Banks\nCecilia Harper";
     private static string decklist2 = "Curious Cat, Death-Defying\nAttentive Bloodhound\nLe Gros Phoque\nCurious Cat, Death-Defying";
     private static string decklist3 = "Disappearing Trick\nCorrupt Pailitician\nLe Gros Phoque\nThe Hydra";
 
