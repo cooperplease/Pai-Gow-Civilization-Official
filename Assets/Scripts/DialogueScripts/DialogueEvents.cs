@@ -23,12 +23,14 @@ public static class DialogueEvents
         IsDialogueActive = true;
         OnDialogueStart?.Invoke();
         GameplayLock.LockCardGameInput();
+        GameplayLock.LockCardGameResolution();
     }
     public static void NotifyDialogueEnd() 
     {
         IsDialogueActive = false;
         OnDialogueEnd?.Invoke();
         GameplayLock.UnlockCardGameInput();
+        GameplayLock.UnlockCardGameResolution();
     }
     public static void TriggerQuest(string questID) => OnQuestStart?.Invoke(questID);
     public static void GiveItem(string itemID, int amount) => OnItemGiven?.Invoke(itemID, amount);

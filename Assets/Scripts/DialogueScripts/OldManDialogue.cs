@@ -8,6 +8,9 @@ public class OldManDialogue : CPUCardPlayer
     private bool cardDiedTutorial = false;
     private bool tieTutorial = false;
     private bool blockersTutorial = false;
+
+    private int turn = 0;
+    private int round = 0;
     
     public OldManDialogue(CPUCardPlayerData cpuData) : base(cpuData) { }
 
@@ -20,7 +23,7 @@ public class OldManDialogue : CPUCardPlayer
         triggerEventSystem.AddDialogueTrigger("UntapStep", StartingPreambleDialogue);
         triggerEventSystem.AddDialogueTrigger("DeclareAttackersStep", DeclareAttackersTutorial);
         triggerEventSystem.AddDialogueTrigger("Tie", TieTutorial);
-        triggerEventSystem.AddDialogueTrigger("DeclareBlockersStep", BlockersTutorial);
+        triggerEventSystem.AddDialogueTrigger("CardDeclaredAttacker", BlockersTutorial);
     }
 
     public void CardEnteredDialogue(GameEvent gameEvent)
@@ -49,7 +52,7 @@ public class OldManDialogue : CPUCardPlayer
     
     public void BlockersTutorial(GameEvent gameEvent)
     {
-        if (blockersTutorial == false && gameEvent.player == this)
+        if (blockersTutorial == false && gameEvent.card.state.owner == this)
         {
             if (!DialogueEvents.IsDialogueActive)
             {
@@ -81,10 +84,16 @@ public class OldManDialogue : CPUCardPlayer
     
     public void DeclareAttackersTutorial(GameEvent gameEvent)
     {
+        if (turn < 1)
+        {
+            turn += 1;
+            return;
+        }
         if (declareAttackersTutorial == false)
         {
             if (!DialogueEvents.IsDialogueActive)
             {
+                if (gameEvent.player == this) return;
                 DialogueEvents.RequestDialogue("AttackingTutorial");
                 declareAttackersTutorial = true;
             }
@@ -101,6 +110,20 @@ public class OldManDialogue : CPUCardPlayer
 
     public new void RoundStartDialogue(GameEvent gameEvent)
     {
+        round += 1;
+        switch (round)
+        {
+            case 1:
+                break;
+            case 2:
+                DialogueEvents.RequestDialogue("RoundTwoTutorial");
+                break;
+            case 3:
+                DialogueEvents.RequestDialogue("RoundThreeTutorial");
+                break;
+            default:
+                break;
+        }
         ToastManager.Instance?.ShowToast("toast_oldMan_roundStart");
     }
 
