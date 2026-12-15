@@ -101,17 +101,33 @@ Old Man: Those are its combat stats. First, its attack, then its defense.
 Old Man: During combat, you can choose which cards to attack me with.
 Old Man: Then, I will have the chance to block them using my own cards.
 Old Man: If I don't, I'll lose life, and if I lose all 5 lives, I lose the game.
+Old Man: Remember, you can't attack with a card the first time it is played, indicated by the swirl.
 Old Man: It looks like you can attack now with Cecilia Harper. Try it!
 <<else>>
 
 <<endonce>>
 ===
 
-title: turnTwoTutorial
+title: RoundTwoTutorial
 position: 0,0
 ---
 <<once>>
-Old Man: Try playing a different card this time... How about 
+Old Man: Ok, this round might be a bit harder.
+Old Man: Look at your hand; this deck has a pretty cool combo, but you will have to play it precisely in order to beat mine!
+Old Man: Your cards have a few more abilities this time. Read them to see what they do!
+<<else>>
+
+<<endonce>>
+===
+
+title: RoundThreeTutorial
+position: 0,0
+---
+<<once>>
+Old Man: Ok, now you might see a new keyword: FLASH.
+Old Man: It allows you to play cards at any time, in response to other game actions.
+Old Man: If you choose to play a card in response to another effect, your card will be played first and trigger first, allowing you to foil your opponent's plans, or just play a bit more sneakily!
+Old Man: Good luck!
 <<else>>
 
 <<endonce>>

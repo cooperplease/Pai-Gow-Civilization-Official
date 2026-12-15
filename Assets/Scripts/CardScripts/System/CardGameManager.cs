@@ -491,7 +491,7 @@ public class RoundManager
     {
         TriggerData triggerData = new TriggerData("", new DeclareAttacker(new ChooseAttackers()));
         triggerEventSystem.AddPendingStackObject(new StackObject(new Trigger(triggerData,this),null));
-        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareAttackersStep"));
+        triggerEventSystem.TriggerEvent(new  GameEvent("DeclareAttackersStep",activePlayer));
     }
 
     private async Task DeclareBlockers()
