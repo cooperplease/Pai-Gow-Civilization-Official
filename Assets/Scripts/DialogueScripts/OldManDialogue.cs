@@ -20,7 +20,7 @@ public class OldManDialogue : CPUCardPlayer
         triggerEventSystem.AddDialogueTrigger("UntapStep", StartingPreambleDialogue);
         triggerEventSystem.AddDialogueTrigger("DeclareAttackersStep", DeclareAttackersTutorial);
         triggerEventSystem.AddDialogueTrigger("Tie", TieTutorial);
-        triggerEventSystem.AddDialogueTrigger("DeclareBlockersStep", BlockersTutorial);
+        triggerEventSystem.AddDialogueTrigger("CardDeclaredAttacker", BlockersTutorial);
     }
 
     public void CardEnteredDialogue(GameEvent gameEvent)
@@ -49,7 +49,7 @@ public class OldManDialogue : CPUCardPlayer
     
     public void BlockersTutorial(GameEvent gameEvent)
     {
-        if (blockersTutorial == false && gameEvent.player == this)
+        if (blockersTutorial == false && gameEvent.card.state.owner == this)
         {
             if (!DialogueEvents.IsDialogueActive)
             {

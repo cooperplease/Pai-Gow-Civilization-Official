@@ -236,6 +236,11 @@ public class RoundManager
     {
         if (resolvingStack) return;
         resolvingStack = true;
+
+        while (GameplayLock.CardGameResolutionLocked)
+        {
+            await Awaitable.WaitForSecondsAsync(.25f);
+        }
         
         while (!roundOver)
         {
@@ -270,6 +275,10 @@ public class RoundManager
 
     public async Task PlayStep(Func<Task> step)
     {
+        while (GameplayLock.CardGameResolutionLocked)
+        {
+            await Awaitable.WaitForSecondsAsync(.25f);
+        }
         if(roundOver) return;
         await step();
         await ResolveStack();
