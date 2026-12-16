@@ -17,6 +17,8 @@ public class CardVisual : MonoBehaviour
     public Image summoningSickIcon;
     public TextMeshProUGUI cardName;
     public TextMeshProUGUI cardDescription;
+    public TextMeshProUGUI powerText;
+    public TextMeshProUGUI toughnessText;
     
     public CardZone currentZone;
     public Collider col; 
@@ -73,11 +75,14 @@ public class CardVisual : MonoBehaviour
         if (card.Power>card.NewDataDoNotUse.power) powerColor = "<color=green>";
         if(card.Power<card.NewDataDoNotUse.power) powerColor = "<color=red>";
         
-        descriptionText += "<size=150%><align=right>"+powerColor+card.Power + "</color>/" +toughnessColor+ card.Toughness + "</color></size>";
         cardDescription.text = descriptionText;
         if(card.Art!=null) art.sprite = card.Art;
         summoningSickIcon.enabled = card.state.summoningSick;
-        
+        String toughnessText = toughnessColor+ card.Toughness + "";
+        String powerText = ""+powerColor+card.Power;
+        this.toughnessText.text = toughnessText;
+        this.powerText.text = powerText;
+
     }
     
     void UpdateZone()
