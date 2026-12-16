@@ -68,8 +68,8 @@ MonoBehaviour:
   m_text: Descrption thid id me and I am a chuddy card with so much text that it
     needs to be resized to be smaller. oh no there is sos sos sos os much
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5273b00349ea88742b18712efbd1e565, type: 2}
+  m_sharedMaterial: {fileID: 5489116127233116480, guid: 5273b00349ea88742b18712efbd1e565, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -407,8 +407,6 @@ RectTransform:
   - {fileID: 6376571200757082391}
   - {fileID: 6032812730503502245}
   - {fileID: 3501262535370166195}
-  - {fileID: 8606251478998383621}
-  - {fileID: 4434303589568454112}
   - {fileID: 7307318493602547088}
   m_Father: {fileID: 2576492308324554994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -742,14 +740,15 @@ RectTransform:
   m_GameObject: {fileID: 3212378394858635905}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.58015, y: 0.58015, z: 0.58015}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4434303589568454112}
   m_Father: {fileID: 8143883220361845674}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1.22, y: -1.73}
+  m_AnchoredPosition: {x: -0.931, y: -1.422}
   m_SizeDelta: {x: -1.3189, y: -2.3015}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1923141390569812858
@@ -772,7 +771,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 2c2990bd9b9354b31861bbde410736c3, type: 2}
   m_Color: {r: 0, g: 0.39118576, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -857,8 +856,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Mae Sarton
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5273b00349ea88742b18712efbd1e565, type: 2}
+  m_sharedMaterial: {fileID: 5489116127233116480, guid: 5273b00349ea88742b18712efbd1e565, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -882,7 +881,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.4
+  m_fontSize: 0.35
   m_fontSizeBase: 0.4
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1177,17 +1176,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6900660808619519740}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8143883220361845674}
+  m_Father: {fileID: 6064206727344304155}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.29, y: -1.34}
-  m_SizeDelta: {x: -1.5, y: -2.5}
+  m_AnchoredPosition: {x: 0.93000007, y: 0.39}
+  m_SizeDelta: {x: -0.18110001, y: -0.19849992}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1540034560348856092
 CanvasRenderer:
@@ -1219,8 +1218,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 5
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5273b00349ea88742b18712efbd1e565, type: 2}
+  m_sharedMaterial: {fileID: 5489116127233116480, guid: 5273b00349ea88742b18712efbd1e565, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1391,14 +1390,15 @@ RectTransform:
   m_GameObject: {fileID: 7755483617697267849}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.61109, y: 0.61109, z: 0.61109}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8606251478998383621}
   m_Father: {fileID: 8143883220361845674}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 1.22, y: -1.73}
+  m_AnchoredPosition: {x: 0.916, y: -1.413}
   m_SizeDelta: {x: -1.3189, y: -2.3015}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5369679131595480617
@@ -1421,7 +1421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 2c2990bd9b9354b31861bbde410736c3, type: 2}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1464,17 +1464,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7880588833534855070}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8143883220361845674}
+  m_Father: {fileID: 1096963647711495106}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 2.13, y: -1.34}
-  m_SizeDelta: {x: -1.5, y: -2.5}
+  m_AnchoredPosition: {x: 0.9100001, y: 0.39}
+  m_SizeDelta: {x: -0.18110001, y: -0.19849992}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5437339307502803981
 CanvasRenderer:
@@ -1506,8 +1506,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 5
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5273b00349ea88742b18712efbd1e565, type: 2}
+  m_sharedMaterial: {fileID: 5489116127233116480, guid: 5273b00349ea88742b18712efbd1e565, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
