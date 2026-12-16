@@ -30,11 +30,13 @@ position: 0,0
 ---
 <<if $wonTutorialCardGame>>
     Old Man: Well, I'll be. You've got a real knack for this.
+    Old Man: I knew I chose the right person.
+    You: What?
     You: Wait! What's happening?
     Old Man: The game isn't always as it seems, but I'll be okay! Don't worry about me, young lad. 
     You: But you're turning into a card!!!
     Old Man: Carry me with you, and best of luck in the tournament. 
-    <<load_scene SceneLoader Milestone2Scene>>
+    <<load_scene SceneLoader GameHall>>
 <<else>>
     Old Man: Heh. Still got it.
     Old Man: Come back when you're ready for another round.
@@ -73,7 +75,7 @@ title: SummoningSickTutorial
 position: 0,0
 ---
 Old Man: See that swirl on the cards after you play them?
-Old Man: That means they cant attack, since its the first turn they were played.
+Old Man: That means they cant attack, since it's the first turn they were played.
 Old Man: Back in my day, we had to remember that ourselves, ya know.
 ===
 
@@ -84,9 +86,9 @@ position: 0,0
 Old Man: This is Pai Gow!
 Old Man: I gave you a few old decks of mine to try out. In the past, they served me well.
 Old Man: They are a gift from me to you. Take care of them, and they'll take you far.
-Old Man: In Pai Gow, you get to play one card per turn. Try it!
+Old Man: In Pai Gow, you get to play one card per turn. Try playing Cecilia Harper!
 <<else>>
-Old Man: Best of luck this time!
+Old Man: Best of luck this time! 
 <<endonce>>
 ===
 
@@ -99,6 +101,33 @@ Old Man: Those are its combat stats. First, its attack, then its defense.
 Old Man: During combat, you can choose which cards to attack me with.
 Old Man: Then, I will have the chance to block them using my own cards.
 Old Man: If I don't, I'll lose life, and if I lose all 5 lives, I lose the game.
+Old Man: Remember, you can't attack with a card the first time it is played, indicated by the swirl.
+Old Man: It looks like you can attack now with Cecilia Harper. Try it!
+<<else>>
+
+<<endonce>>
+===
+
+title: RoundTwoTutorial
+position: 0,0
+---
+<<once>>
+Old Man: Ok, this round might be a bit harder.
+Old Man: Look at your hand; this deck has a pretty cool combo, but you will have to play it precisely in order to beat mine!
+Old Man: Your cards have a few more abilities this time. Read them to see what they do!
+<<else>>
+
+<<endonce>>
+===
+
+title: RoundThreeTutorial
+position: 0,0
+---
+<<once>>
+Old Man: Ok, now you might see a new keyword: FLASH.
+Old Man: It allows you to play cards at any time, in response to other game actions.
+Old Man: If you choose to play a card in response to another effect, your card will be played first and trigger first, allowing you to foil your opponent's plans, or just play a bit more sneakily!
+Old Man: Good luck!
 <<else>>
 
 <<endonce>>
@@ -136,7 +165,7 @@ position: 0,0
 ---
 <<once>>
 Old Man: Ok, so here's how you block an attack.
-Old Man: When you block, first select the attacker and then choose a blocker to block it with.
+Old Man: When you block, first select a card to block with, then the attacker you want to block with it.
 Old Man: You can repeat this to unblock.
 Old Man: Cards that are turned sideways can't block, so don't attack with something you want to block with later.
 Old Man: Also, cards with the TUNNEL keyword can only be blocked by other cards with tunnel, so keep that in mind.
