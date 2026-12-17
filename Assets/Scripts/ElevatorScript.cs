@@ -6,6 +6,9 @@ public class ElevatorScript : MonoBehaviour
 {
    public float dropDistance = 5f;
    public float speed = 2f;
+   
+   public AudioClip elevatorDing;
+   AudioSource audioSource;
 
    [YarnCommand("elevator_down")]
    public void CallDown()
@@ -25,7 +28,7 @@ public class ElevatorScript : MonoBehaviour
          transform.position = p;
          yield return null;
       }
-      
+      GetComponent<AudioSource>().PlayOneShot(elevatorDing);
    }
 
 }
