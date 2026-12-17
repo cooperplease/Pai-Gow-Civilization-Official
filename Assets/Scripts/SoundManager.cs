@@ -26,7 +26,7 @@ public class SoundManager : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+   
     }
 
     public static void Play(AudioClip clip)

@@ -1,0 +1,17 @@
+﻿title: ElevatorStart
+position: 0,0
+---
+You: I've never been in an elevator before.
+
+You: I guess it's how I imagined it.
+
+You: I wonder what the outside looks like... All I've ever known is my home.
+
+You: Something is kind of weird about this elevator.
+
+You: Wow, I'm getting sleepy...
+
+You: So... sleepy...
+<<load_scene SceneCommands GameHall>>
+
+===

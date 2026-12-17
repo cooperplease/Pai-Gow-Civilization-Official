@@ -1,6 +1,6 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
-using UnityEngine.Serialization;
 using Yarn.Unity;
 
 public class OneWayDoor : MonoBehaviour
@@ -8,38 +8,48 @@ public class OneWayDoor : MonoBehaviour
     public CanvasGroup fade;
     public Transform spawnPoint;
     public bool locked = true;
-    
-    [SerializeField] public MonoBehaviour[] movementLock;
-    
+
+    public bool isElevatorDoor;
+    public string nextScene;
+
+    public MonoBehaviour[] movementLock;
     public PlayerController playerController;
 
     IEnumerator OnTriggerEnter(Collider other)
     {
-        if(locked) yield break;
-        
-        Rigidbody rb = other.attachedRigidbody;
+        if((locked && !isElevatorDoor) || !other.CompareTag("Player")) yield break;
+        if(locked || !other.CompareTag("Player")) yield break;
+
         GetComponent<Collider>().enabled = false;
-
         foreach (var s in movementLock) s.enabled = false;
-
         playerController.StopMovement();
 
-        for (float i = 0; i < 1; i += Time.deltaTime)
+        for(float i = 0; i < 1; i += Time.deltaTime)
         {
-            fade.alpha = i; 
+            fade.alpha = i;
             yield return null;
         }
+        fade.alpha = 1;
 
-        fade.alpha = 0;
-        
+        if (isElevatorDoor)
+        {
+            SceneManager.LoadScene(nextScene);
+            yield break;
+        }
+
+        Rigidbody rb = other.attachedRigidbody;
         rb.position = spawnPoint.position;
         rb.rotation = spawnPoint.rotation;
         rb.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
-        
-        foreach(var i in movementLock)
+
+        foreach(var s in movementLock) s.enabled = true;
+
+        for(float i = 1; i > 0; i -= Time.deltaTime)
         {
-            i.enabled = true;
+            fade.alpha = i;
+            yield return null;
         }
+        fade.alpha = 0;
     }
 
     [YarnCommand("Unlock")]
@@ -47,7 +57,7 @@ public class OneWayDoor : MonoBehaviour
     {
         locked = false;
     }
-    
+
     [YarnCommand("Lock")]
     public void Lock()
     {
