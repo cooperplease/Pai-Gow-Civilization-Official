@@ -391,7 +391,7 @@ public class RoundManager
     {
         card.state.DeclareAttacker();
         triggerEventSystem.TriggerEvent(new  GameEvent("CardDeclaredAttacker", card));
-        TapCard(card);
+        if(!card.HasKeyword(Keywords.VIGILANCE)) TapCard(card);
     }
     
     public void AssignBlock(Card blocker, Card attacker)

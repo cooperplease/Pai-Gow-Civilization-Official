@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class CorunthiasDialogue : CPUCardPlayer
@@ -16,6 +18,12 @@ public class CorunthiasDialogue : CPUCardPlayer
         triggerEventSystem.AddDialogueTrigger("RoundStart", RoundStartDialogue);
         triggerEventSystem.AddDialogueTrigger("CardDied", CardDiedDialogue);
         triggerEventSystem.AddDialogueTrigger("PlayerLostLife", LostLifeDialogue);
+    }
+
+    protected override async Task<int> ScoreAttack(List<Card> attacking, List<Card> untappedDefenders, int opponentLife)
+    {
+        return await base.ScoreAttack(attacking, untappedDefenders, opponentLife) - 10;
+        //corunthias doesnt like to attack :)
     }
 
     public new void RoundStartDialogue(GameEvent gameEvent)
