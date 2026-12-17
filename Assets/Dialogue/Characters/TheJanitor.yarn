@@ -1,0 +1,25 @@
+title: TheJanitorStart
+position: 0,0
+---
+<<once>>
+The Janitor: Mind the floor. Just swept it.
+-> You: What are you sweeping up?
+    The Janitor: Cards, mostly. They fall out of the match rooms after a loss.
+    The Janitor: Funny thing is, they're always new. Never seen 'em in any deck before.
+-> You: Do you work here every year?
+    The Janitor: Forty-one tournaments. Same broom.
+    The Janitor: Used to have a partner, but he challenged someone on a dare. Now he's in my dustpan.
+The Janitor: I keep the good ones in my locker. Seems wrong to throw a person out with the trash.
+<<else>>
+    <<if $wonTheDoctor>>
+        The Janitor: Haven't swept a single card out of room 753 tonight. Never happened before.
+        The Janitor: Whatever you're doing, keep doing it.
+    <<elseif $wonCorunthias>>
+        The Janitor: You keep winning, and I keep having less to sweep. I'm not complaining.
+    <<else>>
+        => The Janitor: Floor's still clean. Let's keep it that way, eh?
+        => The Janitor: Found a card under the snack table this morning. Poor fella was still smiling.
+        => The Janitor: If you lose, I'll make sure you end up in the locker. Not the bin.
+    <<endif>>
+<<endonce>>
+===

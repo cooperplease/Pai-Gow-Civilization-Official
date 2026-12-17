@@ -1,0 +1,26 @@
+title: LuckyLouStart
+position: 0,0
+---
+<<once>>
+Lucky Lou: Psst. Kid. You look like a competitor. Want to know your odds?
+-> You: Sure, what are they?
+    Lucky Lou: Against the whole bracket? Let's just say I'm not taking bets on you...
+    Lucky Lou: Yet...
+-> You: I don't gamble.
+    Lucky Lou: Kid, you entered the 68th Annual PGT. You gamble.
+Lucky Lou: Tell you what. Win your first match and I'll start paying attention.
+<<else>>
+    <<if $wonTheDoctor>>
+        Lucky Lou: You beat the Doctor. I lost my shirt on that one. Literally. It's on the wall in 753 now.
+        Lucky Lou: ...Long story. Don't ask.
+    <<elseif $wonKittyMaezel>>
+        Lucky Lou: Kitty Maezel, down! Do you know how much money I made tonight?
+        Lucky Lou: Here's a free tip for the finals: don't let him smile at you. That's when he's got you.
+    <<elseif $wonCorunthias>>
+        Lucky Lou: Crab-boy's out! Odds just went from "pity" to "maybe."
+        Lucky Lou: Next up is Kitty. Watch your hand. Everything she plays shows up out of nowhere.
+    <<else>>
+        Lucky Lou: Still waiting on that first win, kid. My money's getting cold.
+    <<endif>>
+<<endonce>>
+===
