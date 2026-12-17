@@ -25,7 +25,12 @@ position: 0,0
 ---
 <<if $wonTheDoctor>>
     The Doctor: Hm. A clean bill of health. How... disappointing.
-    The Doctor: Don't get comfortable. I still have a frame with your name on it.
+    The Doctor: I really thought that I was going to win this year...
+    The Doctor: Before you go, there's something you should know.
+    The Doctor: This whole thing is way, way, bigger than you think.
+    The Doctor: You'll need these cards to help you.
+    The Doctor: And good luck.
+    <<load_scene SceneLoader Elevator2>>
 <<else>>
     The Doctor: There, there. The procedure went perfectly.
     The Doctor: For me, anyway. Heh heh heh.
