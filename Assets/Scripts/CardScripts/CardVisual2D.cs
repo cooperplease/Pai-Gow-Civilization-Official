@@ -19,6 +19,8 @@ public class CardVisual2D : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     public TextMeshProUGUI cardDescription;
     public TextMeshProUGUI stats;
     public TextMeshProUGUI flavorText;
+    public TextMeshProUGUI powerText;
+    public TextMeshProUGUI toughnessText;
     
     public CardZone currentZone;
     public Collider col; 
@@ -131,11 +133,10 @@ public class CardVisual2D : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         descriptionText += '\n';
         descriptionText += data.description;
         descriptionText += '\n';
-        descriptionText += "<i>"+data.flavorText+"</i>";
-        descriptionText += '\n';
-        descriptionText += "<size=150%><align=right>"+data.power + "/" + data.toughness + "";
         cardDescription.text = descriptionText;
         if(data.art!=null) art.sprite = data.art;
+        this.toughnessText.text = data.toughness.ToString();
+        this.powerText.text = data.power.ToString();
         
     }
 

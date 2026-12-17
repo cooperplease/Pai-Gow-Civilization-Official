@@ -1,11 +1,13 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.Serialization;
+using Yarn.Unity;
 
 public class OneWayDoor : MonoBehaviour
 {
     public CanvasGroup fade;
     public Transform spawnPoint;
+    public bool locked = true;
     
     [SerializeField] public MonoBehaviour[] movementLock;
     
@@ -13,6 +15,8 @@ public class OneWayDoor : MonoBehaviour
 
     IEnumerator OnTriggerEnter(Collider other)
     {
+        if(locked) yield break;
+        
         Rigidbody rb = other.attachedRigidbody;
         GetComponent<Collider>().enabled = false;
 
@@ -36,5 +40,17 @@ public class OneWayDoor : MonoBehaviour
         {
             i.enabled = true;
         }
+    }
+
+    [YarnCommand("Unlock")]
+    public void Unlock()
+    {
+        locked = false;
+    }
+    
+    [YarnCommand("Lock")]
+    public void Lock()
+    {
+        locked = true;
     }
 }

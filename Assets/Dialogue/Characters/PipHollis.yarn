@@ -1,0 +1,34 @@
+title: PipHollisStart
+position: 0,0
+---
+<<once>>
+Pip Hollis: AAAGGGGGHGHHHHHHHGHAHGHHHHHHGHHGHHHHTHHHGHGHHAGHHHGHHHHHHHHH! DON'T MAKE ME GOOOOOOOO!!!!!!!!
+Pip Hollis: Oh. Sorry, sorry. I thought you were one of the officials.
+-> You: Are you in the tournament too?
+    Pip Hollis: Technically. I signed up. I just haven't... gone through any of the doors yet.
+-> You: You seem nervous.
+    Pip Hollis: Me? No. Totally fine. Hands always shake like this. Since birth.
+Pip Hollis: Can I ask you something? Have you heard what happens to the people who lose?
+-> You: They go home?
+    Pip Hollis: That's what I said! That's what I keep saying!
+    Pip Hollis: ...Nobody's agreed with me yet.
+-> You: I've heard rumors.
+    Pip Hollis: Rumors. Right. Just rumors. Totally normal tournament rumors.
+Pip Hollis: Anyway. Good luck. Really. If you win, maybe I'll feel brave enough to try.
+<<else>>
+    <<if $wonTheDoctor>>
+        Pip Hollis: You beat the Doctor. THE Doctor. And you still have all your... dimensions.
+        Pip Hollis: Okay. Okay okay okay. I'm going in. Tomorrow. Probably. Maybe next year.
+    <<elseif $wonKittyMaezel>>
+        Pip Hollis: You got out of Kitty Maezel's room with your deck AND your body? How?
+        Pip Hollis: I heard the last guy came out flat. Like, laminated flat.
+    <<elseif $wonCorunthias>>
+        Pip Hollis: You won! You actually won! And you look... normal!
+        Pip Hollis: Not that I was worried. 
+        Pip Hollis: I was a little worried. 
+        Pip Hollis: I was a lot worried.
+    <<else>>
+        Pip Hollis: Still here. Still not going in. Still totally fine.
+    <<endif>>
+<<endonce>>
+===

@@ -1875,10 +1875,6 @@ MonoBehaviour:
     m_Y: 87
     m_Width: 35
     m_Height: 62
-  - m_X: 977
-    m_Y: 170
-    m_Width: 46
-    m_Height: 853
   - m_X: 389
     m_Y: 197
     m_Width: 30
@@ -1911,14 +1907,6 @@ MonoBehaviour:
     m_Y: 149
     m_Width: 16
     m_Height: 23
-  - m_X: 890
-    m_Y: 172
-    m_Width: 6
-    m_Height: 851
-  - m_X: 890
-    m_Y: 256
-    m_Width: 133
-    m_Height: 767
   - m_X: 219
     m_Y: 261
     m_Width: 5
@@ -1951,10 +1939,6 @@ MonoBehaviour:
     m_Y: 259
     m_Width: 6
     m_Height: 764
-  - m_X: 694
-    m_Y: 331
-    m_Width: 329
-    m_Height: 692
   - m_X: 370
     m_Y: 307
     m_Width: 19
@@ -2016,17 +2000,17 @@ MonoBehaviour:
     m_Width: 6
     m_Height: 57
   - m_X: 582
-    m_Y: 346
-    m_Width: 441
-    m_Height: 677
-  - m_X: 582
     m_Y: 320
     m_Width: 41
     m_Height: 703
-  - m_X: 439
-    m_Y: 321
-    m_Width: 23
-    m_Height: 28
+  - m_X: 977
+    m_Y: 170
+    m_Width: 46
+    m_Height: 86
+  - m_X: 890
+    m_Y: 172
+    m_Width: 6
+    m_Height: 84
   - m_X: 507
     m_Y: 369
     m_Width: 516
@@ -2039,14 +2023,10 @@ MonoBehaviour:
     m_Y: 400
     m_Width: 26
     m_Height: 8
-  - m_X: 268
+  - m_X: 344
     m_Y: 472
-    m_Width: 755
+    m_Width: 679
     m_Height: 551
-  - m_X: 268
-    m_Y: 427
-    m_Width: 76
-    m_Height: 596
   - m_X: 403
     m_Y: 413
     m_Width: 620
