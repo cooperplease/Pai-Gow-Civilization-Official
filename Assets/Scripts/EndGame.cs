@@ -1,10 +1,10 @@
 using UnityEngine;
 using Yarn.Unity;
 
-public class EndGame
+public static class EndGame
 {
     [YarnCommand("EndGame")]
-    public void EndTheGame()
+    public static void EndTheGame()
     {
         Application.Quit();
     }
