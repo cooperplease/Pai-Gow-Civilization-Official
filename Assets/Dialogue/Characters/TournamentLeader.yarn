@@ -2,6 +2,7 @@
 position: 0,0
 ---
 <<once>>
+<<Unlock HallDoor>>
 Tournament Leader: Welcome to the Pai Gow Tournament! I am your tournament leader, Sir Paigowlious! Not really sure how I got this job, but hey, it's better than playing, right!
 Tournament Leader: --I mean, playing is fun too! *Just not the whole losing part...*
 Tournament Leader: Anyways. Ill be here when you have questions, and to coordinate matches. When you are ready for your first round, just let me know.
@@ -16,7 +17,6 @@ Tournament Leader: How can I help?
 -> How can I win?
     Tournament Leader: I actually have never played the game before, but I know you have what it takes!
 -> I'm ready to play!
-    <<Unlock HallDoor>>
     <<if $wonCorunthias>>
         <<if $wonKittyMaezel>>
             <<if $wonTheDoctor>>
