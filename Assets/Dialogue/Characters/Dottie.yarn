@@ -1,0 +1,27 @@
+title: DottieStart
+position: 0,0
+---
+<<once>>
+Dottie: Oh my goodness gravy, a new competitor! Can't I get your autograph? Oh, you know... just in case...
+-> You: Just in case what?
+    Dottie: In case you get... well... turned into a card! Then I'd have your autograph AND your card. A set!
+-> You: Sure, I guess.
+    Dottie: Eee! It's going right next to my Old Man rookie card. Oh wait. Never mind. He doesn't have one yet.
+Dottie: I know EVERYTHING about the competitors this year. Ask me before every match, okay?
+<<else>>
+    <<if $wonTheDoctor>>
+        Dottie: You beat everyone. Everyone! I don't even know what to collect anymore.
+        Dottie: Oh! I'll collect YOU. Not as a card. As a friend. Is that weird?
+    <<elseif $wonKittyMaezel>>
+        Dottie: The Doctor's next. He keeps every opponent who loses, framed, in his office.
+        Dottie: His cards punish you for anything that dies. Even his own. Be careful who you kill!
+        Dottie: Oh, and I heard he loves canned pork. Like, LOVES it. Weird detail. Might be useful?
+    <<elseif $wonCorunthias>>
+        Dottie: Kitty Maezel's next! She hides cards everywhere. Up her sleeves. In her wig. Allegedly.
+        Dottie: Her cards love to show up when you least expect it, so don't overcommit!
+    <<else>>
+        Dottie: Your first match is Corunthias! He's all armor and pincers.
+        Dottie: He's really hard to push damage through. Some say the shell is just cosmetic, though...
+    <<endif>>
+<<endonce>>
+===
