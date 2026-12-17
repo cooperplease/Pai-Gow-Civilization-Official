@@ -908,6 +908,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 1415536573}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -4923,6 +4925,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 2858258}
   locked: 0
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -11195,6 +11199,7 @@ MonoBehaviour:
   selectCard: {fileID: 0}
   damageCard: {fileID: 0}
   wind: {fileID: 0}
+  door: {fileID: 8300000, guid: 3af4221d512f4a74aad5c96628b90c2a, type: 3}
 --- !u!4 &809384302
 Transform:
   m_ObjectHideFlags: 0
@@ -13741,6 +13746,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 275360573}
   locked: 0
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -15855,6 +15862,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 433903249}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -16290,6 +16299,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 46340257}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -19085,6 +19096,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 164675547}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -20054,6 +20067,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 1273469513}
   locked: 0
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -20606,6 +20621,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 1415536573}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}

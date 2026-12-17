@@ -17,6 +17,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip selectCard;
     public AudioClip damageCard;
     public AudioClip wind;
+    public AudioClip door;
 
     private void Awake()
     {

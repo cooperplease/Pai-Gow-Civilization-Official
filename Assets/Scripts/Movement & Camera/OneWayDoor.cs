@@ -19,6 +19,8 @@ public class OneWayDoor : MonoBehaviour
     {
         if((locked && !isElevatorDoor) || !other.CompareTag("Player")) yield break;
         if(locked || !other.CompareTag("Player")) yield break;
+        
+        SoundManager.Play(SoundManager.Instance.door);
 
         GetComponent<Collider>().enabled = false;
         foreach (var s in movementLock) s.enabled = false;
