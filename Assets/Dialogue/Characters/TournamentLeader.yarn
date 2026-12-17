@@ -9,14 +9,45 @@ Tournament Leader: Anyways. Ill be here when you have questions, and to coordina
 Tournament Leader: How can I help?
 -> Tell me more about the tournament.
     Tournament Leader: Well, its my first time running it, so I am not exactly sure what its like.
-    Tournament Leader: All I know is that to do the best you can do is the best thing TO do, if you are you and you play your cards true!
+    Tournament Leader: All I know is that to do the best you can do is the best thing TO do, if you are you, AND you play your cards true!
     Tournament Leader: Does that help?
 -> Is Sir Paigowlious your real name?
     Tournament Leader: Yes.
 -> How can I win?
-    Tournament Leader: I actually have never played the game before, but I know you have what it takes.
+    Tournament Leader: I actually have never played the game before, but I know you have what it takes!
 -> I'm ready to play!
-    Tournament Leader: Go through those doors to face your opponent! There's a manual over there. 
-    Tournament Leader: Good luck!
+    <<Unlock HallDoor>>
+    <<if $wonCorunthias>>
+        <<if $wonKittyMaezel>>
+            <<if $wonTheDoctor>>
+                Tournament Leader: Wow! I guess you won all your games... there's not much else for you to play.
+                Tournament Leader: I guess I can reveal something to you as a reward, though.
+                Tournament Leader: Sir Paigowlious is NOT my real name!
+                Tournament Leader: Maybe win another tournament if you want to find out what my name actually is.
+            <<else>>
+                Tournament Leader: Huh. It looks like you made it to the finals.
+                Tournament Leader: It will be in room 753.
+                Tournament Leader: Just a little warning: I've sent many fresh-faced competitors to that room. They seldom return the same.
+                <<Unlock DoctorDoor>>
+                <<Lock KittyDoor>>
+                Tournament Leader: Good luck!
+            <<endif>>
+        <<else>>
+            Tournament Leader: Nice job on your first match!
+            Tournament Leader: I could tell you were the determined sort.
+            Tournament Leader: 754 is your next match room.
+            Tournament Leader: Your opponent is the famous Kitty Maezel!
+            Tournament Leader: I guess that must be exciting, though perhaps less so taking into account the reason for her fame...
+            Tournament Leader: As always, good luck!
+            <<Unlock KittyDoor>>
+            <<Lock CorunthiasDoor>>
+        <<endif>>
+        The Doctor: Hm. A clean bill of health. How... disappointing.
+        The Doctor: Don't get comfortable. I still have a frame with your name on it.
+    <<else>>
+        Tournament Leader: Go through those doors to face your opponent! It looks like your first round will be in room 755.
+        <<Unlock CorunthiasDoor>>
+        Tournament Leader: Good luck!
+    <<endif>>
 <<endonce>>
 ===

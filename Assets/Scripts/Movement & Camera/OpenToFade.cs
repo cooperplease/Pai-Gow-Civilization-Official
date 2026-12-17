@@ -28,13 +28,13 @@ public class OpenToFade : MonoBehaviour
         }
         fade.alpha = 0;
 
-        dialogueRunner.onDialogueComplete.AddListener(Unlock);
-        dialogueRunner.StartDialogue(startNode);
+        dialogueRunner?.onDialogueComplete?.AddListener(Unlock);
+        dialogueRunner?.StartDialogue(startNode);
     }
 
     void Unlock()
     {
-        dialogueRunner.onDialogueComplete.RemoveListener(Unlock);
+        dialogueRunner?.onDialogueComplete?.RemoveListener(Unlock);
         foreach(var s in movementLock) s.enabled = true;
     }
 }
