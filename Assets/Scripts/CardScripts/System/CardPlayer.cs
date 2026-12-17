@@ -88,7 +88,6 @@ public class CardPlayer
 
     public async Task<Ability> Choose(String question, List<String> options, List<Ability> results, EffectContext effectContext)
     {
-        //TODO : let players actually choose
         await Task.Delay(1000);
         return results[0];
     }
@@ -202,7 +201,7 @@ public class CardPlayer
         return bestSubset;
     }
     
-    private async Task<int> ScoreAttack(List<Card> attacking, List<Card> untappedDefenders, int opponentLife)
+    protected virtual async Task<int> ScoreAttack(List<Card> attacking, List<Card> untappedDefenders, int opponentLife)
     {
         Dictionary<Card, Card> blocks = await PickBlocks(attacking, untappedDefenders, opponentLife);
 
