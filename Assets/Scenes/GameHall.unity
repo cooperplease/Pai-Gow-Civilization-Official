@@ -908,6 +908,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 1415536573}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -2681,7 +2683,7 @@ Transform:
   m_GameObject: {fileID: 168406433}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: -16.623335, y: 0, z: -1.246044}
+  m_LocalPosition: {x: -16.73, y: 0, z: -1.25}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4923,6 +4925,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 2858258}
   locked: 0
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -6167,7 +6171,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: 1ce4068875182e342bb58fcaa1b20cbc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6280,7 +6284,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: 1ce4068875182e342bb58fcaa1b20cbc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7382,7 +7386,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: f5309530be7c6194b976f13bc4faaa93, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11195,6 +11199,7 @@ MonoBehaviour:
   selectCard: {fileID: 0}
   damageCard: {fileID: 0}
   wind: {fileID: 0}
+  door: {fileID: 8300000, guid: 3af4221d512f4a74aad5c96628b90c2a, type: 3}
 --- !u!4 &809384302
 Transform:
   m_ObjectHideFlags: 0
@@ -12746,7 +12751,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: 1ce4068875182e342bb58fcaa1b20cbc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -13741,6 +13746,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 275360573}
   locked: 0
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -15855,6 +15862,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 433903249}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -16130,7 +16139,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: 1ce4068875182e342bb58fcaa1b20cbc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -16290,6 +16299,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 46340257}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -17513,7 +17524,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6729d296583ac0f47b541206e27598ae, type: 2}
+  - {fileID: 2100000, guid: 22a5af2130c972f46ad73d5034e95931, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -19085,6 +19096,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 164675547}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -20054,6 +20067,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 1273469513}
   locked: 0
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -20606,6 +20621,8 @@ MonoBehaviour:
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 1415536573}
   locked: 1
+  isElevatorDoor: 0
+  nextScene: 
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -22489,7 +22506,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6729d296583ac0f47b541206e27598ae, type: 2}
+  - {fileID: 2100000, guid: 22a5af2130c972f46ad73d5034e95931, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -22826,7 +22843,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: f5309530be7c6194b976f13bc4faaa93, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26793,7 +26810,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: f5309530be7c6194b976f13bc4faaa93, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27225,7 +27242,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: 1ce4068875182e342bb58fcaa1b20cbc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27483,7 +27500,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: f5309530be7c6194b976f13bc4faaa93, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27708,7 +27725,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85b5e212028fccb44866de2ab3098dcd, type: 2}
+  - {fileID: 2100000, guid: f5309530be7c6194b976f13bc4faaa93, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

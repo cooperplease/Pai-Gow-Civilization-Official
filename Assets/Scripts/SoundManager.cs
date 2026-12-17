@@ -17,6 +17,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip selectCard;
     public AudioClip damageCard;
     public AudioClip wind;
+    public AudioClip door;
 
     private void Awake()
     {
@@ -26,7 +27,7 @@ public class SoundManager : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+   
     }
 
     public static void Play(AudioClip clip)

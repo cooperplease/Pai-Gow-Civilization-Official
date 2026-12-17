@@ -8892,6 +8892,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OneWayDoor
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 1837756295}
+  locked: 0
+  isElevatorDoor: 1
+  nextScene: Elevator1
   movementLock:
   - {fileID: 117286263}
   playerController: {fileID: 117286262}
@@ -33883,6 +33886,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6709561678101614322, guid: 9aeb08a751c234579b1b95e92cf4a6c3, type: 3}
       propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6709561678101614322, guid: 9aeb08a751c234579b1b95e92cf4a6c3, type: 3}
+      propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 7161463858541744981, guid: 9aeb08a751c234579b1b95e92cf4a6c3, type: 3}
