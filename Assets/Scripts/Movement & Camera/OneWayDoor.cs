@@ -36,6 +36,7 @@ public class OneWayDoor : MonoBehaviour
         if (isElevatorDoor)
         {
             SceneManager.LoadScene(nextScene);
+            fade.alpha = 0;
             yield break;
         }
 
