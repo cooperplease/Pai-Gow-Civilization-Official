@@ -96,13 +96,13 @@ title: AttackingTutorial
 position: 0,0
 ---
 <<once>>
-Old Man: See the numbers in the bottom right of each card?
-Old Man: Those are its combat stats. First, its attack, then its defense.
+Old Man: See the numbers in the bottom corners of each card?
+Old Man: Those are its combat stats. On the right, its attack, and on the left, its defense.
 Old Man: During combat, you can choose which cards to attack me with.
 Old Man: Then, I will have the chance to block them using my own cards.
 Old Man: If I don't, I'll lose life, and if I lose all 5 lives, I lose the game.
 Old Man: Remember, you can't attack with a card the first time it is played, indicated by the swirl.
-Old Man: It looks like you can attack now with Cecilia Harper. Try it!
+Old Man: It looks like you can attack now. Try it!
 <<else>>
 
 <<endonce>>

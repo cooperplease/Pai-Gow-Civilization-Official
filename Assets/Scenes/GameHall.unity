@@ -1598,7 +1598,7 @@ GameObject:
   - component: {fileID: 117286260}
   - component: {fileID: 117286266}
   - component: {fileID: 117286267}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2294,7 +2294,7 @@ GameObject:
   - component: {fileID: 170017157}
   - component: {fileID: 170017161}
   - component: {fileID: 170017160}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -2787,7 +2787,7 @@ GameObject:
   - component: {fileID: 222098111}
   - component: {fileID: 222098110}
   m_Layer: 0
-  m_Name: Corunthias Door
+  m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2805,8 +2805,7 @@ Transform:
   m_LocalPosition: {x: -16.623335, y: 0, z: -1.246044}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1408586281}
+  m_Children: []
   m_Father: {fileID: 1304030116}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!65 &222098110
@@ -9914,7 +9913,11 @@ MonoBehaviour:
 
     The
     Doorman'
-  packDecklist: 
+  packDecklist: 'Mad Scientist
+
+    random
+
+    random'
 --- !u!135 &856042207
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -12743,7 +12746,11 @@ MonoBehaviour:
 
     The
     Doorman'
-  packDecklist: 
+  packDecklist: 'Kitty Maezel
+
+    random
+
+    random'
 --- !u!135 &1117312062
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -13129,7 +13136,7 @@ GameObject:
   - component: {fileID: 1142109394}
   - component: {fileID: 1142109393}
   m_Layer: 0
-  m_Name: Corunthias Door Trigger (1)
+  m_Name: KittyDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13143,12 +13150,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1142109391}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.518, y: 0.004760003, z: 0.012}
-  m_LocalScale: {x: 0.09924243, y: 0.78800005, z: 0.5866665}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -14.284216, y: 0.004760003, z: 1.5937599}
+  m_LocalScale: {x: 0.10943402, y: 0.78800005, z: 0.5320302}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1346573736}
+  m_Father: {fileID: 1304030116}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1142109393
 MonoBehaviour:
@@ -13164,6 +13171,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OneWayDoor
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 433903249}
+  locked: 1
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -13485,7 +13493,7 @@ GameObject:
   - component: {fileID: 1149836743}
   - component: {fileID: 1149836747}
   m_Layer: 0
-  m_Name: Door Trigger
+  m_Name: HallDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13598,6 +13606,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OneWayDoor
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 46340257}
+  locked: 1
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -15287,6 +15296,7 @@ Transform:
   - {fileID: 658762053}
   - {fileID: 1412116106}
   - {fileID: 1705812956}
+  - {fileID: 1505386373}
   - {fileID: 1982841025}
   - {fileID: 1636137748}
   - {fileID: 237667583}
@@ -15294,6 +15304,8 @@ Transform:
   - {fileID: 280730703}
   - {fileID: 477159203}
   - {fileID: 1346573736}
+  - {fileID: 1142109392}
+  - {fileID: 1408586281}
   - {fileID: 222098109}
   m_Father: {fileID: 1866069921}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -15538,8 +15550,7 @@ Transform:
   m_LocalPosition: {x: -14.273334, y: 0, z: 2.1649556}
   m_LocalScale: {x: 1.1026939, y: 1, z: 0.90687}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1142109392}
+  m_Children: []
   m_Father: {fileID: 1304030116}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!65 &1346573737
@@ -16049,7 +16060,7 @@ GameObject:
   - component: {fileID: 1408586283}
   - component: {fileID: 1408586282}
   m_Layer: 0
-  m_Name: Corunthias Door Trigger
+  m_Name: CorunthiasDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16063,12 +16074,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1408586280}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
-  m_LocalPosition: {x: -0.51166725, y: 0.004760003, z: -0.0054872036}
-  m_LocalScale: {x: 0.09, y: 0.78800005, z: 0.6469137}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -16.11167, y: 0.004760003, z: -1.2405568}
+  m_LocalScale: {x: 0.09, y: 0.78800005, z: 0.64691365}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 222098109}
+  m_Father: {fileID: 1304030116}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1408586282
 MonoBehaviour:
@@ -16084,6 +16095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OneWayDoor
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 164675547}
+  locked: 1
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -17213,7 +17225,7 @@ GameObject:
   - component: {fileID: 1505386375}
   - component: {fileID: 1505386374}
   m_Layer: 0
-  m_Name: Corunthias Door Trigger (2)
+  m_Name: DoctorDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17227,12 +17239,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1505386372}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.52, y: 0.004760003, z: 0.03}
-  m_LocalScale: {x: 0.099242434, y: 0.78800005, z: 0.5866665}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -11.347206, y: 0.004760003, z: 1.5915546}
+  m_LocalScale: {x: 0.10943402, y: 0.78800005, z: 0.5320302}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1982841025}
+  m_Father: {fileID: 1304030116}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1505386374
 MonoBehaviour:
@@ -17248,6 +17260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OneWayDoor
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 1415536573}
+  locked: 1
   movementLock:
   - {fileID: 117286263}
   - {fileID: 117286263}
@@ -22490,7 +22503,11 @@ MonoBehaviour:
 
     The
     Mollusk'
-  packDecklist: 
+  packDecklist: '"Curtains" Corunthias
+
+    random
+
+    random'
 --- !u!135 &1887530029
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -23886,8 +23903,7 @@ Transform:
   m_LocalPosition: {x: -11.32, y: 0, z: 2.1649556}
   m_LocalScale: {x: 1.1026939, y: 1, z: 0.90687}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1505386373}
+  m_Children: []
   m_Father: {fileID: 1304030116}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!65 &1982841026
