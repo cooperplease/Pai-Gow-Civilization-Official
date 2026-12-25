@@ -16562,7 +16562,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OneWayDoor
   fade: {fileID: 1892002457}
   spawnPoint: {fileID: 46340257}
-  locked: 0
+  locked: 1
   isElevatorDoor: 0
   nextScene: 
   movementLock:

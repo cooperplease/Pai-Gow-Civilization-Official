@@ -46,6 +46,7 @@ public class OneWayDoor : MonoBehaviour
         rb.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
 
         foreach(var s in movementLock) s.enabled = true;
+        GetComponent<Collider>().enabled = true;
 
         for(float i = 1; i > 0; i -= Time.deltaTime)
         {
