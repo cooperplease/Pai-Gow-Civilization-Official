@@ -22,7 +22,7 @@ public class OneWayDoor : MonoBehaviour
         
         SoundManager.Play(SoundManager.Instance.door);
 
-        GetComponent<Collider>().enabled = false;
+        //GetComponent<Collider>().enabled = false;
         foreach (var s in movementLock) s.enabled = false;
         playerController.StopMovement();
 
@@ -36,6 +36,7 @@ public class OneWayDoor : MonoBehaviour
         if (isElevatorDoor)
         {
             SceneManager.LoadScene(nextScene);
+            fade.alpha = 0;
             yield break;
         }
 

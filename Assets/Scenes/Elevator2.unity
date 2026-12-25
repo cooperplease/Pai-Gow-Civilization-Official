@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!20 &92720640 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 7161463858541744981, guid: 9aeb08a751c234579b1b95e92cf4a6c3, type: 3}
+  m_PrefabInstance: {fileID: 987742854}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &301915704
 GameObject:
   m_ObjectHideFlags: 0
@@ -1846,7 +1851,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfccecdf6b4fc7f40a4bf42792352bc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BillboardManager
-  mainCamera: {fileID: 0}
+  mainCamera: {fileID: 92720640}
 --- !u!114 &1533780816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2555,6 +2560,7 @@ MonoBehaviour:
   selectCard: {fileID: 0}
   damageCard: {fileID: 0}
   wind: {fileID: 0}
+  door: {fileID: 0}
 --- !u!4 &1698502846
 Transform:
   m_ObjectHideFlags: 0
@@ -2691,6 +2697,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1859082905}
+  - component: {fileID: 1859082906}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -2713,6 +2720,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1859082906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859082904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b78baaa84a4a34d039d5ae4720a090e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndGame
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
